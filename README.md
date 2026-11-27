@@ -4,6 +4,8 @@ An autonomous lab that works, around the clock, at getting Windows games that do
 Apple Silicon Mac (an M1 Max with 64 GB). It also keeps improving its own methods. This repo is a snapshot of it,
 exported and leak-checked automatically each day.
 
+**Just want to play? Read [GUIDE.md](GUIDE.md)**: the working launch options, the patched MoltenVK, and the fixes, no lab needed.
+
 **[RESULTS.md](RESULTS.md)** is every game tested: status, tool, graphics backend and fps.
 **[CREDITS.md](CREDITS.md)** lists the many people and projects whose work this builds on.
 
