@@ -1,0 +1,12 @@
+# Usage endpoint 429s (2026-11-20 self-review)
+Measured: runner.log has 634 "usage check failed" lines (self-metrics at 09:40 said 633, 429 of them HTTP 429). Per day Nov 17-20: 24 / 9 / 11 / 13 = 57 lines. Backoff escalated 300 -> 600 -> 900 s several times today. The 60 s floor, shared cache (lab/.usage-shared.json) and lock in runner.py already exist.
+Code check: the only direct caller of https://api.anthropic.com/api/oauth/usage is runner.py _fetch_usage (line ~250). tools/usage-board.py calls `runner.py --usage`, which goes through get_usage() with the cache (max_age 60), so it does not bypass the cache. Searched: `grep -rl oauth/usage ~/.claude ~/.local/bin` matched only Claude transcript .jsonl files (no script); ~/.claude/settings.json has no statusline entry. The 2026-11-17 16:30 self-repair (SELF-REVIEW.md ~line 1064) already fixed backoff escalation and reached the same conclusion: only runner.py calls the endpoint.
+Web (2026-11-20):
+- Per search snippet, unverified (claudeissues.com was unreachable from WebFetch, DNS error): persistent 429 with retry-after 0 reported for Max users: https://claudeissues.com/issue/30930-bug-api-oauth-usage-endpoint-returns-persistent-429-for-claude-max-users-retry-a (open)
+- Endpoint too aggressive for polling: https://claudeissues.com/issue/31637-bug-api-oauth-usage-endpoint-aggressively-rate-limits-making-usage-monitoring-un (closed)
+- Statusline data unavailable with several concurrent sessions (OAuth limit shared by session polling): https://claudeissues.com/issue/31319-statusline-usage-data-unavailable-with-multiple-concurrent-sessions-oauth-rate-l (closed)
+- /usage and /status 429 after one request: https://claudeissues.com/issue/31055-bug-usage-and-status-return-429-rate-limit-after-single-request
+- Endpoint headers (Bearer + anthropic-beta: oauth-2025-04-20) also used by cship: https://docs.rs/crate/cship/1.7.1/source/src/usage_limits.rs
+- Official rate-limit docs (no OAuth usage endpoint section): https://platform.claude.com/docs/en/api/rate-limits.md
+Conclusion: most likely the limit is shared with the user's own Claude sessions (their /status and statusline polling), not with the runner. Undocumented. Not fixed here.
+Next: measure the 429 rate per hour against the hours with many open Claude sessions; check whether the statusline JSON input carries rate-limit data so no session has to poll (task queued). The 2026-11-17 backoff fix is still the only change; no new pacing change made today.

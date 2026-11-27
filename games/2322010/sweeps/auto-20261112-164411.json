@@ -1,0 +1,50 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-3",
+   "env": {
+    "MVK_CONFIG_FAST_MATH_ENABLED": "1",
+    "MVK_CONFIG_PERFORMANCE_TRACKING": "1",
+    "MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS": "1"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "MVK_CONFIG_FAST_MATH_ENABLED": "1",
+    "MVK_CONFIG_PERFORMANCE_TRACKING": "1"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS": "1"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "mvk-config-fast-math-enabled-1",
+   "env": {
+    "MVK_CONFIG_FAST_MATH_ENABLED": "1"
+   }
+  },
+  {
+   "name": "mvk-config-performance-tracking-1",
+   "env": {
+    "MVK_CONFIG_PERFORMANCE_TRACKING": "1"
+   }
+  },
+  {
+   "name": "mvk-config-prefill-metal-command-buffers",
+   "env": {
+    "MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS": "1"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)"
+}

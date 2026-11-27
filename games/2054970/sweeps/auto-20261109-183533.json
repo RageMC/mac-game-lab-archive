@@ -1,0 +1,48 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-2",
+   "env": {
+    "DXMT_METALFX": "1",
+    "DXMT_SHADER_CACHE": "1"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "DXMT_METALFX": "1"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "DXMT_SHADER_CACHE": "1"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "dxmt-metalfx-1",
+   "env": {
+    "DXMT_METALFX": "1"
+   }
+  },
+  {
+   "name": "dxmt-shader-cache-1",
+   "env": {
+    "DXMT_SHADER_CACHE": "1"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)"
+}

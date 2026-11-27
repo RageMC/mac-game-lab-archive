@@ -1,0 +1,2 @@
+- [2] https://github.com/kkkingqz/ficsit-ai-helper/issues/2 (open, 2026-11-10): The concrete fix involves using Proton for running Satisfactory and Wine for developing mods under Linux, which could be adapted for running Satisfactory on Apple Silicon Macs using CrossOver or Wine with appropriate configurations.
+- [3] https://github.com/leolobato/playden-ps5/issues/574 (open, 2026-11-11): Use the `-dx11` flag (instead of `-dx12`) to run Satisfactory, which bypasses the DX12 crash caused by the unsupported Vulkan handle.

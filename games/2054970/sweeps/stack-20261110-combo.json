@@ -1,0 +1,12 @@
+{
+ "window_s": 120, "run_s": 900, "scene_timeout_s": 600, "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {"name": "base", "env": {}},
+  {"name": "stack-all", "env": {"MULLION_D3D12_METAL4": "0", "MULLION_D3D12_METAL3_EVENT_WAIT": "0", "WINEMSYNC": "1"}},
+  {"name": "half-A-metal3-nowait", "env": {"MULLION_D3D12_METAL4": "0", "MULLION_D3D12_METAL3_EVENT_WAIT": "0"}},
+  {"name": "half-B-msync", "env": {"WINEMSYNC": "1"}}
+ ],
+ "source": "Mullion source (checked 2026-11-10, ~/src/mullion-main commit 78509d7): UsesMetal4() is on unless MULLION_D3D12_METAL4=0 (d3d12_device.hpp:811), so item 3 (build with Metal 4) is already the default = no-op here. MULLION_D3D12_METAL3_EVENT_WAIT only acts when Metal 4 is off (d3d12_command_queue.cpp:107-108), so it is tested together with METAL4=0. Items 1,3,4,7 applied. Dropped with reason: 2 MTL_DEBUG_LAYER (validation slows the run, fps not comparable); 5 virtual_heaps, 6 and 9 MVK_*, 10 HB_MVK_DEVICE_MEMORY_PERCENT, 11 no_upload_hvv (vkd3d/MoltenVK knobs, our lane is DXMT+Mullion, no effect); 8 DXMT_ENABLE_NVEXT (swaps DLSS for MetalFX = different upscaler, breaks the fair-settings rule); 12 MULLION_DIAG=profile (diagnostics overhead, use separately)."
+}

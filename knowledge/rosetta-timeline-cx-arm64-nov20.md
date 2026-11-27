@@ -1,0 +1,5 @@
+# Rosetta timeline and CrossOver ARM64 path (2026-11-20)
+- Apple: macOS 27 (autumn 2026) is the last with Rosetta for general use; macOS 28 (~autumn 2027) keeps only a subset for older unmaintained games; beta `game-test-tool` checks the legacy layer (src: https://discussions.unity.com/t/apple-rosetta-deprecation-and-your-mac-intel-based-games-what-to-do-and-when/1724774).
+- Open: whether the kept subset covers Wine/CrossOver is unanswered (src: https://developer.apple.com/forums/thread/830692).
+- CodeWeavers: CX Preview ships a universal build with native ARM64 Wine via FEX (needs macOS 26.5+), falls back to Intel Wine + Rosetta; CX27 drops Intel Macs and 32-bit bottles (src: https://www.codeweavers.com/blog/mjohnson/2026/07/31/crossover-preview-the-right-to-bear-arm64-on-mac, https://www.codeweavers.com/blog/mjohnson/2026/06/11/whats-in-and-whats-out-for-crossover-27; search snippets, page not fetched). Claim that CX 27.0 integrates FEX is a forum post, unconfirmed.
+- Implication: lab FEX/x87sidecar 32-bit work (see STRATEGY 2026-11-20) matters for the post-Rosetta path.

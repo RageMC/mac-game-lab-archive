@@ -1,0 +1,27 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "mvk-config-deferred-pipelines-1",
+   "env": {
+    "MVK_CONFIG_DEFERRED_PIPELINES": "1"
+   }
+  },
+  {
+   "name": "mvk-config-parallel-stage-compile-1",
+   "env": {
+    "MVK_CONFIG_PARALLEL_STAGE_COMPILE": "1"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)",
+ "flow": "sweep-flow-menu.json"
+}

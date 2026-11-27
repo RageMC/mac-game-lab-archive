@@ -1,0 +1,2 @@
+# Env-var findings that Mullion never reads (2026-11-12)
+DD2 lane = Mullion (D3D12->Metal). grep of ~/src/mullion-main: no hits for DXMT_ASYNC_PSO, VKD3D_SHADER_MODEL, VKD3D_FEATURE_LEVEL, VKD3D_CONFIG, DXVK_ENABLE_CACHE, D3D12_FORCE_FEATURE_LEVEL, DXMT_LOG_LEVEL. Only MULLION_* vars act. Before queueing a sweep for a VKD3D_/DXVK_/PROTON_ var, grep the source first: it is a guaranteed no-op. MULLION_LOG_LEVEL=error measured no gain (SWEEP-20261111-0659: 24.5 vs 24.4 fps).

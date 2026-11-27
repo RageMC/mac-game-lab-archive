@@ -1,0 +1,71 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-5",
+   "env": {
+    "MULLION_AIRCONV_SKIP": "cbuffer-bounds",
+    "MVK_CONFIG_FAST_MATH_ENABLED": "1",
+    "MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS": "0",
+    "MVK_CONFIG_SHOULD_MAXIMIZE_CONCURRENT_COMPILATION": "1"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "MULLION_AIRCONV_SKIP": "cbuffer-bounds",
+    "MVK_CONFIG_FAST_MATH_ENABLED": "1",
+    "MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS": "0"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS": "1",
+    "MVK_CONFIG_SHOULD_MAXIMIZE_CONCURRENT_COMPILATION": "1"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "mullion-airconv-skip-cbuffer-bounds",
+   "env": {
+    "MULLION_AIRCONV_SKIP": "cbuffer-bounds"
+   }
+  },
+  {
+   "name": "mvk-config-fast-math-enabled-1",
+   "env": {
+    "MVK_CONFIG_FAST_MATH_ENABLED": "1"
+   }
+  },
+  {
+   "name": "mvk-config-prefill-metal-command-buffers",
+   "env": {
+    "MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS": "0"
+   }
+  },
+  {
+   "name": "mvk-config-prefill-metal-command-buffers",
+   "env": {
+    "MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS": "1"
+   }
+  },
+  {
+   "name": "mvk-config-should-maximize-concurrent-co",
+   "env": {
+    "MVK_CONFIG_SHOULD_MAXIMIZE_CONCURRENT_COMPILATION": "1"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)"
+}

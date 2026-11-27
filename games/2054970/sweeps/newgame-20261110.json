@@ -1,0 +1,16 @@
+{
+ "window_s": 300,
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-newgame.json",
+ "rank_stage": "prologue",
+ "scene_timeout_s": 1300,
+ "run_s": 2000,
+ "variants": [
+  {
+   "name": "a2-newgame",
+   "env": {}
+  }
+ ],
+ "source": "deep dive 2026-11-10: A2 (gameplay at benchmark settings) never ran because FORBID aborted the New Game path; safe_if/click_text flow. window_s long so the deep dive can walk the creator to gameplay with gclick; 2026-11-10 13:20: scene_timeout 900->1300 (creator loads ~5 min after Normal mode), window 300",
+ "priority": 1
+}

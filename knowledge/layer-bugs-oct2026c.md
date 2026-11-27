@@ -1,0 +1,18 @@
+# Layer-level bugs from game fix repos (2026-10-28)
+- **Fiber/gs:0x20 (Tekken 8, hetthicker/tekken8-mac-fix):** on macOS Wine, gs points at pthread TSD during Windows code; gs:0x20 (Windows FiberData) is the QoS slot (0x8ff). GetCurrentFiber()->SwitchToFiber(0x8ff) crashes (access violation 0x907). Fix: patched ntdll.so swaps fiber ptr/QoS on each transition + kernelbase writes fiber ptr to the game-read slot. Applies to every fiber-using engine; same family as Archway/OverPass fiber probe in dxmt-forks-d3d12.md.
+- **Steam black window:** D3DMetal crashes in steamwebhelper GPU process; wined3d only gives FL 9_3. Workaround: DXVK d3d11 for steamwebhelper.exe + native Wine dxgi.
+- **D3DMetal 4.0b2 level-load crash (BO3, Wanli-Go/bo3-macos-fix):** fixed by proxy d3d11.dll changing one function pointer in D3DMetal's d3d11. Also: raw input advanced every other frame, ~40% mouse motion lost; ClipCursor-based fix works on D3DMetal and DXMT.
+- **NOTPROTON_RETINA=1 + D3DMetal:** only top-left quarter of frame shown magnified 2x; keep off.
+- **Pagonia (GPTK 4 b3):** minimap background blank on D3DMetal only (shader/stage unknown).
+- **DS2 lighting mod:** Wine frame limiter holds 54-55 FPS; MetalFX upscaling works via mod.
+- **Dormison/Sevoflurane:** presentation-time upscaling (Lanczos/MetalFX Spatial) decoupled from render res; msync.
+Open: gs fix not needed on CX27 (probe PASS both hosts, 2026-10-29); warp discard still unfixed upstream and in CX27.
+
+## winemac.drv OnMainThread self-deadlock (matanco64/wine-glcore-interpose) — checked 2026-10-28
+- Bug (README): Metal-backed window (D3DMetal/MoltenVK swapchain) gets a GL context after being visible -> viewWillDraw -> macdrv_update_opengl_context -> OnMainThread runs ON the main thread, queues a block to the main loop then dispatch_semaphore_wait(FOREVER) -> self-deadlock/beachball (Metal keeps presenting ~1 fps). Upstream Wine 10 cocoa_window.m/cocoa_opengl.m/cocoa_event.m. Right fix: run block inline if already on main thread.
+- Workaround dylib: hooks dispatch_semaphore_wait (main thread + FOREVER + caller in winemac.so) -> 2 ms slices pumping main runloop. Also GL 2.1->core-profile hook (CGLChoosePixelFormat) and #version 130/140->150 rewrite. Needs GLCORE_INTERPOSE=1 + DYLD_INSERT_LIBRARIES; x86_64 only. README tested only on Sikarugir Wine 10 / Project Reclaimer, not CrossOver.
+- **CX Preview winemac.so (x86_64-unix, Oct 14 build) has the same code**: disassembly of the OnMainThread-style helper (0x12c40..0x12de0 in `otool -tV`) = dispatch block to main queue, then if the wine-thread event queue is nil -> `dispatch_semaphore_wait(sem, DISPATCH_TIME_FOREVER)` (call at 0x12dab); no NSThread isMainThread check before it. So the bug is *present in code*; the only semaphore_wait call site in winemac.so is this one, so the dylib's caller filter would match.
+- Not verified dynamically: no GL+D3DMetal/Metal-swapchain Windows app owned/available to trigger it; no lldb sample of a hung process (none observed). Dylib built OK (/tmp/glcore-src/libglcore_interpose.dylib, clang, x86_64); never run in a bottle (scratch bottle d9mt-scratch exists; wineserver idle at check time).
+- Likely victims to try: GL launcher/CEF/Qt/Electron windows beside a D3DMetal swapchain in same process (rare; swapchain+GL in one window). No owned game has been seen beachballing for this reason yet.
+- Next: if a launcher beachballs on CX Preview, `sample <pid> 3` and look for OnMainThread->semaphore_wait on main thread, then try `GLCORE_INTERPOSE=1 GLCORE_INTERPOSE_PUMP=1 DYLD_INSERT_LIBRARIES=/tmp/glcore-src/libglcore_interpose.dylib` in the scratch bottle only.
+Sources: https://github.com/matanco64/wine-glcore-interpose

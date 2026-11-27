@@ -1,0 +1,42 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-2",
+   "env": {
+    "MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS": "0",
+    "WINEESYNC": "1"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS": "0"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "WINEESYNC": "1"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "mvk-config-prefill-metal-command-buffers",
+   "env": {
+    "MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS": "0"
+   }
+  },
+  {
+   "name": "wineesync-1",
+   "env": {
+    "WINEESYNC": "1"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

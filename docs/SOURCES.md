@@ -1,0 +1,1167 @@
+# Sources the runner has found (one line per source; grows every research round)
+Format: - <URL> | what | date found | yes/no/watch/dead | short note. Full detail: archive/SOURCES-pre-upkeep-20261104b.md (and archive/sources.md for pruned no/dead).
+Compact form (one line per source). Full history: archive/SOURCES-pre-upkeep-20261031.md
+
+- https://github.com/KhronosGroup/MoltenVK | upstream MoltenVK | 2026-10-27 | watch
+- https://github.com/nivogli/MoltenVK | Enshrouded perf fork | 2026-10-27 | watch
+- https://github.com/NotProtonNot/NotProton | NotProton | 2026-10-27 | watch
+- https://github.com/3Shain/dxmt | DXMT (D3D11 on Metal) | 2026-10-27 | watch
+- https://github.com/djnunocunhadev/enshrouded-mac-perfmod | Enshrouded perf mod | 2026-10-27 | watch
+- https://github.com/UzenUPoZiTiV4ik/fsr4-native-macos | FSR4 on Mac | 2026-10-27 | watch
+- https://80.lv/articles/delta-force-installs-kernel-level-spyware-anti-cheat-on-your-pc | Delta Force kernel AC article | 2026-10-27 | watch
+- https://alternativeto.net/news/2026/2/crossover-26-released-with-wine-11-ntsync-on-linux-and-support-for-many-new-games-on-mac | CrossOver 26 release news | 2026-10-27 | watch
+- https://api.github.com/repos/3Shain/dxmt/commits | DXMT GitHub API | 2026-10-27 | watch
+- https://api.github.com/repos/3Shain/dxmt/issues | DXMT GitHub API | 2026-10-28 | watch
+- https://api.github.com/repos/3Shain/dxmt/issues/246/comments | DXMT GitHub API | 2026-10-28 | watch
+- https://api.github.com/repos/3Shain/dxmt/releases | DXMT GitHub API | 2026-10-28 | watch
+- https://api.github.com/repos/KhronosGroup/MoltenVK/commits | MoltenVK GitHub API | 2026-10-28 | watch
+- https://api.github.com/repos/KhronosGroup/MoltenVK/issues | MoltenVK open issues | 2026-10-27 | watch
+- https://api.github.com/repos/KhronosGroup/MoltenVK/issues/2841/comments | MoltenVK #2841 comments API | 2026-10-28 | watch
+- https://api.github.com/repos/KhronosGroup/MoltenVK/pulls | MoltenVK open pull requests | 2026-10-28 | watch
+- https://api.github.com/repos/KhronosGroup/MoltenVK/releases | MoltenVK releases (1.4.2 latest) | 2026-10-28 | watch
+- https://api.github.com/repos/MathiasKowoll/MacGameFix/commits/c208299 | MacGameFix GitHub API | 2026-10-28 | watch
+- https://api.github.com/repos/MathiasKowoll/MacGameFix/commits/e91456b | MacGameFix GitHub API | 2026-10-28 | watch
+- https://api.github.com/repos/MathiasKowoll/MacGameFix/issues | MacGameFix GitHub API | 2026-10-28 | watch
+- https://api.github.com/repos/MathiasKowoll/MacGameFix/releases | MacGameFix GitHub API | 2026-10-28 | watch
+- https://api.github.com/repos/NotProtonNot/NotProton/commits | NotProton GitHub API | 2026-10-28 | watch
+- https://api.github.com/repos/NotProtonNot/NotProton/issues | NotProton GitHub API | 2026-10-27 | watch
+- https://api.github.com/repos/NotProtonNot/NotProton/issues/264/comments | NotProton GitHub API | 2026-10-28 | watch
+- https://api.github.com/repos/NotProtonNot/NotProton/releases | NotProton GitHub API | 2026-10-27 | watch
+- https://api.github.com/repos/UzenUPoZiTiV4ik/fsr4-native-macos/releases | fsr4-native-macos GitHub API | 2026-10-27 | watch
+- https://api.github.com/repos/athei/mach9/releases | athei/mach9 releases API | 2026-10-27 | watch
+- https://api.github.com/repos/djnunocunhadev/enshrouded-mac-perfmod/releases | enshrouded-mac-perfmod releases API | 2026-10-28 | watch
+- https://api.github.com/repos/nivogli/MoltenVK/branches | nivogli MoltenVK branches API | 2026-10-28 | watch
+- https://applegamingwiki.com/wiki/A_Dance_of_Fire_and_Ice | AppleGamingWiki A Dance of Fire and Ice | 2026-10-27 | watch
+- https://applegamingwiki.com/wiki/BeamNG.drive | AppleGamingWiki BeamNG.drive | 2026-10-27 | watch
+- https://applegamingwiki.com/wiki/CrossOver | AppleGamingWiki CrossOver page | 2026-10-28 | watch
+- https://applegamingwiki.com/wiki/Palworld | AppleGamingWiki Palworld | 2026-10-27 | watch
+- https://applegamingwiki.com/wiki/Red_Dead_Redemption_2 | AppleGamingWiki Red Dead Redemption 2 | 2026-10-27 | watch
+- https://applegamingwiki.com/wiki/Team_Fortress_2 | AppleGamingWiki Team Fortress 2 | 2026-10-27 | watch
+- https://appleinsider.com/articles/26/06/11/crossover-a-windows-to-mac-gaming-tool-goes-apple-silicon-only | CrossOver goes Apple Silicon only | 2026-10-27 | watch
+- https://appleinsider.com/articles/26/07/31/first-apple-silicon-native-crossover-build-in-testing-as-rosettas-end-nears | native ARM64 CrossOver build | 2026-10-28 | yes
+- https://blog.kowatek.com/?p=90560 | Marvel Rivals ban claims (low quality) | 2026-10-27 | watch
+- https://brokenbuilds.gg/enshrouded/patch-notes/enshrouded-patch-notes | Enshrouded patch notes aggregator | 2026-10-28 | watch
+- https://codeweavers.com/compatibility/crossover/forum/once-human?msg=312211 | CodeWeavers once human forum | 2026-10-27 | watch
+- https://codeweavers.com/compatibility/crossover/forum/the-elder-scrolls-online?msg=150790 | CodeWeavers the elder scrolls online forum | 2026-10-27 | watch
+- https://codeweavers.com/compatibility/crossover/the-quinfall | CodeWeavers the quinfall rating | 2026-10-27 | watch
+- https://codeweavers.helpjuice.com/en_US/anti-cheat | CodeWeavers anti-cheat policy | 2026-10-27 | watch
+- https://developer.apple.com/forums/thread/830692 | Apple dev forum thread 830692 | 2026-10-28 | watch
+- https://en.softonic.com/articles/arc-raiders-now-requires-denuvo-anti-cheat-for-all-players | ARC Raiders Denuvo AC mandatory | 2026-10-27 | watch
+- https://enshrouded.com/en-US/news/category/hot-fixes | Enshrouded official hotfix news | 2026-10-28 | watch
+- https://feedback.vrchat.com/bug-reports/p/macos-and-eac | VRChat macOS EAC bug thread | 2026-10-27 | watch
+- https://forum.warthunder.com/t/rosetta-2-discontinue-soon-so-is-macos-player-of-war-thunder/316247 | War Thunder Rosetta end thread | 2026-10-28 | watch
+- https://forums.elderscrollsonline.com/en/discussion/comment/8437026 | ESO forum comment | 2026-10-27 | watch
+- https://forums.playdeadlock.com/threads/mac-os-compatibility.7973 | Deadlock Mac forum thread | 2026-10-28 | watch
+- https://gamingonlinux.com/2024/12/delta-force-developer-mentions-they-will-look-at-supporting-steam-deck-linux | Delta Force Deck/Linux AC | 2026-10-27 | watch
+- https://gamingonlinux.com/2026/09/wardogs-developers-clarify-linux-support-via-proton-may-come-later | WARDOGS EAC Proton status | 2026-10-27 | watch
+- https://github.com/3Shain/dxmt/commits/main | DXMT main commits | 2026-10-27 | watch
+- https://github.com/3Shain/dxmt/issues | DXMT issues | 2026-10-28 | watch
+- https://github.com/3Shain/dxmt/issues/141 | DXMT #141 ANGLE SwapChain11 EGL_BAD_ALLOC (open) | 2026-10-27 | watch
+- https://github.com/3Shain/dxmt/issues/228 | DXMT #228 Buffer<float3> typed view bug (open) | 2026-10-27 | watch
+- https://github.com/3Shain/dxmt/issues/229 | DXMT #229 NV12 texture/MF video (open) | 2026-10-27 | watch
+- https://github.com/3Shain/dxmt/issues/230 | DXMT #230 UE5 dx11 timestamp calibration assert (open) | 2026-10-27 | watch
+- https://github.com/3Shain/dxmt/issues/244 | DXMT #244 Steep requires sample count 8 (open) | 2026-10-27 | watch
+- https://github.com/3Shain/dxmt/issues/246 | DXMT #246 Texture3D UAV slice, DayZ crash (open) | 2026-10-27 | watch
+- https://github.com/3Shain/dxmt/pull/251 | DXMT #251 coherentEventCompletion PR (open, True bug) | 2026-10-27 | watch
+- https://github.com/3Shain/dxmt/releases | DXMT releases (v0.80 latest) | 2026-10-27 | watch
+- https://github.com/3Shain/wine/releases/download/v8.16-3shain/wine.tar.gz | DXMT CI Wine SDK tarball | 2026-10-28 | watch
+- https://github.com/Gcenx/game-porting-toolkit/releases | Gcenx GPTK builds | 2026-10-28 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues | MoltenVK open issues | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2573 | MoltenVK #2573 layout-support UAB limits (fixed locally) | 2026-10-28 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2841 | MoltenVK #2841 Enshrouded perf, nivogli/KosmicKrisp thread | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2864 | MoltenVK #2864 query reset marks available (fixed locally) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2876 | MoltenVK #2876 device-address buffer destroy (fixed locally) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2878 | MoltenVK #2878 debug callback clobbers loader word (fixed) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2879 | MoltenVK #2879 query/command pool UAF (fixed locally) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2880 | MoltenVK #2880 D32S8 one-aspect copy writes both (open) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2881 | MoltenVK #2881 MSAA depth/color copy corruption (fixed locally) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2882 | MoltenVK #2882 robustBufferAccess issue (open) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2883 | MoltenVK #2883 pass-through tess draws nothing (not repro) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2884 | MoltenVK #2884 residency-set lock hang (open, switch added) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2885 | MoltenVK #2885 3D view regression (fixed via 2887) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2886 | MoltenVK #2886 tess PrimitiveID per-instance (fixed locally) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2890 | MoltenVK #2890 residency set eviction cliff (switch added) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2893 | MoltenVK #2893 compute barrier/concurrent proposal (no patch) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/pull/2822 | MoltenVK #2822 argument buffer rebind PR (skipped, dup) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/pull/2860 | MoltenVK #2860 retain refs after wait (merged) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/pull/2871 | MoltenVK #2871 DEVICE_LOST swapchain PR (skipped) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/pull/2873 | MoltenVK #2873 clear-attachments descriptor fix (merged) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/pull/2875 | MoltenVK #2875 framebuffer fetch PR (emulator-only) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/pull/2887 | MoltenVK #2887 3D-image 2D view PR (merged) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/pull/2889 | MoltenVK #2889 partial descriptor buffer index PR (merged) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/pull/2891 | MoltenVK #2891 barrier stages PR (in nivogli branch) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/pull/2892 | MoltenVK #2892 tess scratch OOM (in branch) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/pull/2892.patch | PR 2892 patch file | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/pull/2893 | MoltenVK #2893 compute barrier/concurrent proposal (no patch) | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/pulls | MoltenVK open pull requests | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/pulls?q=is%3Apr+sort%3Aupdated-desc | MoltenVK PR list, sorted by updated | 2026-10-27 | watch
+- https://github.com/KhronosGroup/MoltenVK/releases | MoltenVK releases (1.4.2 latest) | 2026-10-27 | watch
+- https://github.com/MathiasKowoll/MacGameFix | MacGameFix per-game fix DLLs | 2026-10-27 | watch
+- https://github.com/MathiasKowoll/MacGameFix/blob/main/process-features.json | MacGameFix per-game feature catalog | 2026-10-28 | watch
+- https://github.com/MathiasKowoll/MacGameFix/commits/main | MacGameFix commits | 2026-10-28 | watch
+- https://github.com/MathiasKowoll/MacGameFix/releases | MacGameFix releases (v1.5.8) | 2026-10-28 | watch
+- https://github.com/NotProtonNot/NotProton/actions/runs/40732496865 | NotProton CI run for #270 fix | 2026-10-27 | watch
+- https://github.com/NotProtonNot/NotProton/commit/1a1f9fc555ee98e08d683885b7c4ad12810bf54d | NotProton Steam-shim CEG fix | 2026-10-27 | watch
+- https://github.com/NotProtonNot/NotProton/issues | NotProton issues | 2026-10-27 | watch
+- https://github.com/NotProtonNot/NotProton/issues/185 | NotProton #185 saves on NTFS drives (Tuxera bug) | 2026-10-28 | watch
+- https://github.com/NotProtonNot/NotProton/issues/252 | NotProton #252 DualSense triggers need USB hotplug | 2026-10-27 | watch
+- https://github.com/NotProtonNot/NotProton/issues/256 | NotProton #256 DMC3 loading, GStreamer codecs (closed) | 2026-10-27 | watch
+- https://github.com/NotProtonNot/NotProton/issues/257 | NotProton #257 single Dock icon request | 2026-10-27 | watch
+- https://github.com/NotProtonNot/NotProton/issues/263 | NotProton #263 wheel skips weapons, NotProton only | 2026-10-27 | watch
+- https://github.com/NotProtonNot/NotProton/issues/264 | NotProton #264 Deadlock crash, maybe M1-only | 2026-10-27 | watch
+- https://github.com/NotProtonNot/NotProton/issues/270 | NotProton #270 Lara Croft crash, fixed on main | 2026-10-27 | watch
+- https://github.com/NotProtonNot/NotProton/issues/52 | NotProton #52 1.0.3 unsigned, won't launch macOS 27.2 | 2026-10-27 | watch
+- https://github.com/NotProtonNot/NotProton/pull/156 | NotProton #156 Game Mode PR (open) | 2026-10-28 | watch
+- https://github.com/NotProtonNot/NotProton/pull/228 | NotProton #228 NotProton PR (unspecified) | 2026-10-28 | watch
+- https://github.com/NotProtonNot/NotProton/pull/267 | NotProton #267 GPTK/D3DMetal switcher, MetalFX PR | 2026-10-28 | watch
+- https://github.com/NotProtonNot/NotProton/pull/90 | NotProton #90 Game Mode PR (open) | 2026-10-28 | watch
+- https://github.com/NotProtonNot/NotProton/releases | NotProton releases (v1.2.2) | 2026-10-27 | watch
+- https://github.com/SergioB/d2r-macos-wine-fix/tree/main/patches | D2R macOS vkd3d patches | 2026-10-27 | watch
+- https://github.com/UzenUPoZiTiV4ik/fsr4-native-macos/issues | fsr4-native-macos issues | 2026-10-27 | watch
+- https://github.com/UzenUPoZiTiV4ik/fsr4-native-macos/pull/13 | fsr4 CX26 lib64 PR (n/a) | 2026-10-28 | watch
+- https://github.com/UzenUPoZiTiV4ik/fsr4-native-macos/releases | fsr4-native-macos releases (v2.2) | 2026-10-27 | watch
+- https://github.com/allquixotic/MoltenVK/blob/enshrouded-v19-audited/Docs/Enshrouded-v19-audit.txt | allquixotic Enshrouded v19 audit | 2026-10-28 | watch
+- https://github.com/allquixotic/MoltenVK/commit/90d09291a422 | allquixotic adaptive indirect fix | 2026-10-28 | watch
+- https://github.com/athei/mach9 | athei Mach9 arm64 Wine+FEX repo | 2026-10-27 | watch
+- https://github.com/athei/mach9/releases/download/arm64-11.20-4/wine-arm64-11.20-4-macos-arm64.tar.xz | athei Wine arm64-11.20-4 tarball | 2026-10-27 | watch
+- https://github.com/athei/wine-build | old name of athei/mach9 (redirects) | 2026-10-27 | watch
+- https://github.com/codeWonderland/neutron/tree/main/tools/d3dprobe | d3dprobe D3D11 test tools | 2026-10-28 | watch
+- https://github.com/djnunocunhadev/enshrouded-mac-perfmod/issues/1 | enshrouded-mac-perfmod issue 1 | 2026-10-27 | watch
+- https://github.com/djnunocunhadev/enshrouded-mac-perfmod/releases | enshrouded-mac-perfmod releases (v1.0.1) | 2026-10-27 | watch
+- https://github.com/djnunocunhadev/enshrouded-mac-perfmod/releases/tag/v1.0.1 | enshrouded-mac-perfmod releases (v1.0.1) | 2026-10-27 | watch
+- https://github.com/nivogli/MoltenVK/commits/enshrouded-v19 | nivogli enshrouded-v19 commits | 2026-10-27 | watch
+- https://github.com/webmonarch/crossover-dx12-fix | D3DMetal swap for CX26 DX12 | 2026-10-27 | watch
+- https://gitlab.winehq.org/wine/wine/-/raw/master/dlls/winemac.drv/macdrv_main.c | winemac.drv source (scrolling) | 2026-10-28 | watch
+- https://iphonesoft.fr/2026/06/15/gptk-4-macos-27-golden-gate-top-jouer-jeux-windows-mac-crossover | GPTK 4 / macOS 27 news (fr) | 2026-10-27 | watch
+- https://korben.info/en/game-porting-toolkit-4-windows-games-smooth-mac.html | GPTK 4 overview | 2026-10-28 | watch
+- https://linuxiac.com/dxvk-3-1-1-brings-fixes-for-skyrim-se-rayman-3-and-more | DXVK 3.1.1 release news | 2026-10-28 | watch
+- https://macgamingdb.app/blog/how-to-play-windows-games-on-mac | MacGamingDB how-to blog | 2026-10-27 | watch
+- https://macgamingdb.app/games/1203620 | MacGamingDB Enshrouded page | 2026-10-27 | watch
+- https://macgamingdb.app/games/arc-raiders | MacGamingDB arc raiders reports | 2026-10-27 | watch
+- https://macgamingdb.app/games/battlefield-6 | MacGamingDB battlefield 6 reports | 2026-10-27 | watch
+- https://macgamingdb.app/games/dead-by-daylight | MacGamingDB dead by daylight reports | 2026-10-27 | watch
+- https://macgamingdb.app/games/grand-theft-auto-v-enhanced | MacGamingDB grand theft auto v enhanced reports | 2026-10-27 | watch
+- https://macgamingdb.app/games/overwatch-2 | MacGamingDB overwatch 2 reports | 2026-10-27 | watch
+- https://macgamingdb.app/games/red-dead-redemption-2 | MacGamingDB red dead redemption 2 reports | 2026-10-27 | watch
+- https://macmagazine.com.br/post/2026/07/31/crossover-27-ganha-versao-de-teste-com-suporte-a-chips-apple-silicon | CrossOver 27 test build (pt) | 2026-10-28 | watch
+- https://macpaw.com/explore/mac-gaming-guide | MacPaw Mac gaming guide | 2026-10-28 | watch
+- https://macpaw.com/how-to/play-palworld-mac | MacPaw Palworld Mac guide | 2026-10-27 | watch
+- https://macpaw.com/mac-gaming-guide | MacPaw Mac gaming guide | 2026-10-27 | watch
+- https://macworld.com/article/2276922/crossover-for-mac-review.html | Macworld CrossOver review | 2026-10-27 | watch
+- https://onlineservices.epicgames.com/en-US/news/epic-online-services-launches-anti-cheat-support-for-linux-mac-and-steam-deck | EOS anti-cheat Mac/Linux support | 2026- | watch
+- https://phoronix.com/news/KosmicKrisp-Vulkan-1.4 | KosmicKrisp Vulkan 1.4 news | 2026-10-28 | watch
+- https://phoronix.com/news/Wine-11.20-Released | Wine 11.20 release news | 2026-10-28 | watch
+- https://raw.githubusercontent.com/KhronosGroup/MoltenVK/main/README.md | MoltenVK README (maintenance notice) | 2026-10-28 | watch
+- https://raw.githubusercontent.com/MathiasKowoll/MacGameFix/main/process-features.json | MacGameFix feature catalog (raw) | 2026-10-28 | watch
+- https://steamcharts.com/top | Steam top-played games list | 2026-10-28 | watch
+- https://steamcharts.com/top/p.2 | Steam top-played games list | 2026-10-28 | watch
+- https://steamcommunity.com/app/3527290/discussions/2/807971325890269211 | Steam discussion thread | 2026-10-27 | watch
+- https://steamcommunity.com/app/440/discussions/0/4337599680244495245 | Steam discussion thread | 2026-10-27 | watch
+- https://steamdb.info/patchnotes/26082781 | Enshrouded 1.0.0.3 patchnotes SteamDB | 2026-10-28 | watch
+- https://tier1settings.com/enshrouded-crashing-fix | Enshrouded crash fix guide | 2026-10-28 | watch
+- https://updates.mach9.app/Mach9.dmg | Mach9.app installer dmg | 2026-10-27 | watch
+- https://wikily.gg/enshrouded/patches | Enshrouded patches aggregator | 2026-10-28 | watch
+- https://www.applegamingwiki.com/wiki/CrossOver | AppleGamingWiki CrossOver page | 2026-10-27 | watch
+- https://www.applegamingwiki.com/wiki/Deadlock | AppleGamingWiki Deadlock | 2026-10-28 | watch
+- https://www.applegamingwiki.com/wiki/Geometry_Dash | AppleGamingWiki Geometry Dash | 2026-10-27 | watch
+- https://www.codeweavers.com/blog/jschmid/2026/02/24/crossover-preview-is-our-thank-you | CrossOver Preview announcement blog | 2026-10-28 | watch
+- https://www.codeweavers.com/blog/mjohnson/2026/06/11/whats-in-and-whats-out-for-crossover-27 | What's in/out for CrossOver 27 | 2026-10-28 | watch
+- https://www.codeweavers.com/blog/mjohnson/2026/06/whats-in-and-whats-out-for-crossover-27 | What's in/out for CrossOver 27 | 2026-10-27 | watch
+- https://www.codeweavers.com/blog/mjohnson/2026/2 | CodeWeavers Feb 2026 blog index | 2026-10-27 | watch
+- https://www.codeweavers.com/blog/mjohnson/2026/5/18/finally-diablo-iv-and-overwatch-are-playable-with-crossover-261-macos-265 | CrossOver 26.1 Diablo IV/Overwatch | 202 | watch
+- https://www.codeweavers.com/blog/mjohnson/2026/6/11/whats-in-and-whats-out-for-crossover-27 | What's in/out for CrossOver 27 | 2026-10-28 | watch
+- https://www.codeweavers.com/blog/mjohnson/2026/7/31/crossover-preview-the-right-to-bear-arm64-on-mac | CrossOver Preview ARM64 blog | 2026-10-28 | watch
+- https://www.codeweavers.com/compatibility/crossover/aion-2 | CodeWeavers aion 2 rating | 2026-10-27 | watch
+- https://www.codeweavers.com/compatibility/crossover/beamng | CodeWeavers beamng rating | 2026-10-27 | watch
+- https://www.codeweavers.com/compatibility/crossover/enshrouded | CodeWeavers enshrouded rating | 2026-10-27 | watch
+- https://www.codeweavers.com/compatibility/crossover/forum/grand-theft-auto-v?msg=309459 | CodeWeavers grand theft auto v forum | 2026-10-27 | watch
+- https://www.codeweavers.com/compatibility/crossover/forum/nier-automata?msg=353874 | CodeWeavers nier automata forum | 2026-10-28 | watch
+- https://www.codeweavers.com/compatibility/crossover/forum/satisfactory?msg=351506 | CodeWeavers satisfactory forum | 2026-10-28 | watch
+- https://www.codeweavers.com/compatibility/crossover/forum/snowrunner?msg=341266 | CodeWeavers snowrunner forum | 2026-10-28 | watch
+- https://www.codeweavers.com/compatibility/crossover/megabonk | CodeWeavers megabonk rating | 2026-10-27 | watch
+- https://www.codeweavers.com/compatibility/crossover/rust | CodeWeavers rust rating | 2026-10-27 | watch
+- https://www.codeweavers.com/compatibility/crossover/slay-the-spire-2 | CodeWeavers slay the spire 2 rating | 2026-10-27 | watch
+- https://www.codeweavers.com/compatibility/crossover/terraria | CodeWeavers terraria rating | 2026-10-27 | watch
+- https://www.codeweavers.com/compatibility/crossover/the-quinfall | CodeWeavers the quinfall rating | 2026-10-27 | watch
+- https://www.codeweavers.com/compatibility/crossover/tips/the-quinfall/game-will-not-run | Quinfall XIGNCODE3 tip | 2026-10-27 | watch
+- https://www.codeweavers.com/compatibility/crossover/vrchat | CodeWeavers vrchat rating | 2026-10-27 | watch
+- https://www.codeweavers.com/crossover/changelog | CrossOver changelog (tops at 26.3.0) | 2026-10-27 | watch
+- https://www.codeweavers.com/preview | CrossOver Preview Center (login) | 2026-10-28 | watch
+- https://www.gamerfuzion.com/enshrouded-hotfix-1-0-0-3-patch-notes-crash-fixes-early-access-rewards-save-migration | Enshrouded hotfix 1.0.0.3 notes | 2026-10-28 | watch
+- https://www.gamingonlinux.com/2026/06/arc-raiders-is-broken-for-some-linux-steamos-players-but-a-fix-is-on-the-way | ARC Raiders Linux ARAV1011 error | 2026-10-27 | yes
+- https://www.gamingonlinux.com/2026/06/valve-update-proton-hotfix-for-arc-raiders-compatibility-on-linux-steamos | Proton Hotfix for ARC Raiders | 2026-10-27 | watch
+- https://www.gamingonlinux.com/2026/08/dead-by-daylight-will-be-testing-out-denuvo-anti-cheat-and-other-systems-soon | DbD Denuvo AC trials | 2026-10-27 | watch
+- https://www.ggrecon.com/guides/valorant-mac | Valorant on Mac guide | 2026-10-27 | watch
+- https://www.ithinkdiff.com/game-porting-toolkit-4-gta-v-66-percent-performance-gain | GPTK 4 GTA V perf article | 2026-10-28 | watch
+- https://www.ithinkdiff.com/notproton-steam-play-macos | NotProton overview article | 2026-10-28 | watch
+- https://www.keengamer.com/articles/guides/enshrouded-1-0-patch-notes-all-new-features-and-changes | Enshrouded 1.0 patch notes | 2026-10-27 | watch
+- https://www.linuxcompatible.org/story/fex2610-released-avxvnni-support-and-diskcache-fixes | FEX-2610 release news | 2026-10-28 | watch
+- https://www.mactech.com/2026/07/16/apples-game-porting-toolkit-4-beta-makes-the-mac-a-more-viable-gaming-platform | GPTK 4 beta news | 2026-10-28 | watch
+- https://www.macworld.com/article/3096249/slay-the-spire-2-review.html | Slay the Spire 2 Mac review | 2026-10-27 | watch
+- https://www.phoronix.com/news/Easy-Anti-Cheat-Linux | EAC on Linux news | 2026-10-28 | watch
+- https://www.phoronix.com/news/KosmicKrisp-Parity | KosmicKrisp Vulkan 1.4 news | 2026-10-27 | watch
+- https://www.phoronix.com/news/KosmicKrisp-Vulkan-1.4-2026 | KosmicKrisp Vulkan 1.4 news | 2026-10-27 | watch
+- https://www.phoronix.com/news/Wine-11.19-Released | Wine 11.19 release news | 2026-10-28 | watch
+- https://www.protondb.com/app/1203620 | ProtonDB Enshrouded | 2026-10-28 | watch
+- https://www.warp2search.net/story/wine-staging-1120-ships-with-arm64ec-debugging-and-app-fixes | Wine Staging 11.20 news | 2026-10-28 | watch
+- https://www.winehq.org/pipermail/wine-cvs/2014-May/101937.html | 2014 Wine precise-scrolling commit | 2026-10-28 | watch
+- https://zaikei.co.jp/article/20260721/862123.html | CrossOver news (jp) | 2026-10-28 | watch
+- https://github.com/JellyBean47/wyn | Wyn: Whisky-derived wrapper, per-game profiles (verified vs guessed), | 2026-10-28 | watch | 222 commits, 0 stars; 6 issues unread (API rate limited)
+- https://github.com/gxgl/Kegworks | Kegworks: Sikarugir fork, Wineskin successor; toggles D3DMetal/DXMT/DX | 2026-10-28 | no | no releases/recipes on page
+- https://github.com/Alien4042x/WineForge | WineForge: Wine 11.20 source tree, D3DMetal+DXMT per-process, WFUSync, | 2026-10-28 | watch | env vars/DLL overrides recorded in people-and-projects
+- https://github.com/devcheckra1n/dram | Dram: single-file Python CLI manager (Whisky successor); FFIX/Memoria | 2026-10-28 | no | DXVK 3.x "No adapters", 1.10.3 black screen on Apple Silicon
+- https://github.com/notpop/steam-on-m1-wine | Steam on M1 via Wine 11 + DXMT fork (debug/present-path-tracing, fixes | 2026-10-28 | watch | 2D/low-spec only
+- https://github.com/frankea/Whisky | Whisky fork: Wine 11.0, DXMT default, GameDB.json 80+ per-game configs | 2026-10-28 | watch | GameDB.json not yet read: next step
+- https://github.com/gauthierpiarrette/highball | Highball: native app, Wine+DXMT/D3DMetal/DXVK, uses open CC0 compat DB | 2026-10-28 | watch
+- https://github.com/gauthierpiarrette/highball-db | Open compat DB: db/games/*.json (status+provenance), recipes/, anticheat.json (1166 title… | ? | watch
+- https://github.com/truwa/doom2016-launcher | DOOM 2016 GOG on Mac via KosmicKrisp; patched KK for pre-M5 (depthBounds) | 2026-10-28 | watch
+- https://github.com/LuMiSxh/Arknights-MacOS-Runtime | Patch-gated WineCX 11.17 + post-0.80 DXMT; audio-follow-default, hw cursor, ACE, CEF patc… | 2026-10-28 | watch
+- https://github.com/CleversonBamberg/skyrim-mac | Skyrim SE on Apple Silicon Wine+D3DMetal; WMA/xwm->wav, FUZ voices | 2026-10-28 | watch
+- https://github.com/rudolphh/stepover | Stepover: CrossOver-source Wine + D3DMetal/DXMT/DXVK app, brew cask | 2026-10-28 | watch
+- https://github.com/xSeraphic/Sili | Whisky fork Wine 11+DXMT, self-hosted engine | 2026-10-28 | watch
+- https://github.com/tonianev/uncork | Rust orchestrator Wine/DXMT/DXVK/Steam | 2026-10-28 | watch
+- https://github.com/alexwinskii/steam-on-m1-wine | prebuilt DXMT+winemac.so macOS26 Wine 11.0 | 2026-10-28 | watch
+- https://github.com/niltonperimneto/mesa | Mesa KosmicKrisp work for Wine/Whisky | 2026-10-28 | watch
+- https://github.com/athei/mesa | Mesa KK patches for arm64 Wine (already in KB) | 2026-10-28 | watch
+- https://github.com/RayAnd/Positron | Native Steam Play compat layer SwiftUI | 2026-10-28 | watch
+- https://github.com/kageroumado/sevoflurane | Steam as Mac app, hidden Windows Steam in Wine | 2026-10-28 | watch
+- https://github.com/metalsharp/MetalSharp | MetalSharp wrapper | 2026-10-28 | watch
+- https://github.com/riooh/Chardonnay | DXMT fix layer for Gcenx Wine | 2026-10-28 | watch
+- https://youtube.com/@MacGameTest | MacGameTest YouTube (perf tests M4/M5) | 2026-10-28 | watch
+- https://github.com/amithm3/metro2033-redux-nextgen-crossover-fix | Metro 2033 Redux next-gen D3DMetal crash: dinput8.dll proxy, DX11->DX1 | 2026-10-28 | yes | created 2026-10-28
+- https://github.com/fladnaG86/MACxus | MACxus: unofficial Mac port of Xodus Nexus (Game Pass/Xbox PC) via Cro | 2026-10-28 | yes | 36 stars
+- https://github.com/fladnaG86/FH2-Port-AppleSilicon | Forza Horizon 2 (Azimuth) on Mac via CrossOver + D3DMetal, D3D12 layer | 2026-10-28 | yes | needs own Azimuth copy
+- https://github.com/BabyJoda420/WovenGames | WovenGames: free/open-source engine that runs Windows Steam games from | 2026-10-28 | yes | no CrossOver
+- https://github.com/samdoidge/uo-outlands-mac | UO Outlands on M4 Pro: Wine + Sikarugir + D3DMetal, Razor/ClassicUO | 2026-10-28 | watch | free-to-play
+- https://github.com/dan7554/swgr-mac | STAR WARS Galactic Racer (4078430) on GPTK 4 beta 3 D3DMetal + Rosetta | 2026-10-28 | yes | key findings doc
+- https://github.com/M4rc68/kosmickrisp-x86_64 | KosmicKrisp x86_64 variant, created 2026-10-16, README only | 2026-10-28 | watch
+- https://github.com/cyber-prinzesse/Cosmopolitan | Cosmopolitan repo updated 2026-10-28 (unread: not clearly game related) | 2026-10-28 | no
+- https://github.com/PlayHubHQDK/playhub | playhub, pushed 2026-10-28 (unread) | 2026-10-28 | no
+- https://www.techspot.com/community/topics/modders-are-trying-to-bring-game-pass-and-xbox-games-to-mac-and-linux.298426/ | Xodus / Game Pass on Mac news | 2026-10-28 | watch
+- https://www.opensourceforu.com/2026/08/xodus-brings-native-pc-game-pass-support-to-linux-and-macos/ | Xodus Linux/macOS news (Aug 2026) | 2026-10-28 | no
+- https://www.gamingonlinux.com/2026/10/metro-2033-redux-and-metro-last-light-redux-next-gen-update-are-out-now/ | Metro Redux next-gen update 23 Oct 2026 | 2026-10-28 | watch
+- https://codeweavers.com/compatibility/crossover/tips/metro-2033-redux/fix-missing-walls-glitchy-textures-2405 | CodeWeavers Metro 2033 tessellation tip (CX 24.0.5) | 20 | watch
+- https://pixelport.app | PixelPort: tool running Windows Steam via Wine + DXMT, claims 11,000+ | 2026-10-28 | yes | https://www.smartworld.it/news/pixelport-giocare-mac-giochi-
+- https://github.com/metalsharp/VKD3D-Proton-MacOS | VKD3D-Proton + custom MoltenVK (D3D12->VK->Metal), SM6.8, optional RT env, x86_64 Wine an… | 2026-10-28 | yes | 7 stars
+- https://github.com/metalsharp/MetalSharp-Wine | Wine 11.20 native arm64 app, FEX ARM64EC/WoW64, no Rosetta, D3D9-12 on Metal; needs macOS… | 2026-10-28 | yes | 38 stars
+- https://github.com/McKack/overpass-runtime | DXMT main + D3D12/NVAPI/NGX (DLSS->MetalFX) + mtld3d D3D9, no GPTK; early | 2026-10-28 | yes | also McKack/overpass-wine
+- https://github.com/athei/mtld3d | mtld3d D3D9->Metal by Alexander Theissen (athei) | 2026-10-28 | watch | seen via overpass-runtime
+- https://github.com/AndrewTriesToCode/bg3mfx | BG3 MetalFX frame-gen/upscaling mod, claims +50-100% fps | 2026-10-28 | yes | 18 stars; AI-assisted
+- https://github.com/DuolaD/MetalStream | Streamline sl.interposer replacement: DLSS/DLSS-G -> GPTK nvngx -> MetalFX | 2026-10-28 | yes | DX12 games
+- https://github.com/dappermint/winecx-gptk | CI Wine 11.19 rebased from CrossOver 26.3 for D3DMetal (frankea/Whisky fork); KosmicKrisp… | 2026-10-28 | yes | also dappermint/winecx branch wine1119
+- https://github.com/playarchway/archway-wine | Archway Wine 11.20 + 4 macOS patches (D3DMetal macdrv_functions table, GS base for D3DMet… | 2026-10-28 | yes | also archway-runtime
+- https://github.com/klotzbrocken/MacShade | ReShade 6.8 for native macOS games (Vulkan/GL/Metal) | 2026-10-28 | watch | 18 stars
+- https://github.com/fourlexboehm/neutron | Proton-style Steam compat tool: arm64 Wine ARM64EC + FEX + DXMT, no Rosetta | 2026-10-28 | yes | AI-built
+- https://github.com/Irz-Z/wine-macos-native | native arm64 Wine + FEX ARM64EC patches (TEB without x18, WINEARM64ECEMU) | 2026-10-28 | yes | base citi94/wine-macos-arm64
+- https://github.com/rhas1/DXMetal | Scripts: Sikarugir + Wine 11 + D3DMetal/DXMT + Windows Steam in one app | 2026-10-28 | watch
+- https://github.com/koels-net/mcsoda | Wine 11 x86_64 Rosetta, Valve base, msync; notes why FEX/ARM64EC on macOS 27 blocked by M… | 2026-10-28 | yes | useful analysis
+- https://github.com/Wooloomooloo2/bloodborne_mac_port | Bloodborne PS4 code under Rosetta, native Metal | 2026-10-28 | no | 197 stars; console, off-goal
+- https://github.com/rubymatrix/xi-on-anything | FFXI static recompilation x86->native | 2026-10-28 | watch | 21 stars
+- https://github.com/macgamers/playable-games | list of Windows games playable on Mac | 2026-10-28 | watch
+- https://github.com/SamiCakiral/Aion2MacBridge | AION 2 on CrossOver + NotProton bridge | 2026-10-28 | watch
+- https://github.com/PatrickDamouni/same-source-three-drivers | Slang benchmark Metal vs MoltenVK vs KosmicKrisp: MVK barrier = encoder end + MTLFence ~1… | 2026-10-28 | yes | KK Vulkan 1.4 conformant Sept 2026
+- https://github.com/DmitriiTrifonov/wolf-kosmickrisp | Wolfenstein TNO via Zink+KK under NotProton; KK patches (render pass merging, cmd allocat… | 2026-10-28 | yes | patch ideas for KK/MVK
+- https://github.com/ozturkmert1212/rl-eac-macos | Rocket League online with genuine EAC on Apple silicon (M5 Pro, DXMT) via VM | 2026-10-28 | watch | EAC Linux mode
+- https://github.com/StonkGuy/steamac | steamac fork: libkrun SteamOS VM + patched FEX (ptrace/signals) -> genuine EAC (VRChat, M… | 2026-10-28 | yes | anti-cheat route
+- https://github.com/LukeOkk/SteamARM | Linux Steam + Proton via FEX + lxrun, no VM | 2026-10-28 | watch | experimental
+- https://github.com/MAlMazrou/warzag | Warframe on Mac app: Wine+FEX+DXMT | 2026-10-28 | watch | game-specific
+- https://github.com/Rakanrkk/RA3EP1Mac | RA3 Uprising Mac via Rosetta+Wine+mtld3d (D3D9) | 2026-10-28 | no | D3D9 game
+- https://github.com/4kord/AACMac | ArcheAge Classic launcher Wine+MTLd3D+rosettax87 | 2026-10-28 | watch
+- https://github.com/liminavm/mesa | limina KK host patches + guest venus/zink | 2026-10-28 | watch | VM project
+- https://github.com/shadexternals/mesa-kosmickrisp | automated universal KK builds | 2026-10-28 | watch
+- https://github.com/arvindfroi/FEX | FEXCore for AnyPS5 macOS | 2026-10-28 | no | console
+- https://github.com/MuratDugan/UniveEngine | wrapper engine builds | 2026-10-28 | watch
+- https://github.com/utmapp/d3dmetal-native | UTM: D3DMetal.framework hosted by native (non-Wine) macOS apps via GFXT host impl; shared… | 2026-10-28 | yes | 19 stars; useful to understand GFXT interface
+- https://github.com/zienert/freequay | Wine from CrossOver 26.3 open source + per-game AppleGamingWiki rules; tested M1 Air macO… | 2026-10-28 | yes | v0.5.0
+- https://github.com/coachfreak/reskate-mac | ReSkate launcher: GameHub Wine 11 + GPTK 4.0-2; fixes: empty C:\windows\Fonts -> steamweb… | 2026-10-28 | yes | 9 stars
+- https://github.com/chansekhung/unwine | Steam Play for Mac: Sikarugir Wine + DXMT/DXVK/KK + NotProton bridge; per-game layer advi… | 2026-10-28 | yes
+- https://github.com/playarchway/archway-runtime | (known family) runtime bundle | 2026-10-28 | watch
+- https://github.com/Erkosh-IT/miras | small wrappers/advisors (GPTK/Whisky based) | 2026-10-28 | no | little new
+- https://github.com/Broyojo/hadron | Open-source "Proton for Mac": native arm64 Wine + FEX + mtld3d (D3D9) / DXMT (D3D11) / vk… | 2026-10-28 | yes | 42 stars, Discord; see knowledge/hadron-findings.md
+- https://github.com/macgameport/cities-skylines-2-macos | CS2 on Wine 11.16 + DXMT v0.80 (self-built engine), alt-tab freeze fix, Paradox mods work… | 2026-10-28 | yes | relevant to gamelab CS2
+- https://github.com/maxr0ssi/bfme-mac | BFME2/RotWK fixes: loadtime 3min->12s, fps 10->30 | 2026-10-28 | watch | D3D9 RTS
+- https://github.com/hermeticbuild/wine-prebuilt | source-built headless Wine+FEX macOS ARM64 archives (CI) | 2026-10-28 | watch | build recipe/patches reference
+- https://github.com/mybaixinyu/mtld3d-ci | CI building athei/mtld3d bundles from any commit | 2026-10-28 | watch | prebuilt mtld3d source
+- https://github.com/nc-hung/winebuild | small wrappers / NFSU2 DXVK-native port | 2026-10-28 | watch
+- https://github.com/kageroumado/dormison | Sevoflurane's Wine engine: wine-staging + D3DMetal host + msync, MetalFX/Lanczos presenta… | 2026-10-28 | watch | presentation-time upscaler idea
+- https://github.com/wesleydavd-coder/CrossMac26 | SwiftUI bottle manager, D3DMetal 4 + DXMT + msync, claims macOS 27 Steam black-screen fix | 2026-10-28 | watch | 0 stars
+- https://github.com/Wanli-Go/bo3-macos-fix | BO3: proxy d3d11.dll patches one fn pointer in D3DMetal d3d11 (level-load crash, GPTK 4.0… | 2026-10-28 | yes | layer-level
+- https://github.com/dmuiX/pioneers-of-pagonia-on-macos | Pagonia D3D12 via GPTK 4 b3 Wineskin; minimap blank = D3DMetal bug, analysis doc | 2026-10-28 | watch
+- https://github.com/hetthicker/tekken8-mac-fix | TEKKEN 8 crash = gs:0x20 FiberData vs QoS slot; patched ntdll.so/kernelbase swap; Steam b… | 2026-10-28 | yes | fiber fix generic
+- https://github.com/davos639/ds2-lighting-engine-mac | DS2 SotFS lighting mod on CX, MetalFX upscaling, frame limiter 54->60 fix | 2026-10-28 | watch | docs/HOW-IT-WORKS.md
+- https://github.com/dmuiX | misc wrappers | 2026-10-28 | watch
+- https://github.com/jdrly/d9mt | D3D9→Metal 4 driver (fork of neo773/d9mt-v2; x64 builds, macOS 27 fixes, shader/pipeline… | 2026-10-28 | yes | task queued
+- https://github.com/neo773/d9mt-v2 | original D3D9→Metal (v2 repo 404/archived) | 2026-10-28 | watch | upstream of jdrly fork
+- https://github.com/jdrly/swtor-on-mac | SWTOR / SWG Legends mac apps using d9mt on CX 26.3 | 2026-10-28 | watch | settings: vsync, fps cap, Game Mode, d9mt VRAM profile
+- https://github.com/MathiasKowoll/MacGameVideoFix | archived 2026-10-16, VP9/MF cutscene engine patches (MGS Peace Walker mgvf-0001 2D buffer… | 2026-10-28 | watch | green band bug unexplained
+- https://github.com/MathiasKowoll/MacGamePadFix | archived; DualSense BT rumble fix: CM_Get_Parent stub + bus name BTHENUM → report 0x31 vs… | 2026-10-28 | yes | wine layer fix for controllers
+- https://github.com/Traverse-Research/saxaboom | misc shader/wrappers | 2026-10-28 | watch
+- https://github.com/matanco64/wine-glcore-interpose | DYLD interposer: GL core-profile for WGL default ctx + fix winemac.drv OnMainThread self-… | 2026-10-28 | yes | task queued
+- https://github.com/Xipzer/mac-windows-gaming | free NotProton fork on Sikarugir Wine 11 + D3DMetal 4.0b2; M4 Max Arkham Knight 92fps; DY… | 2026-10-28 | yes | knowledge/free-notproton-fork.md
+- https://github.com/carlossantos-br/warframeformac | one-command Warframe via Sikarugir+D3DMetal; borderless + launcher flags | 2026-10-28 | yes | Warframe repro hints
+- https://github.com/carlossantos-br/xboxoneformac | wired Xbox One controller for Wine on Mac | 2026-10-28 | watch | not opened
+- https://github.com/Lifeisawful/rosettax87_jit | Rosetta x87 handler replacement + AArch64 JIT, env flags ROSETTA_X87_* | 2026-10-28 | watch | needs debugger entitlement
+- https://github.com/androchini44-design/majesty2-gem3-boost | Majesty 2 d3d9 proxy + rosettax87 sidecar, 120Hz present unlock | 2026-10-28 | no | game-specific, claims unverified
+- https://github.com/kidtangerine/elden-ring-ultrawide-crossover-neo-g9 | Elden Ring 32:9 fix on CX26 (resolution table rewrite, skips EAC launcher) | 2026-10-28 | watch | Elden Ring owned? check
+- https://github.com/gwonsan/dnf-sikarugir-patch | Dungeon&Fighter KR on Sikarugir Wine 11 (Korean fonts, web launcher) | 2026-10-28 | no | Korean community example
+- https://github.com/abdur169rahim/cod-mw4-sikarugir-compatibility | COD MW4 Sikarugir zip guide (README 404) | 2026-10-28 | no | likely anti-cheat; unverified
+- https://github.com/depressionlab/sikarugir.nix | Sikarugir-related misc | 2026-10-28 | no | skim only
+- https://github.com/ilianovi3/mac-gaming-fixes | MacGamingFixes: wineserver DYLD patch deferring 30s registry save (264→10 ms stall), UDP… | 2026-10-28 | yes | layer-level, task queued
+- https://github.com/SaintChris/la-noire-apple-silicon | LA Noire on CX26.3 M1: overlay DLL override, -ignorefocus, V-Patch dinput8, SIGSTOP Socia… | 2026-10-28 | yes | Rockstar launcher recipe
+- https://github.com/tholtman1-del/witcher3-mac-hdr-fix | CX reports HDR10 display to games; dinput8 shim answers SDR | 2026-10-28 | watch | HDR leak is layer-level (all DX12 HDR games)
+- https://github.com/Wanzho/mcd2-crossover | Minecraft Dungeons II CX setup, Wine wait-queue patch, Xbox sign-in | 2026-10-28 | watch | wait-queue patch worth a look
+- https://github.com/seastwood/Nokcandu | Wine wrapper + community game profiles as GitHub issues (schema 2, components d3d8to9, ci… | 2026-10-28 | yes | profile source for gamedb
+- https://github.com/cmer81/cssilicon | CS:Source/TF2 D3D9→Metal native renderer launcher | 2026-10-28 | watch | D3D9 repro for d9mt
+- https://github.com/vakesz/TrackMania-MacOS | patched Wine + D9VK + x87 translator preserving 24-bit FP | 2026-10-28 | watch | x87 precision idea
+- https://github.com/SlopSurfer4444/VibeWine | Wine+DXMT contributor workspace with dated diagnostics (DS3) | 2026-10-28 | watch | mine docs/diagnostics
+- https://github.com/maulanaikya99/game-windows-mac | new launchers/wrappers | 2026-10-28 | no | skim only
+- https://github.com/matasarei/wow-launcher | game-specific | 2026-10-28 | no
+- https://github.com/LuidgiAlt/crossover-rosetta-patches | 2026-10-28 | 6 Wine patches on CX 26.3 source: HW breakpoints under Rosetta (DR regs, single-step), wined3d-vk persistent pipeline cache, lazy-exec for DEP-off stalls, msync PulseEvent yield, non-blocking recv fast path | watch | env WINE_RO
+- https://github.com/sirdankdabs/bo2-plutonium-macos | 2026-10-28 | BO2+Plutonium on M1 Pro, uses above patches + DXMT v0.80 async-pipeline patch (skip draw while shader compiles) | watch | dxmt-async-pipeline-v0.80.patch
+- https://github.com/athei/x87sidecar | 2026-10-28 | Rosetta x87 JIT sidecar + profiler; ROSETTA_X87_PATH; replaces winerosetta.dll (DC D8, ARPL); --probe | watch | successor of Lifeisawful/rosettax87_jit
+- https://github.com/rawdata369/MoBetta | 2026-10-28 | WoW 3.3.5a Wine engine: Wine signal handler emulates ARPL+9 x87 opcodes, x87sidecar 20->80fps, mtld3d D3D9 | watch | untouched game folder
+- https://github.com/DrA1ex/cnc3-desync-fix | 2026-10-28 | Rosetta fsin/fcos/fptan x87 results differ from Intel in last bit -> lockstep RTS desync; patch rounds to float | watch | docs/root-cause.md
+- https://github.com/demen1n/h4-mp3dec-fast | 2026-10-28 | Miles Mp3dec.asi replacement (SSE2 minimp3): x87 decode 65s->0.3s on Rosetta | watch | MSS 6.x games
+- https://github.com/MorganKryze/fallout4-macos-modding | 2026-10-28 | 2026-10-20 | watch | candidates: Fallout4 NotProton+CX, bedrock-mac WineGDK
+- https://github.com/metalsharp/WineMetalGL | 2026-10-28 | OpenGL→Metal for Wine/native; 3.7.0 (10-23) arm64 module for CrossOver 27 arm64 bottles + FEX | yes | CX27 has arm64 bottles; ARM64X dll
+- https://github.com/GeanyBezna/winemac-offscreen-children | 2026-10-28 | winemac.drv patch: GDI child windows (CEF) invisible over GL; Wine bug 60578 | yes | CX 26.2 src, M5
+- https://github.com/FijshH/cyberpunk-2077-mac-controller-fix | 2026-10-28 | native Cyberpunk Mac controller fix via GCController.handlerQueue + DYLD_INSERT | watch | native game, not Wine
+- https://github.com/jx-grxf/BeamMac | 2026-10-28 | BeamNG launcher: Sikarugir Wine 10+DXMT+D3DMetal, MSync, AVX, 2-frame queue, skips Steam update hang | yes | recipe
+- https://github.com/AndreaCodinLife/metalflight-wine | 2026-10-28 | Wine src with MSFS 2024 patches (MetalFlight) | watch | unread diff
+- https://github.com/HenriqueAmorim20/mach-releases | 2026-10-28 | Mach Software MSFS 2024 packages | no
+- https://github.com/pedrosimoess/wine-macos27-steam-build | 2026-10-28 | build CX 26.3 OSS Wine on macOS 27; fixes Steam lobbies vs Gcenx Wine 11.0 | yes | Isaac co-op
+- https://github.com/ninondev/dryport | 2026-10-28 | Unity D3D11 shaders→Metal via HLSLcc, native Mac player, no Wine | no | niche
+- https://github.com/jbsacht/lego-star-wars-saga-apple-silicon | 2026-10-28 | LEGO SW Saga Mac App Store port fixes | no | native
+- https://github.com/TalhaMudo/NFSU2Recomp | 2026-10-28 | NFSU2 static recomp for Mac | no
+- https://github.com/Ag3497120/VeRantyx | 2026-10-28 | PC VR from Mac to Vision Pro/ALVR | no
+- https://github.com/Frogleim/Stockade | 2026-10-28 | new Wine launchers | no | wrappers, nothing novel
+- https://github.com/alex-stout/civ6-mac-updater | 2026-10-28 | Civ6 multiplayer version match | no
+- https://github.com/gilnoh/wine-workbench-macos | 2026-10-28 | CX 26.3 OSS Wine workbench; msync leak + gs:0x68 last-error bugs with drop-ins, probes | yes | task queued
+- https://github.com/stoicswe/Endfield_FineWine | 2026-10-28 | Endfield ACE on CX26.3 patches; DXMT 0.80 NGX black screen note | yes | DW-Proton patches
+- https://github.com/Mhd-tz/anvilmac-runtime | 2026-10-28 | Wine 11.19+DXMT runtime, GStreamer macOS codecs for black video | yes
+- https://github.com/NandishwarSingh/ferry | 2026-10-28 | planned open D3D12→Metal4 layer | no | nothing runs
+- https://github.com/brunomspereira/mac-games-metal | 2026-10-28 | misc d9mt/launcher/iOS/AMD research | watch
+- https://bugs.winehq.org/show_bug.cgi?id=58567 | Wine AARCH64 won't launch on macOS (USER_SHARED_DATA 0x7ffe0000, x18) | 2026-10-28 | yes | upstream blocker for native arm64 Wine
+- https://discourse.nixos.org/t/x86-64-darwin-removal-and-wine/77532 | nixpkgs x86_64-darwin removal vs Wine; entitlement speculation | 2026-10-28 | yes | context
+- https://github.com/noosxe/gogo/issues/81 | status table of ARM64 Wine runtimes for macOS 28 (MR numbers, Highball, Irz-Z, Gcenx) | 2026-10-28 | yes | recheck here
+- https://github.com/gauthierpiarrette/highball-engine | arm64 Wine 11.18 engine release 2026-10-20 (signed-loader only) | 2026-10-28 | watch | no DXMT
+- https://forums.macrumors.com/threads/no-rosetta-2-from-macos-28-how-it-will-affect-docker-utm-whisky-wine-etc.2458776/ | forum speculation on Rosetta end | 2026-10-28 | no | speculation
+- https://github.com/aprilmaccydee/rosetta-timewalker | Rosetta x87+ARPL AArch64 lowering for old WoW 3.3.5a under CrossOver (pinned Rosetta 367.… | 2026-10-28 | yes | knowledge/rosetta-x87-opengl-batching.md; fryezero uses it
+- https://github.com/aprilmaccydee/gta5enhanced-mac | memory-only lldb watcher fixing GTA V Enhanced d3d12 adapter error on CX 26.3 D3DMetal 3… | 2026-10-28 | yes | version pinned, Rockstar launcher
+- https://github.com/fryezero/mu-the-matrix-mac | Mu Online client on CX26.3 OSS Wine: mugl OpenGL immediate-mode batching proxy (4→25 FPS)… | 2026-10-28 | yes | pattern for legacy GL games
+- https://github.com/1JRobertson/bedrock-mac | Minecraft Bedrock via WineGDK+DXMT+Xodus, M4 Pro; "graphics memory fixes", Mullion RT exp… | 2026-10-28 | watch | owned-game only
+- https://github.com/pragyaangaur/Minecraft-Bedrock-macOS | Bedrock launcher dmg, offline, dump-based | 2026-10-28 | no | needs dumped game files
+- https://github.com/li-yifei/lom-dx2metal | offline D3D11→Metal shader converter for Unity 2020.3 Windows data run by native macOS Un… | 2026-10-28 | watch | alt route: native player + converted shaders
+- https://github.com/AxiraDev/Vela | free Wine manager for macOS | 2026-10-28 | no | wrapper
+- https://github.com/fryezero/mu-the-matrix-native | native macOS rebuild of Mu client | 2026-10-28 | watch
+- https://github.com/WineAndAqua/rosettax87 | faster-x87 Rosetta hack (offset-pinned, 4-5x) | 2026-10-28 | watch | via Apple forum
+- https://developer.apple.com/forums/thread/813845 | request for fast-x87 Rosetta mode; D3D9 games 0.5 FPS vs 60 with rosettax87; DTS no answer | 2026-10-28 | watch
+- https://macrumors.com/2026/10/20/skyrim-comes-to-apple-silicon-macs/ | MacRumors on Skyrim unofficial installer (Wine+DXMT) | 2026-10-28 | no | already known installer
+- https://github.com/zzoko/mac-gaming-compatibility | 2026-10-28 | hub for per-game CX installers: ARC Raiders + THE FINALS "Working, full"; planned Squad, WARDOGS, Helldivers 2, GTA6 | yes | corrects "ARC Raiders blocked"
+- https://github.com/zzoko/arc-raiders-macos-compatibility | 2026-10-28 | ARC Raiders (Denuvo AC/PioneerGame.exe) on CX 26.3 / Preview 27.0.0.41073 via NotProton 1.2.1 or CX Steam bottle; rosettax87_jit CPU fix, Wine memory-region shim, TLS/ntdll patch | yes | task queued/knowledge/arc-raiders-final
+- https://github.com/zzoko/the-finals-macos-compatibility | 2026-10-28 | THE FINALS same method + S12 skin shader fix (D3DMetal shader structural patch, M5 tested, M4 unconfirmed) | yes | same
+- https://github.com/machub-app/machub | 2026-10-28 | native SwiftUI Steam+Wine 11+DXMT+DXVK launcher, mods, highball-db compat estimates | no | wrapper
+- https://github.com/xDPixel/AR-Companion-Releases | 2026-10-28 | ARC Raiders companion app releases | no | irrelevant
+- https://github.com/nizwar/avo | 2026-10-28 | Android apps on Mac | no | irrelevant
+- https://github.com/wormeyman/core-keeper-crossover-save-fix | Core Keeper (Unity 6) loses new chars/worlds on CX 26.3 Rosetta (GetLastError returns 0 →… | 2026-10-28 | yes | knowledge/core-keeper-save-fix.md
+- https://github.com/jdrly/swgl-on-mac | SWG Legends native app: CX26.3-based WoW64 Wine + x87 accel + d9mt (D3D9→Metal); notes Ro… | 2026-10-28 | watch | d9mt pattern
+- https://github.com/mlsenko/ACC-G920-GameHub | Logitech G920 FFB for ACC via GameHub: SDL2 stand-in in bottle → HID++, SDL_JOYSTICK_MFI=0 | 2026-10-28 | watch | FFB wheel recipe
+- https://github.com/gtranche/verger | French Mac game library/launcher | 2026-10-28 | no | wrapper
+- https://github.com/learningnihongo934-byte/Strata | free Windows-games-on-Mac launcher | 2026-10-28 | no | wrapper
+- https://github.com/what256/Caskrun | Wine bottle launcher | 2026-10-28 | no | wrapper
+- https://github.com/Facepunch/mesa-kosmickrisp | s&box Mesa fork: KosmicKrisp geometry shaders, VK_MVK_macos_surface, zero layers, 1M quer… | 2026-10-29 | watch
+- https://github.com/procrastinine/maclauncher | native runtime + Metal effects layer (frame gen, ReShade/Lossless-Scaling ports), Steam d… | 2026-10-29 | watch
+- https://github.com/retroul/will-it-launch | anti-cheat status site, 260+ games x 5 platforms, RSS feed | 2026-10-29 | watch
+- https://github.com/VanDung-dev/highball_fg2x | DLSS FG 2X patch for Highball engine via D3DMetal/MetalFX (GPTK 3 only; Stellar Blade, PR… | 2026-10-29 | watch
+- https://github.com/Broyojo/hadron/issues/128 | DOOM 2016 on M1 Max: KosmicKrisp ICD wrapper fakes depthBounds/fillModeNonSolid, clamps d… | 2026-10-29 | watch
+- https://github.com/Broyojo/hadron/issues/145 | 32-bit D3D10/11 games via wined3d+Zink not DXMT (Alien: Isolation) | 2026-10-29 | watch
+- https://github.com/fxgl/steamac/issues/28 | Planet Zoo 2: oversized sparse texel buffer view aborts KosmicKrisp VMM | 2026-10-29 | watch
+- https://github.com/talhabalaj/pufflet/issues/28 | per-game DXVK/wined3d fallback + MetalFX controls wrapper | 2026-10-29 | watch
+- https://github.com/FelipePrado0/SpartanPort/issues/821 | PS4 emu mac address-space reserve issue | 2026-10-29 | watch
+- https://github.com/dr4lera/platinum-together-macos | small game-specific mac packages | 2026-10-29 | watch
+- https://github.com/Zig1375/EscApp-Runtime | Wine 11.20 builds for EscApp (Apple Silicon); 14 patches incl. osync (in-process sync via… | 2026-10-29 | yes | see knowledge/escapp-wine-patches.md
+- https://github.com/Zig1375/EscApp-Runtime/blob/main/docs/osync.md | osync design doc | 2026-10-29 | watch
+- https://github.com/lazyfoxjumps/MacOS-Crossover-Discord-Presence | Discord rich presence script for CX/Whisky games | 2026-10-29 | no | cosmetic
+- https://github.com/rubymatrix/xiv-123b-on-mac | FFXIV 1.23b static recompilation to native arm64 (no Wine) | 2026-10-29 | no | not Wine; interesting technique
+- https://github.com/LordHayne/Nightforge | free Steam-library launcher for Apple silicon: winecx 4.7.3 + DXMT 0.80 + D3DMetal 4.0b3,… | 2026-10-29 | yes | tested-on-M5 notes: Palworld DXMT -dx11, NMS needs 32 samplers/stage,
+- https://github.com/LordHayne/Nightforge/blob/main/profiles/mac.json | per-game profile file | 2026-10-29 | yes | see knowledge/nightforge-profiles.md
+- https://github.com/LordHayne/Nightforge/blob/main/docs/TODO.md | roadmap (German): DX12 stumbling blocks, UE project depth-4 DXMT miss, msync | 2026-10-29 | watch
+- https://github.com/LordHayne/Nightforge/tree/main/engine/patches | DXMT 0.80 patches (metalfx-config, frame-log, wine11-metal-view), winebus xbox360 ids, wi… | 2026-10-29 | watch
+- https://github.com/dttdrv/mullion/issues/32 | Starfield on M1 Max crashes (E_INVALIDARG, Streamline DXGI wrapper suspected); Mullion 0.… | 2026-10-29 | yes | D3DMetal has shadow glitches in Starfield
+- https://github.com/LuidgiAlt/plutonium-mac-aio/issues/1 | BO2 crash: 8x MSAA profile -> DXMT CreateTexture2D(8 samples)=E_INVALIDARG; fix = zero ha… | 2026-10-29 | yes | generic: any game with saved 8x MSAA
+- https://github.com/AsherJN/recall/issues/50 | Overwatch access violation after hero bans (Wine) | 2026-10-29 | watch
+- https://github.com/LuMiSxh/Arknights-MacOS-Runtime/pull/14 | winemac native fullscreen Space patch family | 2026-10-29 | watch
+- https://github.com/hshinosa/Black-macOS | static-recomp/console ports, not Wine | 2026-10-29 | watch
+- https://github.com/partprogramming09/m1-gpu-translation-notes | M1/M2 (Apple7/8) Metal pitfalls for D3D/Vulkan->Metal translators: no 64-bit atomics, 102… | 2026-10-29 | yes | measured on M1 Pro; applies to DXMT/MoltenVK/D3DMetal on M1 Max
+- https://github.com/gauthierpiarrette/highball-engine/issues/23 | D3DMetal fault on foreign libdispatch thread (AGX residency set NULL 0x14) -> Wine segv_h… | 2026-10-29 | yes | GravityMark d3d12; hang-instead-of-crash
+- https://github.com/osy/virtio-win-mesa/issues/6 | UTM/viogpu3d GLon12: flat varying from vertex attribute draws nothing (M5) | 2026-10-29 | no | VM path, not Wine
+- https://github.com/gauthierpiarrette/highball-db/issues/318 | Mirror's Edge Catalyst: EA App needs dotnet40, INST-14-1603 | 2026-10-29 | watch | EA app launcher blocker
+- https://github.com/gauthierpiarrette/highball-db/issues/783 | THPS1+2 (M2 Pro) and Total Conflict Resistance (M3 Max) rated perfect on DXMT, msync, sik… | 2026-10-29 | watch | data points for GAME-COMPAT
+- https://github.com/cyber-prinzesse/Cosmopolitan/issues/2 | Steam installer exit code 2 in Cosmopolitan troubleshoot log | 2026-10-29 | watch
+- https://github.com/dockplusai-ops/adega-wine | Adega: CrossOver 26.3 source build w/ kernelbase patch ADEGA_APPEND_ARGS (steamwebhelper… | 2026-10-29 | yes | Steam UI workaround
+- https://github.com/nyra-grz/Virtual | Virtual.app: renamed Wine + Swift launcher, DXVK/MoltenVK/VKD3D setup scripts | 2026-10-29 | watch | wrapper
+- https://github.com/dinofilipovic/mod-manager | Mod manager for CrossOver bottles (Cyberpunk, Witcher 3), tested CX26 | 2026-10-29 | watch
+- https://github.com/macprotips/SpiderMan2Fix/pull/1 | CX 26.2 D3DMetal device vtable lives in macOS memory; VirtualProtect err 87 -> swap writa… | 2026-10-29 | yes | hook technique for D3DMetal
+- https://github.com/dappermint/winecx-gptk/issues/11 | winemac CAContextSwapChain setContainer:frame: bugs (Steam blank menus / 2x), fixed in wi… | 2026-10-29 | yes | also Whisky#163/#248
+- https://github.com/StonkGuy/eac-arm64-emulation-poc/issues/1 | ARC Raiders Denuvo AC on steamac/FEX: NtContinue SIGSYS storm | 2026-10-29 | no | anticheat still blocked
+- https://github.com/0ximu/deadlock-on-mac/issues/2 | Prefix never initialised -> run wineboot -u (rsaenh unregistered => Steam cert 0x28; nsip… | 2026-10-29 | yes | check NotProton/Steam prefixes
+- https://github.com/fladnaG86/FH2-Port-AppleSilicon/issues/7 | FH2 port: Wine-macOS FlushProcessWriteBuffers (thread_get_register_pointer_values, no loc… | 2026-10-29 | yes | shared-layer Wine bug
+- https://github.com/fladnaG86/FH2-Port-AppleSilicon/releases | v0.1.6 Mach prio 26->31 for Windows-normal threads halves stutter; v0.1.7 VirtualAlloc2 4… | 2026-10-29 | yes | Wine macOS perf lessons
+- https://list.winehq.org/hyperkitty/list/wine-bugs@list.winehq.org/thread/IVZ5MWU2Q6EQRTDMMTUPD3RBGQMNGS5M/ | Wine bug 59476 WINE_RESERVE Mach VM regions grow ~20k/min under Rosetta (SolidWorks, .NET) | 2026-10-29 | yes | unconfirmed
+- https://github.com/willfaust/FEX/pull/28 | Madeira FEX consolidation PR (LookupCache L1 invalidation, module lifetime) unmerged | 2026-10-29 | watch | iOS FEX
+- https://github.com/thebcd69/bcd-games/issues/26 | BCD: no OpenGL (opengl32 stub; SDL looks for libGLESv2.dll) -> Arco/Balatro(LÖVE) cannot… | 2026-10-29 | watch | iOS; Balatro has native Mac build
+- https://github.com/icey9527/Madeira-15.6/issues/2 | Madeira iPadOS 15.6 port compat list (Chinese) | 2026-10-29 | no | iOS
+- https://github.com/gauthierpiarrette/highball-db/issues/782 | Highball DB: Breathedge DualSense works only via Steam Input launch; #784/#786 5-star dxm… | 2026-10-29 | watch | ratings data
+- https://github.com/Mac-Neutron/DXMTRS | MacNeutron's "DXMT ported to Rust + mtld3d: D3D9-12 on Metal"; main has D3D12 adaptive fr… | 2026-10-29 | yes | compare with 3Shain/dxmt D3D12 forks
+- https://github.com/malagic99/fable | "Fable" Whisky-style launcher: Sikarugir+D3DMetal Steam login, Fable Doctor (20 Wine-log… | 2026-10-29 | yes | mine recipes/signatures
+- https://github.com/LuMiSxh/Arknights-MacOS-Client | Arknights PC launcher, bundled Wine+DXMT, macOS 15-27 runtime-compat doc | 2026-10-29 | no | single game
+- https://github.com/postmelee/pear | Pear: Windows Steam launcher, Wine 11.0 + DXMT 0.80 via Rosetta; goal Rosetta-free; game… | 2026-10-29 | watch | game reports
+- https://github.com/nachtlamb/daeva | AION 2 launcher: winecx-gptk + NotProton Steam Play dylib + D3DMetal import | 2026-10-29 | yes | see Yuki-fox/aion2-wine-compat
+- https://github.com/Yuki-fox/aion2-wine-compat | compat_cpuid.dylib: Rosetta can't run NC Guard's 32-bit CPUID check -> AION 2 splash hang… | 2026-10-29 | yes | pattern for CPUID-hang under Rosetta
+- https://github.com/deruta74/MacGacha | HoYoverse (Genshin/HSR/ZZZ) launcher, Wine/DXMT/D3DMetal, macOS 27+, GPL-3 | 2026-10-29 | no | anti-cheat risk
+- https://github.com/Shagulka/mac32 | Runs 32-bit Intel Mac apps (Portal 2 Mac build) under Rosetta in 64-bit process | 2026-10-29 | watch | old Source-engine Mac builds
+- https://github.com/tdemers218/ror2-mac-mod-manager | small Sikarugir mod/launcher helpers | 2026-10-29 | watch
+- https://github.com/kisasexypantera94/varmint | Hypervisor.framework Linux VM for gaming; Venus (Vulkan) + Neptune (DirectX) GPU backends… | 2026-10-29 | yes | alternative to Wine path; per-game docs/games/*.md
+- https://github.com/meringue5/eso-moltenvk-patcher | Runtime patcher swapping ESO native client's embedded MoltenVK 1.0.18 for 1.4.2 via in-me… | 2026-10-29 | yes | technique for native-Vulkan Mac games
+- https://github.com/wkbevill-svg/fellowship-on-mac | Fellowship + EAC on M3 Max via StonkGuy steamac 1.9-eac.1, FEX eac-2610.3, cursor-warp +… | 2026-10-29 | yes | EAC-via-VM recipe
+- https://github.com/Alyx-ML/Bloodlines-MacOS-Metal | Static recomp of Vampire Bloodlines to arm64 macOS, D3D9 on Metal (SR/SRW + LLVM) | 2026-10-29 | no | owned? not installed
+- https://github.com/RuriMeiko/macos-gpu-vm-lab | macOS guest GPU accel on Linux/KVM virtio-gpu+Venus research | 2026-10-29 | no | off-topic
+- https://github.com/Broyojo/hadron/issues/105 | BELOW: LuaJIT allocator needs <2GiB (ZeroBits=1) -> NtAllocateVirtualMemory fails on Wine… | 2026-10-29 | yes | shared Wine VM-placement fix; any LuaJIT/low-address game
+- https://github.com/AbdelmoumenDeghbouche/wipeout_pc/issues/36 | PS4-port needing fixed-address big reservation: CrossOver on macOS returns error 487 (ERR… | 2026-10-29 | watch | fixed-address reservation limit on Wine macOS
+- https://github.com/athei/mtld3d/issues/1192 | Steam overlay never starts with native-override d3d9.dll next to exe (gmod_win64); works… | 2026-10-29 | yes | overlay workaround for mtld3d/DXMT native DLL route
+- https://github.com/athei/mtld3d/issues/1159 | Mirror's Edge (32-bit, CX Preview 27.0.0.41073 ARM64/FEX) playable with mtld3d 0.13.0, FE… | 2026-10-29 | yes | data point
+- https://github.com/athei/mach9/issues/33 | Halo 2: no sound, wmadmod.dll needs winegstreamer.dll missing from build | 2026-10-29 | watch | wma audio
+- https://github.com/Sikarugir-App/Sikarugir/issues/233 | AoE2 DE crash after update 177723: Denuvo anti-tamper direct syscall NtAllocateVirtualMem… | 2026-10-29 | no | blocker (Denuvo)
+- https://github.com/RPCS3/rpcs3/issues/19986 | RPCS3 on KosmicKrisp: slow shader precompile, no Mesa disk cache (kd-11); async shader co… | 2026-10-29 | watch | KK driver cache gap
+- https://github.com/StonkGuy/FEX/pull/27 | FEX eac fork: IRETQ with NT=1 must #GP (iret-nt test); HLL EAC 210 from SMC restart in Ha… | 2026-10-29 | watch | EAC-via-VM
+- https://github.com/cv-superding/win2mac-studio | Windows-side packer to .app (Gcenx Wine 11.18, recipes); docs/RESEARCH.md wrapper survey… | 2026-10-29 | watch
+- https://github.com/irori-app/irori | Rust/GPUI game launcher (Epic/GOG/Steam) w/ Wine/CX/GPTK on macOS | 2026-10-29 | watch
+- https://github.com/fractuscontext/nix-macOS_Wine_builds | Nix reproducible Wine 11.20 / CX 26.3 source builds, DXMT 0.80 works, OpenGL 4.2+ not | 2026-10-29 | watch
+- https://github.com/AndreRH/hangover/issues/97 | Hangover Apple Silicon support issue | 2026-10-29 | watch
+- https://github.com/metalsharp/VKD3D-Proton-MacOS/pull/9 | MoltenVK per-cmd-pool temp buffers >256KB leak (RDR2 3MB→8.5GB, 17→400ms frames); fix = u… | 2026-10-29 | yes | MVK memory growth, relevant to Enshrouded long sessions
+- https://github.com/gauthierpiarrette/highball-engine/pull/24 | Patch 0028: ntdll segv/trap/fpe handler on thread with no TEB (libdispatch/AGX worker) lo… | 2026-10-29 | yes | hang→crash; AGX residency-set NULL read 0x14 at >155k asteroids (Gravi
+- https://github.com/JarJarJames/BEER | Native app, Steam games via DepotDownloader; PR #23 runs Steam _CommonRedist installscrip… | 2026-10-29 | yes | redist recipe for owned games
+- https://github.com/McKack/overpass | OverPass profiles repo; Armada II refit (Display8 backend auto on macOS) | 2026-10-29 | watch
+- https://github.com/fladnaG86/FH2-Port-AppleSilicon/pull/3 | gs:[0x20] fiber-read patch per ForzaTech title (FH3, FM5, FM6) | 2026-10-29 | watch | same gs:0x20 class as Tekken 8 crash
+- https://github.com/fxgl/steamac/wiki | Community Steam-on-macOS wiki; MoltenVK default path, KosmicKrisp experimental on macOS 2… | 2026-10-29 | watch | KK lacks geometry shaders (DXVK risk)
+- https://developer.blender.org/docs/features/gpu/vulkan/kosmic_krisp/ | Blender KK docs: geometry shaders unsupported, Metal 4/macOS 26+ | 2026-10-29 | yes | KK feature gaps
+- https://www.lunarg.com/wp-content/uploads/2026/02/Richard-Wright-LunarG.pdf | LunarG Feb 2026 slides: tessellation/geometry shaders are KK top priorities next 3-6 mont… | 2026-10-29 | yes | roadmap
+- https://github.com/aoserdardemirkol/mesa | KosmicKrisp geometry-shader work fork, pushed 2026-10-02 | 2026-10-29 | watch | only way to test KK + GS under DXVK
+- https://github.com/CristoXD73/Mac-mini-Frame | Mac mini as game console (Steam Big Picture on Xbox button) | 2026-10-29 | watch
+- https://github.com/jarthcomps/the-last-guardian-macos | shadPS4-based PS4 native Mac ports | 2026-10-29 | no | not Windows games
+- https://github.com/startergo/homebrew-qemu-virgl-kosmickrisp | QEMU virgl on KK tap | 2026-10-29 | watch
+- https://github.com/iShun05/Isaac-Modpack-ES | Isaac modpack for Sikarugir | 2026-10-29 | watch
+- https://github.com/utmapp/UTM/pull/8024 | UTM bumps virglrenderer/D3DMetal/MoltenVK: D3DMetal sparse-heap UAV bug (Subnautica 2), D… | 2026-10-30 | yes | knowledge/oct30-utm-d3dmetal-findings.md
+- https://github.com/utmapp/UTM/issues/7876 | D3DMetal D3DMTexture::GetView abort (Civ V DX11), Metal validation | 2026-10-30 | yes | same
+- https://github.com/StonkGuy/FEX/issues/35 | Hell Let Loose EAC 210: FEX SMC restart mid-instruction in HandleSegfault (SpillSRA flags) | 2026-10-30 | yes | task queued
+- https://github.com/kurexi/wine-wrap/pull/4 | black Steam window: patch adds --in-process-gpu to steamwebhelper in kernelbase (winemac… | 2026-10-30 | yes | task queued
+- https://github.com/dspp779/cyder-wine-engine | CX26.3/Wine 11.0 engine builds on macOS 27, backports (wine 48e2d504, 6cfa941 ext style),… | 2026-10-30 | yes | knowledge note
+- https://github.com/NotProtonNot/NotProton/issues/272 | Far Cry Primal: Ubisoft launcher/Steam handshake hang (works only via Ubisoft Connect bot… | 2026-10-30 | watch | GAME-COMPAT
+- https://github.com/UzenUPoZiTiV4ik/fsr4-native-macos/issues/15 | installer misses CX26.3 D3DMetal at lib64/apple_gptk/external | 2026-10-30 | yes | CX26.3 layout fact
+- https://github.com/gamesir-labs/gamehub-for-mac/issues/59 | GameHub for Mac: RAGE MP CEF invisible M1 Max, GPTK GPU crash / DXMT EGL_BAD_ALLOC | 2026-10-30 | watch | CEF pattern
+- https://github.com/Joto3D/overpass | Wine launcher, bottles, Proton-style per-game fix DB (different from OverPass D3D12) | 2026-10-30 | watch
+- https://github.com/Dingo-Shenanigans/ReSkate/pull/402 | Skate 3 RPCS3-like Wine on macOS: GlobalMemoryStatusEx reports only free pages (1-1.8GB),… | 2026-10-30 | yes | knowledge note
+- https://github.com/dcmjs/MHServerEmu/pull/1 | misc macOS/Wine game tooling | 2026-10-30 | watch
+- https://github.com/texcut/Good-Gameble-Games | SwiftUI launcher; GOG Witcher 3 5.01 on M3 Max macOS 27.2, Wine 11.16 + GPTK 4.0b3: Metal… | 2026-10-30 | yes | knowledge/witcher3-gggmac-metalfx.md
+- https://github.com/frankea/Whisky/releases/tag/v4.6.4-beta.1 | Whisky community Wine Libraries 4.6.4-beta.1 (Wine 11.16, GPTK-compatible) used by GGG | 2026-10-30 | watch
+- https://github.com/HenryAG36/decanter | CrossOver-compatible open bottle manager (python+SwiftUI); docs/REVERSE-ENGINEERING.md do… | 2026-10-30 | yes | knowledge/cx-launch-contract-decanter.md
+- https://github.com/diego-salomon/facade-apple-silicon | Façade (2005) installer: Wine wrapper + modern Java swap, decodes audio natively | 2026-10-30 | watch | 32-bit Rosetta game recipe pattern
+- https://github.com/elseform/dxmt-wine | DXMT fork (v0.80+262 commits, e94c312) for xray-monolith/GAMMA (S.T.A.L.K.E.R. Anomaly);… | 2026-10-29 | watch | fork has nvngx pre-exposure + depth-cropped DLSS upscale to compare wi
+- https://github.com/gauthierpiarrette/highball/issues/531 | Control Resonant (Steam 3669870) M5 Pro: freezes at Remedy logo with DLSS on, works only… | 2026-10-29 | yes | see knowledge/highball-maintainer-findings-oct29.md
+- https://github.com/gauthierpiarrette/highball/issues/525 | L4D2 freeze: Wine 10 engine caps realized fonts at 256 (Wine 11 engine 5000); game launch… | 2026-10-29 | yes | same
+- https://github.com/gauthierpiarrette/highball-db/issues/736 | FH6 M2 Pro: D3DMetal cannot build pixel shaders reading SV_ShadingRate; hash-gated shader… | 2026-10-29 | yes | same
+- https://github.com/gauthierpiarrette/highball-db/issues/798 | Honkai Star Rail (Epic) black window; miHoYo anti-cheat likely | 2026-10-29 | watch
+- https://github.com/gauthierpiarrette/highball-db/issues/806 | RE2 Remake DXMT M3 Pro flicker in RPD only (4/5); Yu-Gi-Oh Master Duel DXMT M5 perfect | 2026-10-29 | yes | GAME-COMPAT rows
+- https://github.com/Chlupiq/WinPad/pull/97 | WinPad Translator: turns FEX code maps into ahead-of-time (AOT) dylibs for an iPad Wine a… | 2026-10-30 | watch | FEX AOT cache idea, iOS-only
+- https://github.com/FacensPedro/iDeck/pull/94 | iDeck Madeira native runtime: LLVM 15 validation, FEX static linkage, D3D11-only strict p… | 2026-10-30 | watch | continues PRs 90-93
+- https://github.com/MayaFlux/MayaFlux/pull/182 | Vulkan 1.4 baseline + KosmicKrisp on macOS + timeline sync (non-game) | 2026-10-30 | watch | KK usage example
+- https://github.com/azahar-emu/azahar/issues/2733 | Azahar (3DS emu) asks for Metal backend / KosmicKrisp | 2026-10-30 | watch
+- https://github.com/jeremiah0/Shelf | macOS game library manager (Steam/Epic) | 2026-10-30 | watch
+- https://github.com/Scion-Project/hackios-xnu-kernel/pull/87 | Metal-on-Vulkan / gfxstream on Mac experiment | 2026-10-30 | watch
+- https://github.com/eternalUnion/UKPluginConfigurator/issues/24 | ULTRAKILL PluginConfigurator hangs under CX 26.3: Addressables WaitForCompletion() in Awa… | 2026-10-30 | yes | Unity sync-wait pattern; see knowledge/unity-waitforcompletion-ultraki
+- https://github.com/malagic99/fable/pull/91 | Fable (Sikarugir-based) PR: winebus DisableHidraw=1 makes DualSense appear as XInput; AC3… | 2026-10-30 | yes | gamepad fix applicable to our Wine; knowledge/winebus-disablehidraw-du
+- https://github.com/mattsp1290/applejack/pull/7 | Applejack: Rust Rosetta-Wine launcher (engine trait, BUNDLE.toml, env allowlist, D3DMetal… | 2026-10-30 | watch | design reference for env allowlists
+- https://github.com/cyber-prinzesse/Cosmopolitan/pull/12 | Cosmopolitan: fanless Mac profile (60fps cap, DXMT 2/3 res+MetalFX), memory check before… | 2026-10-30 | watch | profile idea
+- https://github.com/gauthierpiarrette/highball-db/issues/812 | Ori Blind Forest DE on DXMT/CX26.3 M4: audio doubled 1s apart | 2026-10-30 | yes | add to GAME-COMPAT
+- https://github.com/gauthierpiarrette/highball/issues/569 | Highball M1/macOS 27.0.1 Steam launch error (sikarugir10.0_6 engine, wow64 cef) | 2026-10-30 | watch | logs only
+- https://github.com/metalsharp/MetalSharp/issues/731 | Fear Surrounds (Goose Goose Duck-like): dark textures, high GPU, phantom key input on D3D… | 2026-10-30 | watch
+- https://github.com/Lifeisawful/rosettax87_jit/issues/16 | Release build broken on Xcode 27 (bzero/chkstk link; first x87 op garbage); Debug OK 438/… | 2026-10-30 | watch | already-known repo, new issue
+- https://github.com/Sikarugir-App/Sikarugir/issues/295 | Engine WS12WineSikarugir11.0_1 on macOS 27: bin/wine lacks WINE_RESERVE/WINE_TOP_DOWN seg… | 2026-10-29 | yes | knowledge/wine11-engine-reserve-loader.md
+- https://github.com/Sikarugir-App/Engines/releases | Sikarugir engine release list (Gcenx) | 2026-10-29 | watch | engine ids
+- https://github.com/cyber-prinzesse/Cosmopolitan/pull/15 | Detect GPU-driver fault-loop (no TEB thread segv re-entry) via PROC_PIDTASKINFO every 5s,… | 2026-10-29 | yes | pairs with highball-engine#23
+- https://github.com/malagic99/fable/pull/92 | Fable plan: native Steam bridge for Sikarugir (NotProton lsteamclient detour; Wine10 ntdl… | 2026-10-29 | yes | knowledge
+- https://github.com/ritwikshanker/Hogwarts-Legacy-MacOS | Hogwarts Legacy via Heroic+Wine+vcrun2022, claims 60fps Ultra on M4 Max | 2026-10-29 | watch | unverified guide
+- https://github.com/gauthierpiarrette/highball-db/issues/462 | RPG Maker NW.js 0.48 (Chromium 85) translator tool fails; NW.js 0.83 works, CX26.3 M5 Pro | 2026-10-29 | watch | NW.js version tip
+- https://github.com/gauthierpiarrette/highball/issues/444 | EA app no launch; Batman AA audio laggy (dxvk, M4, macOS 27) | 2026-10-29 | watch
+- https://github.com/gauthierpiarrette/highball/issues/527 | MTG Arena updater can't install files (dxvk, M1 Pro macOS 27.2) | 2026-10-29 | watch | game compat row
+- https://mac-emu.net/fr/emulateurs/ibm-pc/crossover | compat site: claims Rosetta removal macOS 28 (late 2027) | 2026-10-29 | watch | unverified
+- https://github.com/Coderx64/wine-macos-crossprocess-iosurface | Wine 11.0 winemac patch: cross-process IOSurface presentation (WINE_CROSSPROCESS_IOSURFAC… | 2026-10-30 | yes | possible fix for black Steam/launcher CEF windows; needs arm64 port te
+- https://github.com/vnahornyi/GameHub-MacOS-Game-Fixes/issues/1 | Witcher 3 DX12 under GameHub gptk-4.0-2, M4 macOS 27.2: process alive, no window, main th… | 2026-10-30 | watch | matches cmd-tab/window-never-appears pattern
+- https://github.com/macgameport/cities-skylines-2-macos/issues/13 | CS2 one-frame black host during live resize: child's pre-drawable layer composited before… | 2026-10-30 | watch | winemac child-window layer gap
+- https://github.com/Pinaypal/GENERALS-IOS | C&C Generals iOS port Metal/DXVK | 2026-10-30 | watch | iOS, not relevant
+- https://github.com/cyber-prinzesse/Cosmopolitan/pull/21 | Steam's bin/cef/cef.win64/dxil.dll made launcher mark steam.exe DX12 → Steam on D3DMetal;… | 2026-10-30 | yes | fix: skip cef folders in DX12 file probe
+- https://github.com/dspp779/cyder-wine-engine/pull/3 | CX26.3 winemac: uninitialized extended style masks, client content clipped into decoratio… | 2026-10-30 | yes | winemac/GL present fixes
+- https://github.com/Zard-Studios/r2modmac/issues/45 | BepInEx repair broken (Thunderstore mod manager for Mac) | 2026-10-30 | watch | mod manager, not layer
+- https://github.com/ValveSoftware/Proton/issues/580 | FFXIV Proton thread | 2026-10-30 | watch | old generic
+- https://macmagazine.com.br/post/2026/07/31/crossover-27-ganha-versao-de-teste-com-suporte-a-chips-apple-silicon/ | CX27 ARM64 preview 31 Jul: FEX instead of Rosetta, no D3DMetal, some launchers broken, no… | 2026-10-30 | yes | confirms known state
+- https://github.com/officialpocketgames/pocketgames-engine | Wine 11.4 + DXMT (with D3D9 part) for iOS, daily snapshots, build scripts | 2026-10-30 | watch | iOS only; DXMT diffs browsable
+- https://github.com/meshoklv/madeira-kit | Madeira (FEX+Wine+DXMT on iPhone) guide; bugs-and-fixes.md, upstream.md list of PRs | 2026-10-30 | yes | DXMT SRV MipLevels=-1 bug, FEX hot-SMC, ARM64EC syscall-callback leak
+- https://github.com/willfaust/dxmt/pull/40 | DXMT fix: resolve SRV MipLevels -1 (DS3 crash) | 2026-10-30 | yes | not upstream in 3Shain main
+- https://github.com/willfaust/dxmt/pull/41 | backport 3Shain aadf0fb GS/TS loop increment | 2026-10-30 | watch | already upstream Apr 2026
+- https://github.com/mziznlowloth/crossover | empty-ish "run Windows games on Mac" repo | 2026-10-30 | no | 0 stars, no content
+- https://github.com/NerRobDog/dxmt | DXMT fork for OW2: releaseShaderIR (RAM 13GB->4GB), customVideoMemory, frame CSV log | 2026-10-30 | yes | task queued
+- https://github.com/JuneStepp/dxmt | DXMT fork, 1 CI commit, stale | 2026-10-30 | no | nothing
+- https://github.com/raymondchins/Bridgeplay/pull/1280 | WineCX 11.15 i386 detour rebuild (32-bit games reach Steam); #1782 detour static check | 2026-10-30 | watch | Bridgeplay-only ntdll patcher
+- https://github.com/rhas1/Vapor/pull/4 | Vapor 2.0 (ex-DXMetal) Steam wrapper, DXMT default, keeps games on update | 2026-10-30 | watch | wrapper
+- https://github.com/gauthierpiarrette/highball-db/issues/818 | L4D2 on M1, macOS 15.7, CX26.3 engine, DXMT mode dxvk/msync, 60 fps cap: 5/5 perfect (49… | 2026-10-30 | yes | GAME-COMPAT rows
+- https://github.com/FacensPedro/iDeck/pull/100 | Madeira stages 4-7 (Wine 11.4 ARM64EC, DXMT from source, JIT W^X) iOS | 2026-10-30 | watch | iOS
+- https://github.com/brunet-guillaume/cave/blob/HEAD/docs/how-it-works.md | Cave (Rust/Tauri bottle manager) design doc: steamwebhelper.exe 8KB shim adds --no-sandbo… | 2026-10-30 | yes | knowledge/wine-build-lessons-cave-sogen-oct30.md
+- https://github.com/athei/mach9/issues/36 | allquixotic asks mach9 maintainer to collaborate on KosmicKrisp fixes for Enshrouded perf… | 2026-10-30 | yes | extends KK notes
+- https://github.com/momo5502/sogen/pull/1690 | sogen PR: FEX backend runs WoW64 (32-bit) processes on macOS via low guest window (Darwin… | 2026-10-30 | yes | FEX-on-Darwin 32-bit technique
+- https://github.com/dttdrv/mullion/pull/74 | Mullion D3D9 over D3D11 (SM3, volume tex, table fog, instancing), D3D12 ICB; #39 conserva… | 2026-10-30 | watch | feature-gap reference
+- https://github.com/ahaan6118-rgb/FEX-for-mac | Swift GUI: FEXCore+Wine11+DXMT, auto-routes RPG Maker (RGSS) games to native mkxp-z | 2026-10-30 | watch | wrapper
+- https://github.com/PowerBeef/d2r-metal | Native Metal4/MetalFX renderer running Switch D2R build (not Wine) | 2026-10-30 | no | not Windows layer
+- https://github.com/pjerra/dads-mmo-lab/issues/15 | WoW 3.3.5 private-server client under Wine on M-series: fatal 132 at login | 2026-10-30 | watch | unresolved
+- https://github.com/imCinq/pure-metal | Native Metal renderer for Minecraft Java | 2026-10-30 | no | not Windows
+- https://github.com/shyim/openxcloud | Xbox cloud client macOS | 2026-10-30 | no | streaming
+- https://github.com/ComradeT3CHN0/gd-metalfx-control | Geometry Dash macOS MetalFX panel | 2026-10-30 | no | native
+- https://github.com/jirukouya/auRO-crossover-macOS-setup | uaRO (Gepard Shield) on CX 26.3; wow64win GetRawInputDeviceList overflow patch + probe +… | 2026-10-30 | yes | `i < *count` -> `i < ret` in wow64_NtUserGetRawInputDeviceList; Gepard
+- https://github.com/nwmt/revit-macos | Revit 2020-2027 on CX 26.3 M5 | 2026-10-30 | no | non-game
+- https://github.com/zabozhane/winemac | zsh Wine launcher, Lineage 2 | 2026-10-30 | no | thin wrapper
+- https://github.com/triscuitcircuit/Newt | OpenXR/MoltenVK/Monado wrapper | 2026-10-30 | no | VR
+- https://github.com/QRMods/naruto-rise-macos | native X360 port | 2026-10-30 | no | not Windows
+- https://github.com/OmniTroid/dxmt | Hard fork of DXMT adding native D3D9 frontend (src/d3d9 + SM1-3 airconv decoder, FF pipel… | 2026-10-30 | yes | task queued; not yet run on a real game by author
+- https://github.com/OmniTroid/dxmt/blob/main/docs/METAL_NOTES.md | Metal behavior notes (sample_compare on depth returns 0, gather order, half-pixel, depth… | 2026-10-30 | yes | knowledge
+- https://github.com/OmniTroid/wine | CX 26.3 Wine fork used to build/test OmniTroid DXMT D3D9 | 2026-10-30 | watch | no commits since 10-29
+- https://github.com/sivikee/macnative | SwiftUI Steam/GOG launcher without Steam client (Wine+DXVK+DXMT+D3DMetal), v0.1 | 2026-10-30 | watch | wrapper
+- https://github.com/MohamedElGhandour/MetalSharp-fork | fork of MetalSharp wrapper | 2026-10-30 | no | wrapper fork
+- https://pypi.org/project/lithium-cli/ | lithium cli (unclear, Mac game wrapper?) | 2026-10-30 | no | not read
+- https://github.com/Reedo22/nectarine | Wine (Valve Proton branch) engine for macOS 27, D3DMetal→DXMT→DXVK auto-fallback, GPU-fau… | 2026-10-30 | yes | measured backend comparison; macOS-socket/audio/inotify fixes
+- https://github.com/Reedo22/nectarine/blob/main/docs/RESULTS.md | per-backend d3d9/11/12 conformance + perf tables, defect list | 2026-10-30 | yes | see knowledge/nectarine-engine.md
+- https://github.com/tigercommander131/cellar | Cellar: SwiftUI front-end, CX 26.3 Wine + DXMT + D3DMetal, auto game fixes | 2026-10-30 | watch | wrapper
+- https://github.com/CopticFelo/Flasks | Flasks: FOSS macOS Wine frontend (WIP) | 2026-10-30 | no | wrapper
+- https://github.com/TimDarcet/MetalSharp | MetalSharp: Homebrew D3DMetal Steam wrapper (upstream of MetalSharp-fork) | 2026-10-30 | watch | wrapper
+- https://github.com/532771197god-ops/GPTKSU-UITRA | unrelated (Android SukiSU) | 2026-10-30 | no | noise
+- https://github.com/alamshafil/fexcore-darwin | FEXCore Darwin fork (FEX f2b679f6 -> Bachata-S4 -> AetherPS4 -> this) for KytyPS5; JIT W^… | 2026-10-30 | yes | see knowledge/fex-darwin-forks.md
+- https://github.com/JICA98/Bachata-S4 | PS4 emulator (Android/iOS) origin of Darwin FEXCore port | 2026-10-30 | watch | upstream of fexcore-darwin
+- https://github.com/Leviidev/AetherPS4 | PS4 emulator iOS, branch fex-snapshot @220ab1e has fexcore-darwin | 2026-10-30 | watch | FEX Darwin lineage
+- https://github.com/Dino0005/Silo | Silo fork (mikaelhug/Silo): SwiftUI Steam-in-Wine launcher, per-game D3DMetal/DXMT choice | 2026-10-30 | watch | wrapper
+- https://github.com/insertfloppy/Madeira/pull/13 | Madeira: RDR2 D3D12 table reuse (~5000 tables/frame, 3.5ms of 14ms submit thread) + even-… | 2026-10-30 | yes | idea for DXMT D3D12 submit cost
+- https://github.com/insertfloppy/Madeira/pull/14 | Madeira: VP9 movies via FFmpeg sw decode, D3D12 bundles replay, D3D11->D3D12 shared textu… | 2026-10-30 | yes | bundles/shared textures gaps in DXMT
+- https://github.com/notpop/steam-on-m1-wine/pull/6 | Xcode 27 fix: air_tessellation.metal __metal_atomic_fetch_add_explicit -> atomic_fetch_ad… | 2026-10-30 | yes | build-fix for DXMT on Xcode 27
+- https://github.com/MichaelLod/D4Mac/pull/24 | D4Mac: Battle.net install on fresh bottles; Wine unix modules carry LC_RPATH /usr/local/l… | 2026-10-30 | yes | rpath pitfall
+- https://www.macstories.net/linked/snazzy-labs-puts-the-macs-upcoming-game-porting-toolkit-4-through-its-paces/ | Snazzy Labs GPTK4 test (video https://youtu.be/3ZlPEsiaGiQ), uneven gains, tied to macOS… | 2026-10-30 | watch | no numbers
+- https://github.com/NerRobDog/satoru | open stack: DXMT fork + own Wine + per-game packs (AoE IV, OW2, Magicka FNA, Prime World)… | 2026-10-30 | yes | see knowledge/satoru-packs-aoe4-rosetta-anticheat.md
+- https://github.com/NerRobDog/dxmt-aoe4-pack | AoE IV (D3D12, Arxan) flat 60 on M1 Pro/M5 Air: DXMT d3d12 fork + Wine w/ Marc Ibrahim Ro… | 2026-10-30 | yes | kb note
+- https://github.com/NerRobDog/dxmt-ow2-pack | OW2 via DXMT: releaseShaderIR 13->3.8 GB, preferredMaxFrameRate=60 pacing, killcam fix | 2026-10-30 | yes | already in dxmt-shader-ir-memory-ow2-fork.md
+- https://github.com/NerRobDog/wine-aoe4 | Wine (CX 26.3 src) + AoE IV Rosetta patch + relocator (near jcc rel32), syscall-bool & wb… | 2026-10-30 | yes | kb note
+- https://github.com/Dhinesh0906/Winvoy | Madeira fork (iPhone): inline split-lock atomics in FEX JIT (fault path ~8us each, 120k/s… | 2026-10-30 | yes | FEX split-lock idea
+- https://github.com/NerRobDog/magicka-fna | Magicka FNA native port (no Wine) | 2026-10-30 | watch | native port
+- https://github.com/ekollie/Detroit-Become-Human-on-macOS-Sikarugir-1.0.24-MoltenVK- | DBH Sikarugir/MoltenVK repo (README 404) | 2026-10-30 | watch | empty
+- https://github.com/orchardxr/varbor | PC VR (Alyx) on NotProton -> OpenComposite -> wineopenxr -> WiVRn macOS port + VideoToolb… | 2026-10-30 | yes | measured Alyx 66.5 fps stock DXMT vs 69.6 patched DXMT; NotProton --en
+- https://github.com/orchardxr/varbor-engines | empty repo; "patched DXMT + ARM64EC DXVK builds per CrossOver release" (planned) | 2026-10-30 | watch | created 10-30
+- https://github.com/orchardxr/opencomposite-macos | native macOS OpenComposite w/ Metal compositor | 2026-10-30 | no | VR only
+- https://github.com/orchardxr/wivrn-macos | WiVRn server macOS (VideoToolbox, Metal OpenXR) | 2026-10-30 | no | VR only
+- https://github.com/anoshmisiosdev/oxrsys-winebridge | CrossOver+stock DXMT+wineopenxr+OXRSys runtime, USB HEVC to Quest | 2026-10-30 | no | VR cluster
+- https://github.com/frenchbaguetteman/BasaltVR | Wine+DXMT+ALVR Beat Saber on M3 Max | 2026-10-30 | no | VR cluster
+- https://github.com/NikNakk/macos-wine-xr | Wine<->native OpenXR bridge; branch NikNakk/dxmt:macos-xr-native-sharing (DXMT wraps nati… | 2026-10-30 | watch | DXMT shared-texture patches reusable
+- https://github.com/jobgaspersic/joey | more macOS wineopenxr/OpenXR bridges | 2026-10-30 | no | VR cluster, not read
+- https://github.com/kamenlevi/Cellar | Cellar fork-like launcher; FC27 Rust compat work; NFS2SE native Apple Silicon build tools | 2026-10-30 | no | not read
+- https://www.ithinkdiff.com/notproton-steam-play-macos/ | NotProton press article (README tested: CX 26.3, Preview 20261006) | 2026-10-30 | no | no compat list
+- https://github.com/apple/game-porting-toolkit | Apple GPTK4 repo: agent skills (Metal 4/MetalFX/shader conv), metal-cpp, StartingAGamePor… | 2026-10-30 | no | native-port tooling only
+- https://blakecrosley.com/blog/game-porting-toolkit-4-agentic | GPTK4 agentic porting writeup; Metal4 residency set, MetalFX jitter in pixel space, CDPR:… | 2026-10-30 | watch | knowledge/gptk4-agentic-notes.md
+- https://appleinsider.com/articles/26/06/08/game-porting-toolkit-4-ushers-in-support-for-agentic-coding | GPTK4 coverage/WWDC26 session | 2026-10-30 | no | secondary, beta numbers (Wukong 60->80fps)
+- https://alternativeto.net/news/2026/1/heroic-games-launcher-2-19-brings-zoom-games-integration-dxmt-support-on-macos-and-more | Heroic 2.19 DXMT (Jan 2026); CX27 drops Intel (single-source) | 2026-10-30 | no | low quality
+- https://github.com/jdrly/dxmt | DXMT GW2 perf fork with measured findings (timestamp pass splits, Map fast path, depth co… | 2026-10-30 | yes | knowledge/jdrly-dxmt-gw2-perf-fork.md
+- https://github.com/jdrly/wc3-mac-menu-fix | WC3 Reforged native menu CEF --disable-gpu patch (Rosetta, not Wine) | 2026-10-30 | watch | binary string patch; reference for CEF-in-game slowness
+- https://github.com/gillesgoetsch/OmacVM | Omarchy VM for Apple Silicon w/ Venus+KosmicKrisp issues (#624, #629) | 2026-10-30 | watch | Venus KK entry-point gaps
+- https://github.com/scarletnx/ScarletNX | ARM64 recompiler w/ MoltenVK perf issues (#832 descriptor pool 470MiB, #836 pipeline cach… | 2026-10-30 | watch | MoltenVK real-world data
+- https://github.com/ojczeo/nathan-drake-collection-macos | native Drake collection PC port launcher w/ Vulkan ICD selector | 2026-10-30 | no | native port
+- https://github.com/corporateshark/lightweightvk/issues/66 | KosmicKrisp feedback from an app dev | 2026-10-30 | watch | KK feature gaps
+- https://github.com/fladnaG86/FH2-Port-AppleSilicon/issues/10 | stutter on CrossOver Preview/FEX | 2026-10-30 | watch | already-known repo
+- https://gitlab.com/armax9/OpenOVR | OpenComposite fork, HL Alyx fixes for macOS/Wine/CrossOver/MoltenVK (VR, throwing unresol… | 2026-10-30 | no | VR cluster, not owned
+- https://github.com/Liondarkz/issn_pc/pull/16 | native x86_64 under Rosetta + MoltenVK port; documents ROSETTA_ADVERTISE_AVX=1, mimalloc… | 2026-10-30 | watch | techniques reusable for Rosetta-run Wine
+- https://github.com/sanshi19910324/March7thAssistant-Yaagl-macOS | Yaagl/Wine port running Honkai Star Rail + automation | 2026-10-30 | no | niche
+- https://github.com/ShizCalev/cnc-ddraw | DDraw/GDI re-impl for old games (useful for legacy games under Wine) | 2026-10-30 | watch | old-game fix
+- https://gitlab.com/crossover-mac1/gitlab-profile | unofficial CrossOver profile, no content | 2026-10-30 | no | dead
+- https://github.com/yaagl/yet-another-anime-game-launcher/issues/781 | Genshin CN on macOS 27 crash at D3D11 init: bundled DXMT 654f547 uninitialized device_ (f… | 2026-10-30 | yes | root cause; our dxmt-omnitroid already has fix
+- https://github.com/TablePlus/VMPal-issue-tracker/issues/106 | VMPal (Win ARM VM w/ dxmt-native) SIGSEGV in convert_dxbc_vertex_for_geometry_shader (Rev… | 2026-10-30 | watch | GS-pipeline vertex variant crash, possible DXMT bug
+- https://github.com/meschc/atomic-heart-crossover-white-screen-fix | winegstreamer.dll byte patch (NV12/D3D-aware/plane align) fixing white videos on CX26.2 | 2026-10-30 | yes | general MF H.264 fix; task queued
+- https://github.com/daydalek/ge-proton-macos-wine-poc | GE-Proton 11-7 media patches ported to CX Wine 26.3 + WINED3DMETAL=0 switch | 2026-10-30 | yes | UPSTREAMS.md, configs/crossover-patch-series.txt
+- https://github.com/vs-sr-dev/keitai-talesoftactics-doc | CrossOver codec doc for a Japanese game | 2026-10-30 | no | niche
+- https://recompsoftware.com/games/ | decomp/recomp catalogue (~206 games) | 2026-10-30 | yes | page 1 of 3 read
+- https://recompendium.com/en | recomp/decomp/port list (was nio03.github.io/unricopie) | 2026-10-30 | yes | engine ports with macOS
+- https://amiibodoctor.com/2026/10/15/all-decompilation-pc-ports-of-retro-games-listed/ | PC ports list | 2026-10-30 | yes | N64..PS4 table
+- https://github.com/SubmitGame/awesome-decomp-games | auto-refreshed list (data in repo, not fetched) | 2026-10-30 | watch | read data/ next time
+- https://github.com/CharlotteCross1998/awesome-game-decompilations | list | 2026-10-30 | watch | not read
+- https://github.com/itsdunintime104/MacRecomp | 32-bit x86 Mac/Win games to arm64 | 2026-10-30 | watch | BYO game, Rosetta Cg helper
+- https://github.com/kanapitsas/portal2-recomp | Portal 2 to arm64 | 2026-10-30 | watch | no releases
+- https://github.com/Codewave-Seki/runeon-dxmt | Runeon app's DXMT source repo: v0.80 + 23 upstream fixes (0.80-runeon.5), rebased on main… | 2026-10-31 | yes | docs/upstream-reviews.md = curated list of post-v0.80 DXMT fixes
+- https://github.com/FurkanDGN/unity6-wine-pointer-fix | version.dll shim: Unity 6 mouse clicks on Wine<11.3 (EnableMouseInPointer) | 2026-10-31 | watch | CX26 (Wine 11) likely not needed; CX25 yes
+- https://github.com/BuiltByArgo/Portnaut | free MIT wrapper app v0.8: bottles, per-game renderer recommender (DXMT/D3DMetal/DXVK), s… | 2026-10-31 | watch | recommender logic not read
+- https://github.com/Echarnus/Cellar | Proton-like CLI, per-game profiles, WineForge 11.17+D3DMetal 3.0; docs/RESEARCH.md | 2026-10-31 | yes | MTL_DEBUG_LAYER=1 workaround for D3DMetal startup race (PC2 0xC0000409
+- https://github.com/Pab450/trackmania-mac | one-script Trackmania via Wine+D3DMetal/DXMT+Ubisoft Connect, M1 Pro macOS 26.6 | 2026-10-31 | watch | Openplanet fastread
+- https://github.com/tholtman1-del/flipside-mac-fix | FNAF Flipside slideshow fix: Rosetta PCMPISTRI (SSE4.2 CRT strfuncs) + missing NX_COMPAT | 2026-10-31 | yes | generic Rosetta slow-path diagnosis; CX DXVK DLLs lack NX_COMPAT
+- https://github.com/an2tha/cmo-macos-d3dmetal | CommandMetal: D3DMetal launcher for Command: Modern Operations (DXGI surface + D3D11 cont… | 2026-10-31 | watch | MSync off helped
+- https://github.com/mjevange/eldewrito-macos-apple-silicon | ElDewrito installer; Homebrew GPTK cask ships Wine 7.7 and can't start launcher | 2026-10-31 | watch
+- https://github.com/macprotips/GPTK-Patcher-Tool | Swift app swapping GPTK/DXMT into CX 25/26/Preview27 copy + DLSS->MetalFX | 2026-10-31 | watch
+- https://github.com/L3G/GPTK-DwarfFortress-SteamEdition | Dwarf Fortress Steam installer via GPTK+steamcmd | 2026-10-31 | no
+- https://github.com/solsticegamestudios/GModPatchTool | GMod CEF/launch fixes for macOS/Linux/Proton | 2026-10-31 | watch | -chromium_fps_max
+- https://github.com/jamesmoriarty/mech-commander-2-mac | native arm64 MC2 port (alariq/mc2) | 2026-10-31 | no | native
+- https://github.com/artificialguybr/wine-macos-ai-runner | AI-agent skill/KB for Wine on mac | 2026-10-31 | no | generic
+- https://github.com/Lan4jn/proton-macos | research lab: Proton+elfuse HVF; no display driver | 2026-10-31 | no | not usable
+- https://github.com/Zagrios/voile | Voile runtime (Obelisk): macOS engine (voile-wine x86_64 under Rosetta + D3DMetal/DXMT, G… | 2026-10-31 | yes | knowledge/voile-obelisk-two-engines.md
+- https://github.com/Zagrios/voile-lkd | Voile submodules (lkd = Linux kernel-API daemon over FEX Darwin; wine fork; virgl-based D… | 2026-10-31 | watch | not read in depth
+- https://github.com/sstephen-arch/ferry | NotProton fork building Wine from CrossOver 26.3.0 OSS sources + lsteamclient in-source (… | 2026-10-31 | watch | GPTK 4 beta2 redist needed
+- https://github.com/fayep/MacVapoR | PC VR via NotProton -> OpenXR runtime streaming to Vision Pro (ALVR), D3D11/DXMT only | 2026-10-31 | no | niche
+- https://github.com/Benehiko/protium | wrapper/GUI/nix clones of GPTK/NotProton, not read | 2026-10-31 | no | duplicates
+- https://github.com/justsaiiint/game-of-thrones-macos | Telltale GoT (32-bit D3D9) on Sikarugir Wine 11.0 + D9VK 1.10.3-async + KosmicKrisp 26.2.… | 2026-10-31 | yes | D9VK-on-KK stack, game-local native d3d9.dll with builtin marker clear
+- https://github.com/karrvel/g29-mac | Logitech G29 force feedback on macOS/Wine: userspace HID driver + libSDL2 shim making win… | 2026-10-31 | watch | no wheel owned
+- https://github.com/pawanpaudel93/agentpc | QEMU/HVF Windows 11 ARM VMs for AI agents over MCP | 2026-10-31 | no | not gaming
+- https://github.com/batuhanoymak/steam-wine-macos27 | Windows Steam under Wine on macOS 27: Steam "Transport Error 0x3008/0x3016" caused by mac… | 2026-10-31 | yes | this Mac is macOS 27.2; see task
+- https://github.com/Mon-ius/steam-macos-setup-skill | self-built Wine 11 + GPTK4 beta D3DMetal, Steam + Unity6 IL2CPP game, steam_api shim (own… | 2026-10-31 | watch | Unity6 mouse input notes
+- https://github.com/httperry/Metalloid | claimed D3D12->Metal4 layer beating D3DMetal (Enhanced Barriers) | 2026-10-31 | watch | claims only, check code before trust
+- https://github.com/Almosst-DEV/Cobalt64 | open GPU driver (RADV port) for AMD RDNA4 on Intel/OpenCore macOS | 2026-10-31 | no | not Apple Silicon
+- https://github.com/Albasha0x0/Corvus | RE MCP server for .NET/native binaries | 2026-10-31 | no | generic RE tool
+- https://github.com/rkutyna/titanfall2-mac | static recompile of Titanfall 2 to arm64 + DXMT; measured software-TSO cost | 2026-10-31 | yes | see knowledge/software-tso-cost-titanfall2-mac.md
+- https://github.com/zschwendi/titanfall2-apple | iPad fork of titanfall2-mac | 2026-10-31 | no | off-topic (iPad)
+- https://github.com/MaxDeadBear/KameoRePowered | Xbox360 recomp | 2026-10-31 | no | off-topic
+- https://uncorkmac.com/en/cs2.html | Uncork (closed, commercial) CS2 page: D3DMetal, M3 Pro 102-147fps measured, HID mouse pat… | 2026-10-31 | yes | knowledge/uncork-cs2-mouse-pacing.md
+- https://forums.matrixgames.com/viewtopic.php?t=414089 | Flashpoint Campaigns blank menus/tabs on CrossOver; winecfg Windows 7/8 fixes menus | 2026-10-31 | yes | knowledge/uncork-cs2-mouse-pacing.md
+- https://gist.github.com/0xdevalias/a1b0a91207db8a6b966efa2091a7e5a6 | Mac Windows-gaming notes gist (Mythic, Heroic, Highball, Uncork) | 2026-10-31 | no | all known tools
+- https://steamcommunity.com/app/2131640/discussions/0/4629231591254725028 | MGS2 Steam thread | 2026-10-31 | no | page has no content via fetch
+- https://github.com/oscarlaradev/ArcWicky | SwiftUI launcher (Wine11, DXMT/D3DMetal/DXVK selector) | 2026-10-31 | no | UI only, no fixes
+- https://github.com/CrossOver-Game-Runner/.github | spam-like org README | 2026-10-31 | no | nothing
+- https://github.com/MythicApp/Mythic | Mythic launcher (GPTK, Legendary GUI) | 2026-10-31 | no | launcher
+- https://github.com/guilevi/crosstalk | NVDA stand-in for Wine bottles via macOS voices | 2026-10-31 | no | accessibility niche
+- https://github.com/aaf2tbz/native-arm64-development-skills | Codex skills ARM64/Wine/DX-Metal | 2026-10-31 | no | generic prompts
+- https://github.com/kiku-jw/peak-crossover-mouse-fix | PEAK Unity pointer patch for CX 25.1.1/26.0 (v2.1.2, pushed 2026-07-27) | 2026-10-31 | yes | overlaps CX 26.1 Unity mouse fix; check if still needed
+- https://github.com/VellBlue/varco | Varco: free Swift app, Steam library on Apple Silicon via Wine + D3DMetal, Game Mode per… | 2026-10-31 | yes | compare bottle setup with GAME-COMPAT
+- https://github.com/slavich33/native-game-ports | index of native ARM64/iOS ports (GTA V, D2R, Witcher 3) | 2026-10-31 | no | off-topic recomp index
+- https://github.com/momochan32/ctr-on-mac | CTR Nitro-Fueled native macOS port (OCTR fork) | 2026-10-31 | no | native port, not Windows-on-Mac
+- https://github.com/chrissotraidis/ctrpad | CTRPad native Apple port of CTR (CTR-ModSDK) | 2026-10-31 | no | native port, not Windows-on-Mac
+- https://github.com/Kegworks-App/Kegworks/wiki/Compatibility | Kegworks compatibility wiki | 2026-10-31 | watch | wrapper, D3DMetal license note
+- https://github.com/domschl/WinSteamOnMac | Windows Steam on Mac script | 2026-10-31 | watch
+- https://github.com/wn6nmtk6r7-wq/Apple-Silicon-DX12-Atomic64 | DX12 atomic64 compat layer claim (repo README 404) | 2026-10-31 | no | unverified
+- https://github.com/SpeedBreakerProject/speedbreaker-carbon | Xbox 360 static recomp (not Windows-on-Mac) | 2026-10-31 | no | recomp, off-topic
+- https://applegamingwiki.com/wiki/Crypt_of_the_NecroDancer | AppleGamingWiki page | 2026-10-31 | watch
+- https://www.codeweavers.com/compatibility/crossover/tips/thief-simulator/mouse-issues-on-macos | CodeWeavers Thief Simulator mouse tip | 2026-10-31 | watch
+- https://github.com/zzoko/the-finals-macos-compatibility/issues/3 | THE FINALS perf investigation: Rosetta single-thread ceiling | 2026-10-31 | yes | knowledge note
+- https://github.com/gauthierpiarrette/highball-engine/pull/25 | MoltenVK present pacing patch 0017 | 2026-10-31 | yes | try on Enshrouded MoltenVK
+- https://github.com/gauthierpiarrette/highball/issues/593 | KCD2 D3DMetal PSO compile fails + AGX variant cache | 2026-10-31 | watch
+- https://github.com/Contessafry/Vermut/issues/23 | Vermut grapple-wine DXMT not applied + workaround | 2026-10-31 | watch
+- https://github.com/fladnaG86/FH2-Port-AppleSilicon/issues/17 | FH3 hang Wine11+GPTK4.0-2 | 2026-10-31 | watch
+- https://github.com/NNikolaG/bridgewine | Serbian CLI (bw) bottle/steam wrapper, GPTK default Wine | 2026-10-31 | no | small
+- https://github.com/plutoniummod/issue-tracker/issues/85 | BO2 CEG-free exe request | 2026-10-31 | no | DRM-adjacent, skipped
+- https://github.com/fmorrisey/Halo-CE-2026-Mac-GPTK |  | ? | watch
+- https://github.com/jeffreyzhen/wine-gamemode |  | ? | watch
+- https://github.com/EndofLineTech/gamekit |  | ? | watch
+- https://github.com/reallyworld508-lab/CS2Launcher |  | ? | watch
+- https://github.com/digital-garbage/wineskin-custom-engines |  | ? | watch
+- https://github.com/YannG75/MetalBridge |  | ? | watch
+- https://github.com/Whisky-App/whisky | Whisky wrapper (CX 22.1.1 + GPTK base), officially unmaintained since 2025 | 2026-10-31 | watch | reference for old bottle recipes; repo says apps may break
+- https://github.com/imichaelnorris/Bourbon | Bourbon, a Whisky fork | 2026-10-31 | no | fork of unmaintained Whisky; not checked further
+- https://github.com/Cheaux/exitlag-bridge | ExitLag VPN client via Wine on Linux/Mac (WoW Classic Era) | 2026-10-31 | no | network-routing tool, not a game-compat fix
+- https://github.com/Hais00/ready | Ready native macOS launcher (private, WIP, GPL-3.0 claimed) | 2026-10-31 | watch | repo private; cannot read code; Cyberpunk settings UI claim unverified
+- https://github.com/laffeyp/windows2mac | w2m, aspirational Windows-on-Mac runner, 0 stars, no code yet | 2026-10-31 | no | nothing to test
+- https://github.com/tarikbc/macgames | (already known) pushed 2026-10-31, 4 stars, AoE IV/CS2/Overwatch "each tuned" | 2026-10-31 | watch | re-check its tuned settings vs ours
+- https://macmost.com/setting-window-sizes-precisely-with-a-script.html | JXA window bounds need Automation for the target app | yes | watch
+- https://bbs.archlinux.org/viewtopic.php?id=265484 | Steam 'stalled cross-thread pipe' at an unclean shutdown (Linux) | partial | watch
+- https://github.com/007hacky007/nfs-porsche-macos-arm64 | native macOS arm64 port of an NFS game (not Wine) | 2026-10-31 | no | off-topic port
+- https://github.com/0xbiel/crossover-ffb | Logitech wheel force feedback + TrueForce for Wine/CrossOver/NotProton, menu-bar app + Wi… | 2026-10-31 | watch | sim-racing only; FFB path through Wine HID is a new angle
+- https://github.com/AsadSi/fixframe-debugger | live render-debug/scrub tool | 2026-10-31 | no | dev tool, not a fix
+- https://github.com/BCD1210/soju | Apple Silicon launcher for Battle.net/Steam/Epic/GOG, GPL-3, v1.6.9 pushed 2026-10-31, Co… | 2026-10-31 | yes | launcher-level; check its Steam Wine build recipe
+- https://github.com/Drustburn/steamplay-mac | NotProton fork: native macOS Steam Play with self-built CrossOver 26.3-source Wine + High… | 2026-10-31 | yes | Highball patch series list; tested on M3 Max, macOS 26.6
+- https://github.com/Howflet/SharkTale-MacOS-Recomp | native macOS recomp of a game | 2026-10-31 | no | off-topic recomp
+- https://github.com/Huax-1839/bloodborne-macos | Bloodborne x86-64 PoC on Apple Silicon | 2026-10-31 | watch | check env/workaround notes
+- https://github.com/Jasonilization/Playdock | Steam-integrated Wine game dashboard, 9★ pushed 2026-11-01 | 2026-10-31 | watch | UI only
+- https://github.com/MrTuNNe/Barrel | MIT Whisky replacement; Barrel Wine (CrossOver sources, Wine 11) + Sikarugir Template (D3… | 2026-10-31 | yes | engine/layer recipe source; pushed 2026-10-18
+- https://github.com/PatrickDamouni/slang-difftest | shader-compiler differential testing, KosmicKrisp-related | 2026-10-31 | watch | could help KK shader codegen bugs
+- https://github.com/Shagg88/COGBox | Xbox 360 static recompilation (Gears of War), 305★ | 2026-10-31 | no | recomp, off-topic
+- https://github.com/WorkingPrinciple/calimocho | archived recipe: Subnautica 2 on Wine 11.20 + Apple D3DMetal (points to Sikarugir/Porting… | 2026-10-31 | yes | recipe evidence for D3DMetal on Wine 11.20
+- https://github.com/alex-stampede/GRFS-Recomp | Xbox 360 recomp | 2026-10-31 | no | recomp
+- https://github.com/armax9/notproton-bottlepatch | Swift app: launch NotProton games from an existing CrossOver bottle (no CX app patching),… | 2026-10-31 | yes | candidate workflow for our CrossOver + NotProton setup
+- https://github.com/batteryshark/decant | CLI: decant app.exe, Whisky/WhiskyKit runtime with DXMT + DXVK-macOS, GPL-3, 2★ pushed 20… | 2026-10-31 | watch | Whisky runtime fork
+- https://github.com/boburning/portcove | local manager for native game ports/recomps | 2026-10-31 | no | recomp
+- https://github.com/dannydiaz04/m5-wine-runner | per-title router: D3DMetal (GPTK Wine 7.7), DXMT, MoltenVK-RT, XIV-on-Mac; claims DLSS->M… | 2026-10-31 | watch | unverified M5 claims; GPTK 4 beta needs newer Wine
+- https://github.com/djrobson5/bloodborne-for-macos | Bloodborne x86-64 PoC | 2026-10-31 | watch | same family as Huax-1839
+- https://github.com/grayson-mitchell/GameLib | unified launcher w/ CrossOver + DXMT | 2026-10-31 | no | launcher UI
+- https://github.com/liminavm/virglrs | Rust virtio-gpu host renderer for Limina VM | 2026-10-31 | no | off-topic VM
+- https://github.com/ly05010419/MacNativeGames | Switch ARM64 -> Apple Silicon Metal PoC, 6684★ | 2026-10-31 | no | native port, not Windows games
+- https://github.com/lypiut/macOs-crossover-game-patch | MIT: CrossOver game patches (DMC5 HDR, Alan Wake 2 HDR, Witcher 3 DLSS/FG/RT unlock via D… | 2026-10-31 | yes | Witcher 3 DLSS-under-D3DMetal and GStreamer fix are reusable
+- https://github.com/programmeruser517/unity6-wine-macos | version.dll shim: ID3D11Device5 CreateFence + WM_POINTER mouse for Unity 6 under Wine/Whi… | 2026-10-31 | yes | Unity 6 fence/mouse fix; compare with cx26-1 unity notes
+- https://github.com/retronative/recarbon | Xbox 360 recomp | 2026-10-31 | no | recomp
+- https://github.com/samdotson61/L4D2-launcher | patched Wine-exitlag/VPN bridge, 4★ | 2026-10-31 | no | VPN/launcher, not core
+- https://github.com/secretpray/burnout-revenge | Xbox 360 native port via recomp, 13★ | 2026-10-31 | no | recomp
+- https://github.com/willfaust/Madeira | FEX-Emu + Wine x86-64 runner PoC, 3002★ | 2026-10-31 | watch | already in FEX notes; check for FEX commits
+- https://borncity.com/news/mapc-1-1-3-beta-steam-epic-games-und-gog-in-einer-mac-app/ | German news: MaPC 1.1.3 beta, Steam/Epic/GOG in one Mac app | 2026-10-31 | no | launcher news
+- https://www.producthunt.com/p/aikos-arcade/winmac-arcade-native | WinMac Arcade Native, commercial "native" Windows games claim | 2026-10-31 | no | marketing, no technical detail
+- https://www.carette.xyz/posts/deep_dive_into_crossover/ | blog, M3 Max, Dec 2025: Arc Raiders blocked by kernel EAC; The Routine DX12 OK; Watch Dog… | 2026-10-31 | yes | good field notes
+- https://www.lunarg.com/lunarg-achieves-vulkan-1-3-conformance-with-kosmickrisp-on-apple-silicon/ | LunarG KosmicKrisp Vulkan 1.3 conformance announcement (Oct 2025), milestones, upstreamed… | 2026-10-31 | yes | conformance timeline for KK
+- https://gamedev.net/news/1379-the-state-of-vulkan-on-apple-jan-2026/ | LunarG/Khronos state of Vulkan on Apple, Jan 2026 | 2026-10-31 | watch | KK/MoltenVK roadmap
+- https://phoronix.com/news/CrossOver-26 | CrossOver 26 (2026-02-10): Wine 11.0, D3DMetal 3.0, DXMT 0.72, VKD3D 1.18, Wine Mono 10.4… | 2026-10-31 | yes | baseline for CX26 layer versions
+- https://www.gamingonlinux.com/2026/01/ge-proton-10-29-released-with-updates-to-fex-wine-dxvk-and-a-few-game-fixes/ | GE-Proton 10-29 (2026-01-26): FEX update, DXVK/VKD3D git HEAD, libxess_dx11 support | 2026-10-31 | watch | Linux-side lessons for FEX/Wine
+- https://www.codeweavers.com/blog/mjohnson/2026/02/10/crossover-26-cures-artificial-incompatibility-with-windows-games-on-mac | CodeWeavers CX26 launch blog (403 to our fetch) | 2026-10-31 | watch | retry later
+- https://cf.doesitarm.com/app/crossover | doesitarm compatibility page for CrossOver | 2026-10-31 | no | stale catalog entry; self-contradictory
+- https://github.com/metalsharp/DXVK-MacOS | Gcenx DXVK-macOS fork rebased on DXVK 3.1.1; builds ARM64X DLLs for MetalSharp Wine (arm6… | 2026-11-01 | yes | pushed 2026-10-29, Zlib; release packages x86_64/i386/arm64x
+- https://github.com/yigit353/prototype2-crossover-macos | Field guide: PROTOTYPE 2 (appid 115320) on CrossOver; binkw32Hooked.dll crash, why 2012 d… | 2026-11-01 | yes | pushed 2026-07-25, MIT; guide says the crash is a red herring
+- https://github.com/synion/mac-wine-games | Auto-detecting launcher: Wine 11.10 staging + DXVK + MoltenVK; play.sh picks fixes per ga… | 2026-11-01 | watch | pushed 2026-07-11, 0 stars
+- https://github.com/HorrorPills/tf2mt | TF2 Mac launcher with own D3D9-to-Metal renderer, 120 Hz mouse fix, no menu stalls | 2026-11-01 | watch | 34 stars, pushed 2026-10-14; renderer is the interesting part
+- https://github.com/Calebe-Dev/gtaiv-apple-silicon | GTA IV on Apple Silicon: atiadlxx.dll override fixes instant startup crash (exitCode 9);… | 2026-11-01 | yes | pushed 2026-07-16; Portuguese; claims measured on M1 Air, macOS 26.5.2
+- https://github.com/RobbOliver/crossbottle | Free CrossOver alternative: Wine + DXVK bottle manager, Steam install command, Mac app pe… | 2026-11-01 | watch | pushed 2026-10-17, MIT
+- https://github.com/rrajasek95/apple-silicon-game-setups | Root-cause guides for Windows games on macOS with Wine/DXVK/MoltenVK, written for humans… | 2026-11-01 | yes | pushed 2026-06-22; read the guide index for games not in GAME-COMPAT
+- https://github.com/Emaminor818/grandchase-mac | Wine config for GrandChase Classic on Apple Silicon (Wine+FEX) | 2026-11-01 | watch | single game, 0 stars
+- https://github.com/tsukasa-art/swingby-dxvk | DXVK fork with MoltenVK compatibility for D3D9 on M1 Macs | 2026-11-01 | watch | pushed 2026-09-04; older APIs only
+- https://github.com/UzenUPoZiTiV4ik/fsr4-native-macos/releases/tag/crossover-v2.5 | fsr4-native-macos v2.5: M5 INT8 register-only chains, SIMD and Winograd F(2x2,3x3), CX26… | 2026-11-01 | yes | published 2026-10-31; M5 gains measured, M1-M4 not measured; fixes #15
+- https://github.com/abduzeedo/mapc-engine/issues/29 | MaPC engine issue: D3DMetal Metal-side translation cache is process-memory only (Black My… | 2026-11-01 | yes | No persistent Metal shader cache; UE5 .ushaderprecache only covers DXI
+- https://github.com/gauthierpiarrette/highball/issues/415 | Highball issue: Forza Horizon 6 frame drops every few seconds, tree/car texture bugs (M5… | 2026-11-01 | watch | Log shows d3dmetal renderer, msync, FSR on. No root cause yet.
+- https://github.com/gauthierpiarrette/highball/issues/371 | Highball issue: Diablo II Resurrected (Battle.net) hangs at 0% CPU after D2R_loader.dll;… | 2026-11-01 | watch | sikarugir r27 + D3DMetal; crossover26.3-r23 Battle.net crashes in libc
+- https://github.com/gauthierpiarrette/highball/issues/125 | Highball issue: menus window never appears in Reach Renaissance (CX 26.3, M4) | 2026-11-01 | watch | Same tracker as the other Highball issues; lower priority.
+- https://github.com/Echarnus/Cellar/issues/177 | Cellar issue: add Cities: Skylines II profile (Steam 949230, D3DMetal first, DXVK fallbac… | 2026-11-01 | yes | Public facts only; check whether the profile landed.
+- https://github.com/NETF1ix/reach-renaissance-releases/issues/26 | Reach Renaissance release issue: menus window missing on CX 26.3, M4, title backdrop loads | 2026-11-01 | watch | Report only.
+- https://github.com/fladnaG86/FH2-Port-AppleSilicon/issues/5 | FH2 port issue: game freezes at intro cutscene (Apple Silicon) | 2026-11-01 | watch | Port-specific; read only if Forza work continues.
+- https://github.com/whyAm-i/Forza-Horizon-4-patches-for-mac/issues/8 | FH4 Mac patch issue: free-roam page fault at 0x143F4A5A4, also on GPTK 4.0b3 | 2026-11-01 | yes | Crash signature useful for D3DMetal bug notes.
+- https://github.com/KABBOUCHI/starred | Off-topic (GitHub stars tool); scout flagged it for winfsp | 2026-11-01 | no | Not relevant to Wine/Mac game work.
+- https://github.com/bipinkrish/sf2recomp | Static recompilation of one Switch title; noise per STRATEGY | 2026-11-01 | no | Recomp noise.
+- https://github.com/ysrdevs/nightcity-console-mac | Native macOS ARM64 in-game console for Cyberpunk (process injection, Metal overlay) | 2026-11-01 | no | Mod tool; not a compat fix.
+- https://github.com/Kenji-NX/KosmicKrisp | Scout hit; no such repo found. Real KosmicKrisp is LunarG/Mesa | 2026-11-01 | no | Dead link for our purposes.
+- https://www.codeweavers.com/blog/mjohnson/2024/9/25/but-wait-theres-more-preview-wine-917-d3dmetal-20-now-available | CodeWeavers blog on Wine 9.17 / D3DMetal 2.0 preview | 2026-11-01 | no | Old (2024).
+- https://habr.com/ru/articles/995138 | Russian-language article on CrossOver / Mac gaming (unread) | 2026-11-01 | watch | Non-English source; read via la if needed.
+- https://github.com/denizomer10/PearSilicon | Mac Catalyst + Wine + DXVK/DXMT launcher for Apple silicon (MIT, 21★, pushed 2026-11-01,… | 2026-11-01 | yes | Full wrapper with keymapper; check its Wine/DXMT versions and per-game
+- https://github.com/PatrykJagielski/crossway | Polish SwiftUI CrossOver clone: Wine bottles with D3DMetal/DXMT/DXVK, Steam integration (… | 2026-11-01 | watch | Very new, no tests yet; useful as a bottle-manager reference only.
+- https://github.com/harpjo60-lgtm/rdr2-mac-framegen | RDR2 DLSS-G→MetalFX frame-gen mod (version.dll), tested on M4 with CrossOver D3DMetal 3 (… | 2026-11-01 | yes | Needs NVIDIA Streamline files user must download; test only on owned c
+- https://github.com/Zig1375/Plaviox | Claimed Wine/DXVK/D3DMetal runtime (API returns no metadata) | 2026-11-01 | no | Repo metadata empty; likely unavailable, not worth more time.
+- https://github.com/secretpray/Black | Native ARM port of one Xbox game | 2026-11-01 | no | Single-title port, not a Wine fix.
+- https://github.com/007hacky007/need-for-speed-4-macos-arm64 | Static recomp port of NFS4 | 2026-11-01 | no | Recomp noise.
+- https://github.com/oliverjessner/OpenEmperor | Native ARM port of one game (22★) | 2026-11-01 | no | Port, not translation.
+- https://github.com/LENAWare-Works/cmr2lab | Legacy engine recomp for Linux | 2026-11-01 | no | Recomp noise.
+- https://github.com/sowoky/osxeql | Search hit (EverQuest Legends Wine+DXMT setup) | 2026-11-01 | watch | Unread.
+- https://www.codeweavers.com/blog/mjohnson/2026/2/10/crossover-26-cures-artificial-incompatibility-with-windows-games-on-mac | CX26 launch post (Wine 11.0, D3DMetal 3.0, DXMT 0.72) | 2026-11-01 | yes | Baseline; already known via crossover26-baseline.
+- https://www.macgamerhq.com/?p=570444 | Generic CrossOver guide | 2026-11-01 | no | Generic.
+- https://www.iphones.ru/iNotes/protestiroval-novuyu-programmu-crossover-25-... | Russian review: CX25 + RDR2 on M1/M4 | 2026-11-01 | no | Old (March 2025).
+- https://forums.homecomingservers.com/topic/43241-mac-news-wine-game-porting-toolkit | Forum thread on GPTK news (search hit) | 2026-11-01 | no | Old.
+- https://github.com/Neoplayer/allods-macos | Patched Wine/CrossOver + DXMT for Allods Online with Astrum anti-cheat on Apple Silicon (… | 2026-11-03 | no | Anti-cheat bypass work; logged only, not to be worked on.
+- https://github.com/Ghostkwebb/notproton-fpslimit | Hardware-paced Metal FPS limiter for NotProton / macOS Wine | 2026-11-03 | yes | 0★, pushed 2026-11-02. Task queued.
+- https://github.com/piwas-21/cs2-apple-silicon | CS2 on Wine + DXMT + MSync, plus CS2Kit setup CLI | 2026-11-03 | yes | 9★, pushed 2026-11-02. Task queued.
+- https://github.com/itzhakos/gamify | CrossOver-lineage Wine + D3DMetal in a small macOS app | 2026-11-03 | watch | 2★, pushed 2026-11-03. Wrapper survey only.
+- https://github.com/W1nkelnet/MacProton | Proton-based Steam library runner for Apple silicon (Wine, DXVK, vkd3d, KosmicKrisp) | 2026-11-03 | watch | 0★, pushed 2026-11-03.
+- https://github.com/Fhil0311/sommelier | Steam/Epic/GOG launcher for Mac, GPL-3.0 | 2026-11-03 | watch | 0★, pushed 2026-11-02.
+- https://github.com/GalllaxyCode/WindowsAppRunner | Native macOS launcher automating GPTK Wine + D3DMetal config | 2026-11-03 | watch | 0★, pushed 2026-11-01.
+- https://github.com/faldyfin/macplay | Private fork of insourcewetrust/macplay (Wine/CrossOver setup manager) | 2026-11-03 | no | Fork of an existing wrapper, nothing new yet.
+- https://github.com/gilnoh/mesa-wine-gl | Mesa/Zink, KosmicKrisp and Metal experiments for OpenGL in Wine | 2026-11-03 | watch | 0★, pushed 2026-11-01. Relevant to GL-on-KK gaps.
+- https://github.com/mmd-art/exerunner | Native macOS launcher with Wine, DXMT/DXVK, save backups | 2026-11-03 | no | 1★, generic launcher.
+- https://github.com/swonyu/mac-gaming | M5 Max / macOS 27 CrossOver and free Wine setup notes | 2026-11-03 | watch | 0★, last push 2026-09-07.
+- https://github.com/ruomox/MetalFXNative | Metal 4 upscaling / frame-gen C library | 2026-11-03 | watch | 3★, last push 2026-01-15 (stale).
+- https://github.com/Aatricks/FrameLimiter | macOS frame limiter via DYLD injection for native Metal games (not Wine, no OpenGL) | 2026-11-03 | no | Not usable for Wine; idea only.
+- https://docs.mesa3d.org/drivers/kosmickrisp.html | Mesa KosmicKrisp driver docs (Vulkan on Metal 4, macOS 26+) | 2026-11-03 | yes | Reference for KK status; Vulkan 1.4 conformance per LunarG/Mesa 26.2 c
+- https://forums.macrumors.com/threads/kosmickrisp-a-new-vulkan-to-metal-compatibility-solution.2463210 | Forum thread suggesting WineD3D-Zink-KosmicKrisp chain | 2026-11-03 | watch | No tested Wine report found.
+- https://github.com/magic-cucumber/crossover-steam-recordfix | YAML-preload launcher + MinHook DLL so Steam in-game recording works on CX26.3/D3DMetal 4. | 2026-11-04 | yes | Three causes: Steam VirtualProtect on D3DMetal Mach-O vtable fails (Wi
+- https://github.com/jason5545/msfs2024-notproton | MSFS 2024 on Mac: "Squark" (Hadron fork) + Highball engine + vkd3d-proton/DXVK ARM64EC on | 2026-11-04 | yes | ~30 fps A330 on M5 Max; winemac main-thread OpenGL deadlock patch 0060
+- https://github.com/passs0/HexAid | In-place CrossOver.app patcher (GStreamer libav, DXMT, DXVK, D3DMetal) | 2026-11-04 | watch | AI-generated; claims stock CX lacks libgstlibav so UE Media Foundation
+- https://github.com/an2tha/cmo-on-macos | Command: Modern Operations launcher w/ D3DMetal surface fixes, WebKit browser rendering | 2026-11-04 | watch | Experimental; game-specific.
+- https://github.com/seastwood/Nokcandu-Profiles | Community game profiles as GitHub issues (votes via reactions) for Nokcandu | 2026-11-04 | yes | Settings-only profiles; searchable site seastwood.github.io/Nokcandu-P
+- https://github.com/arealjim/frame-stream | Mac->Steam Frame VR streaming (Godot/Unity/Unreal) | 2026-11-04 | no | Native VR, not Wine.
+- https://github.com/italomandara/CXPatcher/issues/103 | CXPatcher: 8x MSAA black title screen on Apple Silicon | 2026-11-04 | watch | Possibly winetricks/CodeWeavers issue.
+- https://github.com/alimicious/cellar | wrappers/ports from scout | 2026-11-04 | no | Dupes of known wrappers or native ports; nothing new.
+- https://github.com/3Shain/dxmt/pull/255 | DXMT "DXIL Shader" parts 5-6: SM6.0 DXIL support "mostly done" (open, 2026-11-04) | 2026-11-04 | yes | Groundwork for D3D12 SM6 in DXMT; watch for merge/release after v0.80.
+- https://github.com/3Shain/dxmt/issues/253 | DXMT Yakuza 6 null-pointer crash; reporter on macOS 27.0.1 + Sikarugir Wine 11.0, same und | 2026-11-04 | no | Not a DXMT bug per commenters; SnowRunner CreateQuery1 type 6 (SO_STAT
+- https://github.com/3Shain/dxmt/issues/254 | DXMT CreateSubresourceSurface off-by-one (Index > size should be >=) in d3d11_resource_sta | 2026-11-04 | no | Minor validation bug.
+- https://github.com/Je1ghtxyuN/gameshelf-for-mac | GameShelf: Swift game library/launcher (Wine/Wineskin, native), macOS 15+ | 2026-11-04 | no | Launcher only.
+- https://github.com/cashcon57/corkscrew | Corkscrew mod manager for CrossOver/Whisky/Lutris/Proton games | 2026-11-04 | no | Mods, not compat.
+- https://github.com/TLin-Y/SteamAnyAspectRatioMods | Aspect-ratio fixes mirrored from Lyall (codeberg.org/Lyall) for Proton/Wine/macOS | 2026-11-04 | watch | Lyall's widescreen fixes are plain DLL/ASI mods that may work under CX
+- https://github.com/xvferxedd/fh5-d3dmetal-fix | d3d12.dll proxy in front of D3DMetal 4.0b3 + ntdll patch tools (Highball r28 runner) for… | 2026-11-05 | yes | Pattern: proxy d3d12 to patch D3DMetal gaps. Untested other hardware/runners.
+- https://github.com/ADM1SH/Forza-Horizon-5-for-mac | FH5 on CrossOver/D3DMetal research only, no patch, never launched | 2026-11-05 | no | Superseded by fh5-d3dmetal-fix.
+- https://github.com/FijshH/padbridge | padbridge.dylib interposes IOKit so 8BitDo Ultimate C 2.4G works in KCD2 under Bridgeplay… | 2026-11-05 | watch | Same trick usable for other pads.
+- https://github.com/jya0/metalsharp | MetalSharp native runner (Wine+DXMT+D3DMetal) | 2026-11-05 | no | Old (2026-07), see marekbujko/MetalSharp-Wine.
+- https://github.com/vasist15-source/nfs-carbon-mac | NFS Carbon static-recomp native mac port, 46 stars | 2026-11-05 | no | Recomp noise, not Wine.
+- https://github.com/MrcDprm/issue-triage-action | GitHub issue triage action | 2026-11-05 | no | Off-topic.
+- https://github.com/frankea/Whisky/issues/326 | Wine on macOS drops IP_RECVTOS cmsg (type 27); Steam networking sockets assert/minidump o… | 2026-11-15 | yes | knowledge/wine-macos-ip-recvtos-steamnet.md
+- https://github.com/frankea/Whisky/issues/163 | GPTk 4.0b2 in Wine 11 builtin: "calling personality routine in system library not support… | 2026-11-15 | watch | knowledge/wine-macos-ip-recvtos-steamnet.md
+- https://github.com/dspp779/CyderBits/pull/21 | DXVK B4G4R4A4 emulation as B8G8R8A8 on Metal GPUs w/o 4-bit formats (Intel/AMD Macs only) | 2026-11-15 | no | -
+- https://github.com/gauthierpiarrette/highball/issues/398 | RDR2 via DXMT/MoltenVK M4 Pro 24GB: 50-57fps then Wine process 11->20GB, swap 7GB, stutte… | 2026-11-15 | yes | knowledge/wine-macos-ip-recvtos-steamnet.md
+- https://github.com/utmapp/UTM/issues/7929 | D3DMetal 3.0 in UTM Win11 ARM VM: libmetalirconverter buildGeometryShaderEmitStreamFunc n… | 2026-11-15 | no | -
+- https://github.com/Andytizer/fh5-crossover-steam-fix | CrossOver port of xvferxedd fh5-d3dmetal-fix (upstream deleted Nov 2026; PCGW file 4186) | 2026-11-15 | watch | knowledge/d3d12-proxy-over-d3dmetal.md
+- https://github.com/ZahinTapadar/intravenous2-crossover-fix | LÖVE/LuaJIT: love.dll patch adds GL FORWARD_COMPATIBLE flag, Apple GLSL3 texture2D reject… | 2026-11-15 | yes | knowledge/wine-macos-ip-recvtos-steamnet.md
+- https://github.com/dttdrv/mullion/issues/238 | Dying Light The Beast: FSR 3 compute shader aborts Apple MTLCompilerService ("unable to l… | 2026-11-15 | yes | knowledge/mullion-fsr3-legalize-and-ipv4opts-nov15.md (DD2 also offers FSR3)
+- https://github.com/gauthierpiarrette/highball-engine/pull/40 | FH6 online: macOS EINVAL on IPPROTO_IP opts (IP_DONTFRAGMENT/IP_TTL/MULTICAST) on AF_INET… | 2026-11-15 | yes | same knowledge file; sibling of IP_RECVTOS fix
+- https://github.com/gauthierpiarrette/highball-engine/pull/39 | FH6 native route: online (ws2_32, winhttp), msync on arm64 line | 2026-11-15 | watch | -
+- https://github.com/gauthierpiarrette/highball-db/issues/1194 | D2R Steam on M5 Pro: Wine from r4 + r31 D3DMetal, AVX on, sync/DLSS/FG off (AVX toggle al… | 2026-11-14 | yes | recipe in knowledge file
+- https://github.com/frankea/Whisky/issues/264 | Whisky wants upstream DXVK 3.x via KosmicKrisp; dappermint/winecx-gptk PRs #12-#19 (kosmi… | 2026-11-15 | yes | KK+DXVK3 D3D9/10 path
+- https://github.com/raymondchins/Bridgeplay/pull/3769 | GAME_MODE=0 writes LSSupportsGameMode=false into launcher Info.plist (turns macOS Game Mo… | 2026-11-15 | watch | Bridgeplay #3770 D3DX9 GatherFragments E_NOTIMPL
+- https://github.com/vakesz/TrackMania-MacOS/pull/50 | Bumps Wine to 11.22, MoltenVK main 5189f8de (58 after v1.4.2, tree says 1.4.3), x87sideca… | 2026-11-15 | yes | MoltenVK 1.4.3 unreleased; Wine 11.22 exists
+- https://github.com/frankea/Whisky/pull/371 | Whisky 3.10.0: GPTK-capable 4.8.3 engine default | 2026-11-15 | watch | -
+- https://github.com/Alien4042x/WFDXCompat | WineForge DXCompat: PE shims over D3DMetal (D3D12 NV12 facade R8+RG8, Agility SDK activat… | 2026-11-15 | yes | fixes UE black video/stall under D3DMetal; try for UE games
+- https://github.com/Alien4042x/USync | USync 6: userspace Wine sync (shared mem + os_sync_wait_on_address) for macOS, Wine 11.22… | 2026-11-15 | watch | alternative to esync/msync; needs Wine rebuild
+- https://github.com/macgameport/1launcher | per-game folders: Cities Skylines II (Wine 11+DXMT, no CrossOver), Surviving Mars Relaunc… | 2026-11-15 | watch | per-game recipes
+- https://github.com/michaellocher/krun-gaming | libkrun microVM + Fedora + Steam ARM64 + Proton 11 + FEX + Venus/KosmicKrisp; Banished 60… | 2026-11-15 | watch | no-Wine-on-macOS route; lab notes notes/LAB-NOTES.md
+- https://github.com/procrastinine/maclauncher-kosmickrisp | KosmicKrisp fork w/ extra Vulkan features for DXVK/vkd3d-proton (CrossOver/Sikarugir), Me… | 2026-11-15 | yes | KK driver to test w/ DXVK 3.x; states Khronos deprecated MoltenVK
+- https://github.com/nheisterkamp/Hadron | NotProton fork building its own open-source Wine runtimes for Steam Play | 2026-11-15 | watch | parent of jason5545/squark
+- https://github.com/jason5545/squark | MSFS 2024 on Mac: NotProton->Hadron fork, Highball arm64 engine + KosmicKrisp; D3D12/D3D1… | 2026-11-15 | watch | KK shared-texture tests
+- https://github.com/ineshd/highball-fh6 | FH6 fixes on Highball native arm64 (KosmicKrisp) | 2026-11-15 | watch | -
+- https://github.com/j0di3x/beamng-mac-launcher | BeamNG.drive launcher via Wine+GPTK | 2026-11-15 | watch | -
+- https://github.com/AWSNygma/isthmus | Wine+DXMT+DXVK+MoltenVK launcher | 2026-11-15 | no | -
+- https://github.com/Stallion77RepoOfficial/GooseHUB | source-built Wine, FEX, DXMT launcher | 2026-11-15 | no | -
+- https://github.com/989xinye/Barrel | Chinese minimal free Mac Steam container w/ DXMT | 2026-11-15 | no | -
+- https://github.com/dttdrv/mullion/issues/241 | Diablo IV: ARM64 bottle loader crash (c0000005 in PROCESS_ATTACH); Win64 bottle runs D3D1… | 2026-11-15 | yes | NVAPI version spoof idea (DD2 DLSS?)
+- https://github.com/gauthierpiarrette/highball-db/issues/1235 | INSIDE 5/5 on M1 w/ DXMT, 106 min | 2026-11-15 | watch | compat report
+- https://github.com/gauthierpiarrette/highball-db/issues/1234 | NotITG 4.9.1 5/5 M5 DXMT | 2026-11-15 | no | -
+- https://github.com/dappermint/winecx-gptk/issues/24 | GPTK 4.8.1/4.7.4 regress games working on 4.7.3 (Witcher 3 remaster) | 2026-11-15 | watch | pin GPTK 4.7.3 if regress
+- https://github.com/raymondchins/Bridgeplay/pull/3770 | WineCX 11.17 d3dx9 D3DXGatherFragments stub aborts process (Granado Espada); patch return… | 2026-11-15 | yes | generic Wine gap, upstream-unfixed
+- https://github.com/raymondchins/Bridgeplay/pull/3790 | ships patched d3dx9 DLLs for 11.17 engines | 2026-11-15 | watch | -
+- https://github.com/Zagrios/Obelisk/issues/98 | Rocket League (Epic) EAC: ptrace POKEUSER DR7 hw breakpoint EIO on wine-linux engine; ant… | 2026-11-15 | no | anti-cheat blocker record
+- https://list.winehq.org/archives/list/wine-bugs@list.winehq.org/thread/AO5QSW6BOK3L7YNMN4QCOFQWRKJMOXIE/ | Wine bug 54196 D3DXGatherFragments unimplemented | 2026-11-15 | yes | -
+- https://github.com/dspp779/CyderBits | Cyder/CyderBits launcher, CX26.3 W11 engine, CompatDB, old 2D/DDraw games (cnc-ddraw, WC3… | 2026-11-15 | watch | legacy-game recipes
+- https://github.com/GUNNA-at/sc-offline-mac | Star Citizen offline on M-series: winegrid (mmap redirect for 16KB-page vs Rosetta 4KB co… | 2026-11-16 | yes | memory-fix ideas for big-heap games
+- https://dev.to/ghost_gi_m/how-i-got-carx-street-running-on-a-mac-mini-m4-and-built-a-launcher-to-make-it-repeatable-i3f | CarX Street: Whisky D3DMetal 2.0 half-precision Unity URP bug fixed by D3DMetal 3.0; Unit… | 2026-11-16 | yes | cellar launcher scripts
+- https://github.com/samoylenkodmitry/cranvr-game-support | Wine 11.10 (Gcenx) + DXMT 0.80 fork sharing eye images as IOSurface + BasaltVR OpenXR run… | 2026-11-16 | watch | VR niche
+- https://github.com/jameson168/mac-win-steam | Sikarugir WS12Wine10.0_6 + D3DMetal + MSync Windows Steam on M4 | 2026-11-16 | no | nothing new
+- https://github.com/keys-i/minecraft-mac | Minecraft Bedrock Windows launcher (Rust), macOS 27, no binary | 2026-11-16 | no | -
+- https://github.com/JKS-sys/keg-07-nov-2026-releases | unrelated (sound mixer app; YouTube automation) | 2026-11-16 | no | scout false positives
+- https://github.com/abduzeedo/mapc-engine/issues/46 | 32-bit DXMT slideshow on Tahoe, NX_COMPAT cause + measurements | 2026-11-17 | yes | knowledge/nx-compat-large-address-aware-nov17.md
+- https://github.com/gauthierpiarrette/highball-db/issues/1282 | WINE_LARGE_ADDRESS_AWARE=1 fixes AoM:EE OOM on CX26.3 engine | 2026-11-17 | yes | same
+- https://github.com/shiaho777/MacBottle/issues/197 | winemac prefix-init deadlock macOS 26, winemac.drv=d during wineboot | 2026-11-17 | watch | -
+- https://github.com/NotProtonNot/NotProton/issues/304 | Electron game black window workaround (DXMT + in-process-gpu) | 2026-11-17 | yes | same
+- https://github.com/dttdrv/mullion/issues/204 | Mullion Spider-Man 2 placed-resource E_INVALIDARG; Wukong artifacts | 2026-11-17 | watch | -
+- https://github.com/FEX-Emu/FEX/issues/6135 | FEX WOW64 DEP-off retry bug; DXMT ARM64EC on Proton 11 | 2026-11-17 | watch | -
+- https://github.com/gauthierpiarrette/highball-db/issues/1271 | Black Desert Online (582660) on DXMT: launcher blank grey fixed by GameOptionLauncher.txt… | 2026-11-17 | yes | task queued
+- https://github.com/abduzeedo/mapc-engine/issues/45 | MaPC engine 1.0.1 ships DXVK as 32-bit d3d11 even for WineD3D option; detection reads onl… | 2026-11-17 | watch | supports 32-bit-nx task
+- https://github.com/gauthierpiarrette/highball-engine/pull/33 | FEX patch 0058: syscall writes into emulator write-trap pages (FM27 SMBIOS copy protectio… | 2026-11-17 | no | -
+- https://github.com/zzoko/arc-raiders-macos-compatibility/issues/9 | ARC Raiders silent clean exits on alpha12 + macOS 27.2, M5 Ultra, logs no err | 2026-11-17 | watch | -
+- https://github.com/Zagrios/Obelisk/issues/75 | Hunt: Showdown 1896 (594650) "unsupported graphics card" on Voile/M5 | 2026-11-17 | watch | GPU-check spoof candidate
+- https://github.com/frankea/Whisky/issues/382 | GTA V Rockstar Launcher init fail on M4; Mewgenics GL context | 2026-11-17 | watch | -
+- https://github.com/gauthierpiarrette/highball-db/issues/867 | Civ III Complete crashes on launch | 2026-11-17 | watch | -
+- https://github.com/jorjbarbosa/naruto-rise-recomp/issues/116 | recomp project noise | 2026-11-17 | no | -
+- https://github.com/frankea/Whisky/issues/258 | Unity 6000.3 startup crash 0xc06d007e = delay-load of d3d12.dll that bottle override DISA… | 2026-11-16 | yes | root cause, see knowledge/unity6000-d3d12-delayload-nov16.md
+- https://github.com/frankea/Whisky/pull/389 | Rockstar Launcher on wined3d(GL) via Launcher.exe per-app override; GPTK replaces system3… | 2026-11-16 | watch | GTA V launcher
+- https://github.com/gauthierpiarrette/highball-db/issues/69 | Kunitsu-Gami demo: AtomicInt64OnDescriptorHeapResource unsupported on DXMT/D3DMetal/DXVK;… | 2026-11-16 | watch | -
+- https://github.com/mattwells77/Wing_Commander_III_Enhancement_Patch/issues/38 | 32-bit NX_COMPAT slideshow; 32-bit dsound x87 crackle under Rosetta (DSOAL) | 2026-11-16 | watch | ties to task 0010 32bit-nx
+- https://github.com/fladnaG86/MACxus/issues/27 | FM27 AV in game_plugin.dll; GW2 arm64 Wine tracking | 2026-11-16 | watch | -
+- https://github.com/frankea/Whisky/issues/314 | Mewgenics (Steam, Win-only) "Could not create GL context" on Whisky/wine, MoltenVK 1.0.33… | 2026-11-16 | watch | OpenGL-context failure; test under CX/NotProton winemac GL
+- https://github.com/jdrly/mullion/pull/51 | Mullion PR: MULLION_SYNC_INTERVAL=0..4 forces D3D12 present interval (SWTOR vsync ignored… | 2026-11-16 | yes | vsync/pacing knob idea
+- https://github.com/Bil0000/steamac/pull/16 | steamac fork sync to upstream 1.9.14 (HID passthrough, per-game DXMT, KosmicKrisp 0056-00… | 2026-11-16 | yes | KK patch series source
+- https://github.com/yaagl/yet-another-anime-game-launcher/issues/725 | Plan for macOS 28: Rosetta limited, need arm64/universal Wine runtime | 2026-11-16 | watch | confirms Rosetta retirement path
+- https://github.com/stoicswe/Endfield_FineWine/issues/103 | Endfield FineWine patcher 2.0.0: cannot create bottle in patched CrossOver app (M4, macOS… | 2026-11-16 | no | CX patcher
+- https://github.com/macgameport/1launcher/issues/22 | 1launcher: one repo per game port tracker | 2026-11-16 | watch | game-port index
+- https://github.com/utmapp/mesa/issues/6 | utmapp mesa Neptune UMD: flat varying from vertex shader yields no fragments | 2026-11-16 | no | Metal-GPU-in-VM driver bug
+- https://github.com/utmapp/viogpu-wddm/issues/17 | viogpu3d (UTM Windows guest GPU driver) perf report | 2026-11-16 | no | alt VM route
+- https://github.com/imichaelnorris/Bourbon/pull/1 | Bourbon.app: Wine 10.14 + DXMT 0.70 prepatched wrapper, DX11/Vulkan ok, DX12 unsure | 2026-11-16 | watch | wrapper w/ DXMT 0.70
+- https://github.com/gauthierpiarrette/highball-db/issues/1285 | GTA IV (12210) on M5, Highball dxmt+msync, dinput8=n,b, locked 60, minor black squares | 2026-11-16 | yes | game data point
+- https://github.com/gauthierpiarrette/highball-db/issues/1286 | Suicide Squad KTJL (315210) M1 d3dmetal hangs after shader compile | 2026-11-16 | yes | game blocker data point
+- https://github.com/yaagl/yet-another-anime-game-launcher/pull/790 | yaagl ARM64 Wine runtimes (also #775) | 2026-11-16 | watch | Rosetta-retirement prep
+- https://github.com/utmapp/mesa/pull/15 | KosmicKrisp triton alloc free fix | 2026-11-16 | watch | KK upstream
+- https://github.com/athei/mach9/issues/63 | mach9 KK/Metal issue tracker (#63,#79,#116,#131) | 2026-11-16 | watch | already-known project; issues are KK conformance
+- https://github.com/frankea/Whisky/issues/248 | Whisky Steam launcher black regression | 2026-11-16 | watch
+- https://github.com/athei/mach9/issues/148 |  | ? | watch
+- https://github.com/utmapp/mesa/pull/7 |  | ? | watch
+- https://github.com/gauthierpiarrette/highball-db/issues/1266 |  | ? | watch
+- https://github.com/gauthierpiarrette/highball-db/issues/1277 |  | ? | watch
+- https://github.com/gauthierpiarrette/highball-db/issues/1280 |  | ? | watch
+- https://github.com/frankea/Whisky/issues/396 |  | ? | watch
+- https://github.com/frankea/Whisky/issues/315 |  | ? | watch
+- https://github.com/dspp779/CyderBits/issues/26 |  | ? | watch
+- https://github.com/zilliztech/VectorDBBench/pull/904 |  | ? | watch
+- https://www.macworld.com/article/3189951/apples-latest-game-porting-toolkit-beta-changed-how-i-think-about-mac-gaming.html |  | ? | watch
+- https://github.com/gauthierpiarrette/highball-db/issues/973 |  | ? | watch
+- https://github.com/yaagl/yet-another-anime-game-launcher/pull/775 |  | ? | watch
+- https://github.com/yaagl/yet-another-anime-game-launcher/issues/787 |  | ? | watch
+- https://www.paulthetall.com/porting-kit-4-beta-process-and-more-news-and-updates/ |  | ? | watch
+- https://github.com/abduzeedo/mapc-engine/pull/48 |  | ? | watch
+- https://github.com/mikaelhug/Silo |  | ? | watch
+- https://github.com/KarmSakha/mac-game-porter |  | ? | watch
+- https://github.com/ganoritamar/queens-domain-mac |  | ? | watch
+- https://github.com/j0di3x/winplay |  | ? | watch
+- https://github.com/Maiki09k/kelter |  | ? | watch
+- https://github.com/jackpetersen235-jpg/decanter |  | ? | watch
+- https://tildes.net/~games/1uo7/huge_leap_for_windows_mac_gaming_gptk_4_twenty_games_tested |  | ? | watch
+- https://www.notebookcheck.net/YouTuber-tests-macOS-26-Tahoe-gaming-update-as-Cyberpunk-2077-hits-60-FPS-on-MacBook-Pro-M1-Max-with-MetalFX.1034516.0.html |  | ? | watch
+- https://www.notebookcheck.net/Black-Myth-Wukong-Hogwarts-Legacy-and-the-Witcher-3-run-at-60-FPS-on-macOS-Tahoe-26-with-Metal-4.1040850.0.html |  | ? | watch
+- https://apple.gadgethacks.com/news/crossover-26-brings-helldivers-2-to-mac-gaming/ |  | ? | watch
+- https://github.com/maxhenkentech/anno117-mac-crossover/issues/5 | Anno 117 (Ubisoft, UPC) on CX Preview/NotProton: amd_ags shim; Streamline -2001 fixed by… | 2026-11-17 | yes | knowledge/anno117-ubisoft-mac-nov17.md
+- https://github.com/abduzeedo/mapc-engine/pull/43 | MaPC: wrap upc.exe with --disable-gpu --disable-gpu-compositing --in-process-gpu (white U… | 2026-11-17 | yes | same note
+- https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/5941 | Witcher 3 5.0 next-gen GOG hangs no window (Linux) | 2026-11-17 | watch | no fix seen
+- https://github.com/utmapp/viogpu-wddm | UTM Windows-guest 3D (viogpu3d/Neptune, Venus) issues | 2026-11-17 | no | VM route, not Wine
+- https://github.com/dttdrv/mullion/issues/258 |  | ? | watch
+- https://github.com/dttdrv/mullion/pull/255 |  | ? | watch
+- https://github.com/raymondchins/Bridgeplay/pull/3894 |  | ? | watch
+- https://github.com/athei/mach9/issues/60 |  | ? | watch
+- https://github.com/athei/mach9/issues/79 |  | ? | watch
+- https://github.com/athei/mach9/issues/133 |  | ? | watch
+- https://github.com/dttdrv/mullion/pull/285 |  | ? | watch
+- https://github.com/TheeHorse/SAGE-Unlocked/pull/39 |  | ? | watch
+- https://github.com/athei/mach9/issues/136 |  | ? | watch
+- https://github.com/metalsharp/MetalSharp-Wine/pull/54 |  | ? | watch
+- https://github.com/Broyojo/hadron/pull/175 |  | ? | watch
+- https://github.com/athei/mtld3d/issues/1230 |  | ? | watch
+- https://github.com/Alien4042x/WineForge/issues/24 |  | ? | watch
+- https://github.com/gauthierpiarrette/highball-db/issues/1287 |  | ? | watch
+- https://github.com/raymondchins/Bridgeplay/issues/3795 |  | ? | watch
+- https://github.com/metalsharp/MetalSharp-Wine/issues/32 |  | ? | watch
+- https://github.com/dttdrv/mullion/issues/239 |  | ? | watch
+- https://github.com/dttdrv/mullion/pull/251 |  | ? | watch
+- https://github.com/jdrly/dxmt/pull/290 |  | ? | watch
+- https://github.com/thevermin/VRmin/issues/20 |  | ? | watch
+- https://github.com/utmapp/mesa/issues/2 |  | ? | watch
+- https://github.com/athei/mach9/issues/116 |  | ? | watch
+- https://github.com/dspp779/cyder-wine-engine/pull/17 | 2026-11-17 | Wine fix: Unity Mono reads TEB.LastErrorValue via %gs:0x68 (macOS %gs is host TSD, only Self/TLS/Peb mirrored) -> Cities Skylines II IOException at start; CX 26.3 fails too | watch
+- https://github.com/metalsharp/MetalSharp-Wine/pull/40 | 2026-11-17 | Assetto Corsa + CSP on Wine 11.17 x86_64: d3dx11 SRV-from-file/SaveTextureToMemory stubs, dbghelp S_PUB32 regression | watch
+- https://github.com/gauthierpiarrette/highball/issues/261 | 2026-11-17 | RDR2 fullscreen max 1080p/zoomed on M5 macOS27 (NVEXT vendor ext) | watch
+- https://github.com/frankea/Whisky/pull/395 | 2026-11-17 | Whisky: Rockstar launcher profile wrongly switched Steam bottles to DXVK; GPTK D3D11 swap interplay | watch
+- https://github.com/beyond-all-reason/RecoilEngine/issues/936 | 2026-11-17 | BAR on Metal (native engine) | watch
+- https://github.com/vec715/enfusion-dxgi-fix |  | ? | watch
+- https://www.codeweavers.com/compatibility/crossover/forum/arma-reforger |  | ? | watch
+- https://www.codeweavers.com/compatibility/crossover/forum/007-first-light |  | ? | watch
+- https://www.codeweavers.com/compatibility/crossover/forum/monster-hunter-wilds |  | ? | watch
+- https://developer.apple.com/forums/thread/819513 |  | ? | watch
+- https://nanoreview.net/en/gpu-compare/geforce-rtx-3060-mobile-vs-apple-m1-max-gpu-32-core |  | ? | watch
+- https://github.com/gauthierpiarrette/highball-db/issues/775 |  | ? | watch
+- https://github.com/jdrly/mullion/pull/54 |  | ? | watch
+- https://github.com/jdrly/mullion/pull/53 |  | ? | watch
+- https://github.com/jdrly/mullion/pull/50 |  | ? | watch
+- https://github.com/aaf2tbz/mullion/pull/3 |  | ? | watch
+- https://github.com/athei/mach9/issues/131 |  | ? | watch
+- https://github.com/JarJarJames/BEER/issues/104 |  | ? | watch
+- https://github.com/AryanKansagara/Decanter |  | ? | watch
+- https://github.com/t0b1kent/macrunner-app |  | ? | watch
+- https://github.com/salexpro/bfme2-mac |  | ? | watch
+- https://github.com/Rush-Auto-Works/aim-racestudio3-mac |  | ? | watch
+- https://github.com/mydak8814sutoak/casualties_unknown_native_macos_v1.0.2 |  | ? | watch
+- https://www.notebookcheck.net/Cyberpunk-2077-tested-on-M1-Air-M1-Max-M3-Max-and-M4-MacBook-Pro-Here-s-how-well-it-runs-on-each.1061925.0.html |  | ? | watch
+- https://www.hwcooling.net/wp-content/uploads/2021/03/cyberpunk-2077-patch-1-2-g69.html |  | ? | watch
+- https://github.com/BCD1210/soju/issues/48 |  | ? | watch
+- https://github.com/BCD1210/soju/issues/44 |  | ? | watch
+- https://github.com/3Shain/dxmt/issues/247 |  | ? | watch
+- https://github.com/3Shain/dxmt/commit/ef116534 |  | ? | watch
+- https://github.com/jesscarter/mproton/pull/4 |  | ? | watch
+- https://idrewsomeshapes.ca/posts/2025/12/building-wine-from-source-on-an-m2-mac |  | ? | watch
+- https://developer.apple.com/forums/thread/841302 |  | ? | watch
+- https://github.com/sembsa/cs2-macos-d3dmetal |  | ? | watch
+- https://github.com/Sikarugir-App/Sikarugir/issues/178 |  | ? | watch
+- https://github.com/mohamed-rekiba/nexus |  | ? | watch
+- https://github.com/BlenderRUS/enfusion-d3dmetal-fix |  | ? | watch
+- https://www.codeweavers.com/compatibility/crossover/forum/arma-reforger?msg=341265 |  | ? | watch
+- https://www.applegamingwiki.com/wiki/Trails_in_the_Sky_1st_Chapter |  | ? | watch
+- https://mybyways.com/blog/updating-crossover-to-gameporting-toolkit-3-0 |  | ? | watch
+- https://gigazine.net/gsc_news/en/20260612-crossover-27-removes-legacy-support-mac-intel |  | ? | watch
+- https://www.applegamingwiki.com/wiki/The_Outer_Worlds |  | ? | watch
+- https://tech-insider.org/crossover-vs-parallels-vs-geforce-now-mac-gaming-2026/ |  | ? | watch
+- https://github.com/Festus26/macxus-arm64-workaround | unofficial script running MACxus games (Football Manager 2027) on Highball's arm64 Wine e… | 2026-11-17 | watch | tested on one M2 Pro, one game; reads its own launcher prefix under ~/Library
+- https://github.com/3Shain/dxmt/blob/main/docs/PROGRESS.md | DXMT progress doc (D3D10/11 status, shader conversion gaps, no ETA) | 2026-11-17 | watch | D3D11 only, not D3D12
+- https://newreleases.io/project/github/gauthierpiarrette/highball/release/v0.10.28 | Highball v0.10.28 release notes (engine r30/r32/r33 move rules, audio dropout and Steam c… | 2026-11-17 | watch | engine r33 for Wine 11 environments
+- https://www.borncity.com/news/mesa-26-2-vulkan-1-4-auf-apple-hardware-jetzt-offiziell-unterstuetzt/ | German news: Mesa 26.2 officially exposes Vulkan 1.4 on Apple hardware (KosmicKrisp) | 2026-11-17 | watch | secondary source, see Phoronix
+- https://xenospectrum.com/en/fx-steam-launcher-steamos-mac-silicon-graphics-pipeline/ | FX Steam launcher SteamOS-on-Mac-silicon graphics pipeline article | 2026-11-17 | watch | not checked in depth
+- https://github.com/foobisdweik/SoulCalibur-VI-DXMT-Patches | SC6 on CrossOver Preview: DXMT fork (based on Mullion) + dinput8 hook DLL, pushed 2026-11… | 2026-11-17 | watch | DXMT tessellation/frame fixes for SC6; no game files in repo
+- https://github.com/adrbn/bo2-mac | Call of Duty BO2 statically recompiled x86-32 -> ARM64 macOS (Remill->LLVM17, D3D11->Meta… | 2026-11-17 | watch | lab rule: recompiling a game binary is not a fix we use; learn the lifter/renderer pipeline only
+- https://github.com/Joshspeakman/diablo-2-macos | Diablo II 1.14d static recompile to arm64 + Metal/CoreAudio, built from user's own copy,… | 2026-11-17 | watch | same recompile class as bo2-mac; sibling of dungeon-siege-macos
+- https://github.com/foobisdweik/SC6-VRR | archived pointer: SoulCalibur VI VRR work moved into SoulCalibur-VI-DXMT-Patches | 2026-11-17 | watch | not a separate find; log only
+- https://www.codeweavers.com/compatibility/crossover/forum/batman-arkham-asylum?msg=361622 | CodeWeavers forum: Batman Arkham Asylum on M2 Air via FEX setting exported through NotPro… | 2026-11-17 | yes | search snippet only (WebFetch 403); user-reported workaround, unverified
+- https://www.codeweavers.com/compatibility/crossover/forum/borderlands-4?msg=362020 | CodeWeavers forum: Borderlands 4 black screen with NotProton 1.1.9 on CrossOver preview,… | 2026-11-17 | yes | search snippet only (403); open problem
+- https://www.codeweavers.com/compatibility/crossover/forum/metal-gear-solid-v-the-phantom-pain?msg=362007 | CodeWeavers forum: MGSV fix said to ship in 20260821 Preview | 2026-11-17 | yes | search snippet only (403); unverified
+- https://www.codeweavers.com/compatibility/crossover/tips/runescape-dragonwilds/on-macos-use-d3dmetal | CodeWeavers tip: RuneScape Dragonwilds needs D3DMetal in bottle graphics (others give pin… | 2026-11-17 | yes | search snippet only (403)
+- https://www.codeweavers.com/compatibility/crossover/forum/007-first-light?msg=353253 | CodeWeavers forum: 007 First Light crashes, Denuvo discussed | 2026-11-17 | watch | search snippet only (403)
+- https://www.iphones.ru/iNotes/protestiroval-novuyu-programmu-crossover-25-dlya-zapuska-igr-na-mac-kak-rabotaet-red-dead-redemption-2-na-m1-i-m4 | iPhones.ru (RU): RDR2 on M1 Pro 16GB, CrossOver 25 D3DMetal 2.1, ~25 fps FHD medium | 2026-11-17 | yes | older CX25 data; same-settings reference needed
+- https://www.techspot.com/downloads/5288-crossover.html | JP-search result, not read | 2026-11-17 | no | listing page
+- https://github.com/rhyvo/Ferry |  | ? | watch
+- https://github.com/Meinianda-L/vapor |  | ? | watch
+- https://github.com/5wwhfzt2pj-cyber/Ferry |  | ? | watch
+- https://www.codeweavers.com/compatibility/crossover/forum/world-of-warships?msg=358452 |  | ? | watch
+- https://github.com/timkurvers/macos-game-patches |  | ? | watch
+- https://nerdschalk.com/?p=460410 |  | ? | watch
+- https://www.codeweavers.com/support/forums/general/?msg=346551&t=40 |  | ? | watch
+- https://macgamingdb.app/games/356190 |  | ? | watch
+- https://eu.wargaming.net/support/en/products/wows/article/15628 |  | ? | watch
+- https://www.codeweavers.com/compatibility/crossover/world-of-warships-china-edition |  | ? | watch
+- https://github.com/playportdev/playport/issues/76 |  | ? | watch
+- https://github.com/BCD1210/soju/issues/93 |  | ? | watch
+- https://github.com/KhronosGroup/MoltenVK/issues/2054 |  | ? | watch
+- https://github.com/stoicswe/Endfield_FineWine/issues/101 |  | ? | watch
+- https://github.com/stoicswe/Endfield_FineWine/pull/108 |  | ? | watch
+- https://github.com/Zagrios/Obelisk/issues/100 |  | ? | watch
+- https://github.com/athei/mach9/issues/91 |  | ? | watch
+- https://github.com/gauthierpiarrette/highball-db/issues/1213 |  | ? | watch
+- https://github.com/JarJarJames/BEER/pull/107 |  | ? | watch
+- https://github.com/aonetimeusername/uncork-releases | 2026-11-17 | Uncork (uncorkmac.com), free RU-language Mac wrapper for Steam/Epic Windows games, Pro 19 EUR; releases list empty, no technical content | watch | candidate for "launcher" comparison only
+- https://nerdschalk.com/play-mewgenics-on-mac-with-crossover-26-setup-mewgenics-with-compatibility-video-and-audio-fixes/ | 2026-11-17 | Mewgenics CrossOver 26 guide; game already in GAME-COMPAT | watch
+- https://github.com/ricardothesillyllama/Decanter |  | ? | watch
+- https://github.com/Jimmuji/windows-steam-game-on-mac |  | ? | watch
+- https://github.com/tsukasa-art/swingby-wine |  | ? | watch
+- https://github.com/NikNakk/mesa |  | ? | watch
+- https://github.com/TheSTouch/x86-64-Arm64-Port |  | ? | watch
+- https://github.com/abgitdev/TrailBridge-VR |  | ? | watch
+- https://github.com/ion-aluminium/vrchat-spout-syphon |  | ? | watch
+- https://github.com/nathanvendrell-cpu/playmelt |  | ? | watch
+- https://github.com/TxCsOffc/mesa-kosmickrisp |  | ? | watch
+- https://github.com/chmuhammadsohaib/kosmickrisp-mesa |  | ? | watch
+- https://github.com/fab918/mesa |  | ? | watch
+- https://github.com/carlelieser/vkd3d-crossover |  | ? | watch
+- https://github.com/Rai-Aarav/detroit-mac-fixes |  | ? | watch
+- https://github.com/Deavour31/alchemac |  | ? | watch
+- https://github.com/DiAvisoo/MoltenVK-Detroit |  | ? | watch
+- https://github.com/alexdremov/MoltenVK |  | ? | watch
+- https://github.com/bmy/bbport-mac | PS4-title macOS port on KosmicKrisp; M4 perf report issue #4 (~23 fps, GPU-bound per-draw… | 2026-11-17 | watch
+- https://github.com/zortos293/Lichii | Switch 2 emulator on MoltenVK, issue #1068 (CPU-bound 2-9 fps) | 2026-11-17 | no
+- https://phoronix.com/news/kosmickrisp-parity | KosmicKrisp reaches MoltenVK feature parity | 2026-11-17 | watch
+- https://www.lunarg.com/wp-content/uploads/2025/10/XDC-2025-KosmicKrisp-Overview.pdf | XDC 2025 KosmicKrisp slides | 2026-11-17 | watch
+- https://www.imore.com/gaming/even-with-game-porting-toolkit-crossover-235-isnt-mac-gamings-magic-solution-yet | iMore CX23.5 review | 2026-11-17 | watch
+- https://github.com/athei/mach9/issues/106 |  | ? | watch
+- https://github.com/athei/mach9/issues/105 |  | ? | watch
+- https://github.com/athei/mach9/issues/170 |  | ? | watch
+- https://github.com/athei/mach9/issues/153 |  | ? | watch
+- https://github.com/DiAvisoo/MoltenVK-Detroit/issues/1 |  | ? | watch
+- https://github.com/gauthierpiarrette/highball-db/issues/940 |  | ? | watch
+- https://github.com/gauthierpiarrette/highball-db/issues/939 |  | ? | watch
+- https://github.com/bmy/bbport-mac/issues/4 |  | ? | watch
+- https://github.com/jdrly/gw2-on-mac/issues/256 |  | ? | watch
+- https://github.com/macprotips/ori-shader-warmer |  | ? | watch
+- https://github.com/dcas796/cellar |  | ? | watch
+- https://github.com/98przem/mist |  | ? | watch
+- https://mont127.github.io/MacNdCheese/ |  | ? | watch
+- https://github.com/andrewmd5/orion |  | ? | watch
+- https://gh.r-mj.com/LinuxDonald/XIV-on-Mac |  | ? | watch
+- https://forums.macrumors.com/threads/playhub-free-open-source-dashboard-for-steam-crossover-gaming-on-your-mac.2486345/ |  | ? | watch
+- https://github.com/LitHaxor/crossfree |  | ? | watch
+- https://github.com/LitHaxor/crossfree/blob/main/docs/ARCHITECTURE.md |  | ? | watch
+- https://github.com/wowlocal/waypoint-launcher |  | ? | watch
+- https://github.com/Sahilg93/arm64-recompiler |  | ? | watch
+- https://github.com/git8e/whisky-yaagl |  | ? | watch
+- https://github.com/LitHaxor/crossfree/blob/main/crates/launcher/src/profile.rs |  | ? | watch
+- https://www.codeweavers.com/compatibility/crossover/forum/jurassic-world-evolution-3?msg=354781 |  | ? | watch
+- https://github.com/Quancore21/Meliora |  | ? | watch
+- https://github.com/ignasave/gravemac-keeper-2/issues/1 | 2026-11-17 | Windows Steam under Wine 11.21 + DXVK-macOS, sign-in via DevTools QR, Steam Cloud works; GPTK Wine 7.7 can't run Steam | watch
+- https://github.com/Zagrios/Obelisk/issues/35 | 2026-11-17 | Hunt Showdown: EAC loads, anybrainSDK.dll (Themida) AV c0000005 under FEX "NoExec instruction" | watch
+- https://github.com/gauthierpiarrette/highball-db/issues/1297 | 2026-11-17 | Where Winds Meet (3564740): install via CrossOver retail launcher (Highball launcher OpenGL error), run wwm.exe with d3dmetal CX26.3; lite install 68GB | watch
+- https://github.com/metalsharp/WineMetalGL/pull/92 | 2026-11-17 | per-game winemetalgl.conf + frame limits 100/120/custom | watch
+- https://github.com/jdrly/gw2-on-mac/pull/262 | 2026-11-17 | GW2 wrapper, Mach9 0.4.0 FEX engine move | watch
+- https://github.com/jdrly/dxmt/issues/340 | 2026-11-17 | DXMT fork: D24 depth-bias emulation scale | watch
+- https://github.com/MathiasKowoll/MacGameFix/issues/98 | 2026-11-17 | Phantom Blade Zero freezes | watch
+- https://www.codeweavers.com/compatibility/crossover/forum/starrupture?msg=342791 |  | ? | watch
+- https://www.codeweavers.com/compatibility/crossover/forum/Supermarket_Together?msg=362321 |  | ? | watch
+- https://www.codeweavers.com/compatibility/crossover/forum/starrupture?msg=343583 |  | ? | watch
+- https://clouddeck.app/blog/starrupture-mac/ |  | ? | watch
+- https://macgamingdb.app/games/supermarket-together |  | ? | watch
+- https://clouddeck.app/blog/supermarket-together-mac/ |  | ? | watch
+- https://macresearch.org/play-supermarket-together-mac/ |  | ? | watch
+- https://list.winehq.org/mailman3/hyperkitty/list/wine-bugs@winehq.org/message/VC3HGD3RUPGSTMBWCMJMEER7EQVIBAYO |  | ? | watch
+- https://list.winehq.org/mailman3/hyperkitty/list/wine-bugs@winehq.org/thread/U73C5VF4SPX76CXNSN7OHY6D4YDRXNKU |  | ? | watch
+- https://news.ycombinator.com/item?id=49516232 |  | ? | watch
+- https://www.besthub.dev/articles/highball-open-source-mac-gaming-tool-queries-compatibility-db-before-80gb-downloads-84022482ca2d |  | ? | watch
+- https://zeli.app/de/story/50401867 |  | ? | watch
+- https://linuxfr.org/news/hadron-le-futur-de-macos-court-circuite-tout-macos |  | ? | watch
+- https://windowsnews.ai/article/wine-1014-brings-vkd3d-117-with-shared-memory-support-experimental-metal-backend-for-macos.379309 |  | ? | watch
+- https://github.com/MoonTheRipper/RipperMoonKit |  | ? | watch
+- https://github.com/PigeonMuyz/Arclume |  | ? | watch
+- https://github.com/ntars/Wacmin |  | ? | watch
+- https://github.com/NikNakk/threshold-wine-xr |  | ? | watch
+- https://github.com/videre-project/MTGO-OSX |  | ? | watch
+- https://github.com/goodjoeth/gj-materia |  | ? | watch
+- https://github.com/CHE3MZ/whisky |  | ? | watch
+- https://github.com/t0b1kent/macrunner-app/blob/main/docs/RELEASE-1.1.2-EN.md |  | ? | watch
+- https://github.com/g-cqd/GameHub |  | ? | watch
+- https://github.com/nullfx/distiller-recipes |  | ? | watch
+- https://github.com/zainnmiann/gta4-macos |  | ? | watch
+- https://github.com/reF0o0/mac-galgame-notes |  | ? | watch
+- https://github.com/renancamm/ksa-macos-molten-patcher |  | ? | watch
+- https://github.com/macprotips/ZT2-Mac |  | ? | watch
+- https://github.com/rycex1/nvmac |  | ? | watch
+- https://github.com/nivogli/vk-ngx-metalfx |  | ? | watch
+- https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46529 |  | ? | watch
+- https://github.com/0xzcr/rawr-silicon |  | ? | watch
+- https://github.com/sirdankdabs/siliconium |  | ? | watch
+- https://github.com/LuidgiAlt/plutonium-mac-aio |  | ? | watch
+- https://github.com/Anonymous137-sudo/Khronos_AppleICDs |  | ? | watch
+- https://github.com/Goudu666/Vermouth |  | ? | watch
+- https://github.com/Javiergptrd/warframe-macos-wrapper |  | ? | watch
+- https://github.com/iuliiagailova-cmyk/RnCPort |  | ? | watch
+- https://github.com/himbeles/x87sidecar-old |  | ? | watch
+- https://github.com/EnderNoch/Steam-Windows-on-Mac |  | ? | watch
+- https://github.com/a8594755-maker/winsteam |  | ? | watch
+- https://github.com/Mac-Neutron/MacNeutron |  | ? | watch
+- https://github.com/Voqii/wine-cx-mac |  | ? | watch
+- https://github.com/alexandreunitypro/MetalHorizon-FH6-Mac-Launcher |  | ? | watch
+- https://github.com/Zagrios/Voile |  | ? | watch
+- https://github.com/mont127/MacNdCheese |  | ? | watch
+- https://github.com/nohero765/truckersmp-macos |  | ? | watch
+- https://github.com/efxlve/efxlve_launcher |  | ? | watch
+- https://www.codeweavers.com/compatibility/crossover/forza-horizon-6 |  | ? | watch
+- https://developer.apple.com/forums/thread/821733 |  | ? | watch
+- https://www.codeweavers.com/blog/mjohnson/2026/07/31/crossover-preview-the-right-to-bear-arm64-on-mac |  | ? | watch
+- https://discussions.unity.com/t/apple-rosetta-deprecation-and-your-mac-intel-based-games-what-to-do-and-when/1724774 |  | ? | watch
+- https://borncity.com/news/crossover-27-codeweavers-streicht-intel-support-komplett/ |  | ? | watch
+- https://www.bilibili.com/read/cv51593276 |  | ? | watch
+- https://sj.qq.com/blog/1788338485000 |  | ? | watch
+- https://github.com/Qabrix/deadlock-mac |  | ? | watch
+- https://github.com/camsteinberg/mavrik-engine |  | ? | watch
+- https://github.com/h04x3d/inventor-on-macos |  | ? | watch
+- https://github.com/Harvi654/winum |  | ? | watch
+- https://www.iphones.ru/iNotes/proveril-kak-rabotayut-windows-igry-na-macos-27-fps-silno-vyros-no-kakoy-cenoy — 2026-11-20 RU test RDR2, M1 Pro 16GB, CX 26.3: GPTK4+macOS27 beta = no fps gain vs GPTK2/macOS15 (~20 fps High), some scenes -2 fps; gains reported on M3+/M4/M5 only; RAM-leak slowdown fixed. Useful: M1-class gets no GPTK4 gain, don't upgrade for fps.
+- https://borncity.com/news/game-porting-toolkit-4-gta-v-laeuft-66-schneller-auf-dem-mac/ — 2026-11-20 DE: GTA V +66% on GPTK4 (chip not checked). Unverified, probably newer chip.
+- https://forums.macrumors.com/threads/macos-28-and-rosetta-2-rosetta-functionality-will-be-available-only-for-certain-older-unmaintained-games.2485450/ — 2026-11-20 thread: macOS 28 keeps Rosetta only for older unmaintained games; relevant to x86 Wine path timeline. Useful: context.
+- https://github.com/maxweilbuchner/harbor — 2026-11-20 native macOS app 0.1 (GPL-3.0): Wine + D3DMetal for DX11/12, DXMT for DX10/11; bottles per program. Useful: check docs/ARCHITECTURE.md verified results.
+- https://github.com/TimmyTurner51/fh6-wine-fex — 2026-11-20 FEX patch set for Forza Horizon 6 on ARM64 Android (DroidDeck, Snapdragon 8 Elite), not Mac. Useful as a reference for anti-tamper boot past FEX; no Mac relevance.
+- https://www.iphonewired.com/common-problems/1175939/ — 2026-11-20 Resident Evil / A Plague Tale Legacy CrossOver perf on M5 Pro (search snippet only).
+- https://www.notebookcheck.net/Black-Myth-Wukong-Hogwarts-Legacy-and-the-Witcher-3-run-at-60-FPS-on-macOS-Tahoe-26-with-Metal-4.1040850.0.html — 2026-11-20 M1 Max, GPTK 3.0 beta, macOS 26 Metal 4, ~60 fps (search snippet).
+- https://tildes.net/~games/1uo7/huge_leap_for_windows_mac_gaming_gptk_4_twenty_games_tested — 2026-11-20 forum thread: GPTK 4, twenty games tested (not opened yet).
+- https://github.com/frankea/homebrew-whisky — 2026-11-20 — Homebrew tap for active Whisky fork (frankea/Whisky); low value (Whisky-wrapper only, no new fix)
+- https://github.com/djrobson5/Hellmouth-buffy-recomp — 2026-11-20 — Buffy Xbox static recomp for Apple Silicon; not useful (recompilation is outside lab rules)
+- https://github.com/S3bRR/Scotch/releases — 2026-11-20 — Scotch v1.2.4 (build 16) macOS Wine wrapper; pins Wine 11.16 + WineForge 0.6.0.3, DXMT 0.80, GPTK/D3DMetal 3.0-3, MoltenVK 1.4.2, Mesa Zink 26.2.0; tested Steam bootstrap only; ad-hoc signed. Useful: useful (runtime pin set reference).
+- https://github.com/MythicApp/Engine — 2026-11-20 — Mythic Engine, GPTK/D3DMetal Wine backend, archived 25 Dec 2025, development moved to MythicApp/wine. Useful: yes (lineage of Whisky/GPTK forks).
+- https://9to5mac.com/2026/07/16/windows-games-run-better-than-ever-on-macs-officially-or-unofficially/ — 2026-11-20 — GPTK 3 vs GPTK 4 beta, GTA V 106 -> 176 fps on M4 Pro 24GB at 2K (single author). Useful: yes, baseline only (not M1 Max).
+- https://www.ithome.com/0/965/726.htm — 2026-11-20 — Chinese press on GPTK 4 beta vs GPTK 3 (GTA V, RDR2 numbers via Macworld). Useful: low, secondary source.
+- https://github.com/jdrly/dxmt/issues/353 (2026-11-20; see knowledge/mac-wine-field-notes-nov20.md)
+- https://github.com/jdrly/dxmt/issues/354 (2026-11-20; see knowledge/mac-wine-field-notes-nov20.md)
+- https://github.com/jdrly/gw2-on-mac/issues/339 (2026-11-20; see knowledge/mac-wine-field-notes-nov20.md)
+- https://github.com/athei/mach9/issues/171 (2026-11-20; see knowledge/mac-wine-field-notes-nov20.md)
+- https://github.com/dmuiX/pioneers-of-pagonia-on-macos/pull/2 (2026-11-20; see knowledge/mac-wine-field-notes-nov20.md)
+- https://github.com/jdrly/mullion/pull/55 (2026-11-20; see knowledge/mac-wine-field-notes-nov20.md)
+- https://github.com/MathiasKowoll/MacGameFix/issues/116 (2026-11-20; see knowledge/mac-wine-field-notes-nov20.md)
+- https://github.com/mont127/MacNdCheese/pull/232 (2026-11-20; see knowledge/mac-wine-field-notes-nov20.md)
+- https://github.com/BCD1210/soju/pull/156 (2026-11-20; see knowledge/mac-wine-field-notes-nov20.md)
+- https://www.notebookcheck.net/Cyberpunk-AC-Shadows-on-Apple-M4-Max-Gaming-performance-comparable-to-the-RTX-5060-Laptop.1166765.0.html — 2026-11-20 — M4 Max vs RTX 5060 Laptop: Cyberpunk 1080p Ultra 84.3 vs 83-95 fps (native Mac); AC Shadows 1080p Ultra High 33 vs 35-40 — useful as comparison class for "perfect" definition (M4 Max ~ 5060 Laptop; M1 Max lower)
+- https://www.igorslab.de/en/apple-m4-max-surprises-with-strong-gaming-performance-in-alan-wake-2-even-without-native-support/ — 2026-11-20 — Alan Wake 2 via CrossOver on M4 Max 32-core GPU, 1800x1169 high, MetalFX balanced + FG, ~80 fps — useful reference, no M1 Max
+- https://phoronix.com/news/VKD3D-2.1-Released — 2026-11-20 — VKD3D 2.1 (Aug 2026) upstream Wine D3D12 — low
+- https://phoronix.com/news/VKD3D-1.14-Released — 2026-11-20 — VKD3D 1.14 initial MSL output — low
+- https://www.gigazine.net/news/20260612-crossover-27-removes-legacy-support-mac-intel/ — 2026-11-20 — CrossOver 27 drops Intel Mac (JP coverage) — low
+- https://github.com/vrizo/mafia-mac-kit — Mafia (2002, GOG) on Apple Silicon via Mach9 + d3d8 frame-limit proxy; claims ~60 fps on M1, macOS 26.5.2; added 2026-11-20; useful: yes (Windows-only game, Mach9 D3D8-on-Metal)
+- https://vrizo.net/blog/mafia-on-apple-silicon/ — write-up of the Mafia 60 fps work; added 2026-11-20; useful: yes
+- https://github.com/athei/mach9 — Mach9 Wine engine ("Direct3D 9 on Metal", 38 stars, pushed 2026-11-17); added 2026-11-20; useful: yes (already known as crossfree/Mach9 lead, now recorded upstream)
+- https://github.com/ShrugalVinod/Crucible — SwiftUI Wine runtime with DXVK-on-macOS (D3D10/11 to Vulkan to Metal) and crash diagnosis; added 2026-11-20; useful: maybe
+- https://github.com/yoske7062/wynix — WYNIX app: claims D3DMetal 4 (GPTK 4) and MetalFX for DLSS; added 2026-11-20; useful: yes (claim unverified; check against GPTK4 M1 notes)
+- https://github.com/ryanle1203/m2wgame — M2WGame Wine bottle manager, built around a 64-bit Unity game at 60 fps on M1 Pro (alpha); added 2026-11-20; useful: maybe
+- https://github.com/LFSCamargo/orbit — controller-first Mac launcher (Tauri); added 2026-11-20; useful: no (frontend only)
+- https://github.com/WehniX-Launcher — WehniX Launcher beta, bundled Wine and Linux runtimes (repo metadata only; raw README 404); added 2026-11-20; useful: unsure
+- https://apple.gadgethacks.com/how-to/how-to-play-windows-games-on-m5-max-mac-studio-guide/ — GPTK 4 drops Intel; M3 Max 007 First Light ~35 fps, BF6 45-70 (2026-11-20, useful: context)
+- https://www.notebookcheck.net/Resident-Evil-Requiem-runs-at-70-FPS-on-Apple-silicon-despite-no-macOS-port.1241116.0.html — RE Requiem: M3 Max CrossOver 26 ~70 fps 1080p default; M1/M2 crash at launch (2026-11-20, useful: M1 Max blocker candidate)
+- https://wccftech.com/m1-max-slower-than-laptop-rtx-3080-in-gaming-benchmarks/ — M1 Max ≈ RTX 3060 Laptop class (Tomb Raider 1440p 83 vs 79 fps) (2026-11-20, useful: comparison class)
+- https://www.ithinkdiff.com/gaming-on-m1-max-macbook-pro-gta-v-cs-go-and-other-games-tested/ — M1 Max CrossOver 21 baseline (2026-11-20, low)
+- https://list.winehq.org/archives/list/wine-gitlab@list.winehq.org/thread/6NNYESMJ3UO2A5LZGXJ6ECEYO7TYFYZE — Wine MR 6866 thread: ntdll swaps GSBASE TEB<->macOS TSD on PE entry/exit (2026-11-20, useful: CS2 %gs:0x68 blocker lead)
+- https://list.winehq.org/mailman3/hyperkitty/list/wine-bugs@winehq.org/message/QLZTL56UM6ITQBTZZTKTNYHJDG7D4LB4 — wine-bugs msg: fix landed in commit 3a16aabb (2026-11-20, useful)
+- https://github.com/icetear/cs2-net-snap-fix — CS2 Burst/Rosetta SIMD workaround repo (2026-11-20, minor)
+- https://github.com/monsler-software/machoman — "Wine-like macOS translation layer" (2026-11-20, unverified, likely not useful)
+- https://gist.github.com/Frityet/448a945690bd7c8cff5fef49daae858e — GPTK gist surfaced by search (2026-11-20, unchecked)
+- https://github.com/blankfourdigits/Kelter — Kelter: free macOS app, Wine + Windows Steam client + DXMT/KosmicKrisp-style layers from a config file, GPLv3. Added 2026-11-20. Useful: yes (watch; early 0.1, DX9-11 yes, DX12 no).
+- https://github.com/truwa/doom2016-launcher — DOOM (2016) GOG launcher for macOS 26+, Wine + KosmicKrisp (Metal 4). Added 2026-11-20. Useful: yes (KosmicKrisp data point). Repo shown as macgametest/doom2016-launcher in search.
+- https://github.com/metalsharp/MetalVR — MetalVR: OpenXR runtime for Apple silicon; PC VR under Wine via Mullion. Added 2026-11-20. Useful: low (VR, see vr-on-mac-macvr-cluster).
+- https://github.com/representational-clupeidfish698/mullion — lookalike of dttdrv/mullion; README is a "download the release" lure, not a source fork. Added 2026-11-20. Useful: NO, do not run binaries from it.
+- https://forums.macrumors.com/threads/doom-2016-or-doom-eternal-on-m1-macs-via-crossover.2276856 — old MacRumors thread on Doom 2016 via CrossOver. Added 2026-11-20. Useful: low (dated).
+- https://github.com/programmer1o1/borealis-fex-fix — 2026-11-21 — reversible installer swapping MoltenVK for MacLauncher KosmicKrisp in CX Preview 27.0.0.41073 ARM64 + NotProton FEX runner (restore with --restore); KK_EMULATION=performance,+depth_bounds env; useful: yes (lab test, overlay-gated)
+- https://github.com/procrastinine/maclauncher-builds — 2026-11-21 — prebuilt KosmicKrisp archives (MCLv13-15, arm64/x64) ; useful: yes
+- https://github.com/procrastinine/maclauncher/blob/master/docs/runtimes/KOSMICKRISP.md — 2026-11-21 — doc: MacLauncher KK adds features so vkd3d-proton (D3D12) can create a device (FL12_1/SM6.8), KK_EMULATION modes, deferred compute pipeline builds; useful: yes
+- https://github.com/jlogan03/kosmickrisp-static — 2026-11-21 — static KosmicKrisp (Mesa 26.3) Rust crate; not useful for games
+- https://github.com/wiesson/mac-gaming — 2026-11-21 — agent-driven profiles: No Rest for the Wicked (Sikarugir Wine10 D3DMetal), SW Zero Company (Wine 11, D3DMetal 4.0b3, M3 Max macOS 27.2.1, plays 3440x1440), Diablo IV (custom Wine11, D3DMetal + DXMT for Battle.net); useful: games not owned
+- https://github.com/relesermton/WebMetal — 2026-11-21 — "D3DMETAL on web", no content; not useful
+- https://github.com/Joshspeakman/sims-legacy-macos — 2026-11-21 — native static recompile of Sims Legacy Collection (Vulkan on Metal, no Wine); not owned; useful as a pattern (recompiler from author's dungeon-siege-macos) — low
+- https://github.com/danielalanbates/FFXI-on-Mac — 2026-11-21 — FFXI private-server launcher dmg (Rosetta+Wine); matches existing FFXI notes; low
+- https://github.com/wh1ter0se69/GeneralsVanguard — 2026-11-21 — native macOS fork of GPL Generals Zero Hour source; not owned; low
+- https://developer.apple.com/forums/thread/842758 — 2026-11-21 — D3DMetal crash on Cmd+Tab out of fullscreen D3D11 (FindClosestMatchingMode reads modes[count-1], FB24422691); useful for fullscreen alt-tab crashes
+- https://us.forums.blizzard.com/en/d4/t/diablo-iv-invisibleno-game-window-after-season-12-update-macos-via-crossover/242939 — 2026-11-21 — Diablo IV invisible window after S12 under CrossOver; not owned; low
+- https://list.winehq.org/archives/list/wine-gitlab@list.winehq.org/thread/KWRCSSA7RZ6ILPRO5L4DRJN463YIHKAU — 2026-11-21 — Wine MR9049 winemac: no crash when GL-context window minimized (Metal assertion on new macOS); approved, merge unconfirmed; useful
+- https://github.com/MaximKotliar/lightscale — 2026-11-21 — MIT, 35★, pushed 2026-11-18: signed Mac app for CrossOver; LSFG 3.1 frame gen (needs Lossless Scaling), NIS/FSR1 scaling, Arm NSS replacing DLSS instead of MetalFX, GPU HUD; 64-bit DX only. Useful: yes (framegen/upscale lane).
+- https://github.com/ProbabilityEngineer/ED-Unofficial-Patch-Mac — 2026-11-21 — macOS/CrossOver+DXMT port of ED Unofficial Patch (Elite Dangerous Odyssey): MetalFX AA/upscaling, flat-screen only. Useful: yes (ED owned via legendary).
+- https://applegamingwiki.com/wiki/Elite_Dangerous:_Odyssey — 2026-11-21 — CrossOver "Perfect", 60+ fps, dips 38-45 (verified Jul 2024). Useful: baseline.
+- https://www.codeweavers.com/compatibility/crossover/forum/elite-dangerous — 2026-11-21 — forum: DXMT crashes at "Preparing planetary generation" after shader compile on CX25; D3DMetal safer. Useful: yes.
+- https://forums.frontier.co.uk/threads/edo-on-a-mac-mini-m4.629790 — 2026-11-21 — EDO on M4 mini CrossOver reports. Useful: baseline.
+- https://github.com/sirdankdabs/siliconium | Siliconium: standalone CoD engine app for Apple silicon (older CoD titles, Steam/Battle.net libraries) | 2026-11-24 | yes | no CrossOver needed; claims tuned patches for Apple GPUs; check ownership before any task
+- https://github.com/macprotips/GPTK-Patcher-Tool | already listed; rechecked 2026-11-24: signed release, DXMT/MoltenVK beta, DLSS->MetalFX routing, Doom/Wolfenstein II via MoltenVK | 2026-11-24 | yes | watch -> useful for CX Preview swaps
+- https://github.com/metalsharp/DXVK-MacOS | archived 2026-11-24; moved to metalsharp/MetalVulkan (dxvk/), DXVK 3.1.1 base, d7vk ddraw for D3D1-7 | 2026-11-24 | yes | use MetalVulkan going forward
+- https://github.com/Sevyls/st-armada1-porting-kit-fix | Star Trek: Armada (GOG) Porting Kit/Sikarugir fix: startup page fault from 4:3-only display modes, mouse clicks in dialogs, Cmd+Tab | 2026-11-24 | yes | not owned, GAME-COMPAT only
+- https://github.com/0xzcr/rawr-silicon | Vaelos Silicon: CS2 via Wine 11 + DXMT per-process routing, persistent Metal shader cache, M2 Max Dust2 numbers (avg 132 fps) | 2026-11-24 | yes | CS2 reference numbers
+- https://support.activision.com/content/atvi/support/web/en/articles/ricochet-overview.html | Ricochet anti-cheat is PC kernel driver for MWIII/BO6/Warzone | 2026-11-24 | yes | blocker evidence for CoD modern owned appids

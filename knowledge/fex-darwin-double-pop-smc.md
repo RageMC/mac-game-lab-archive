@@ -1,0 +1,18 @@
+# FEX on macOS: POP double-consume bug on SMC-tracked pages (found 2026-10-29)
+Source: https://github.com/Zagrios/Obelisk/issues/35 (comment 6493694607), follow-up #46.
+- Symptom: Themida-packed DLLs (Hunt anybrainSDK.dll) fail init: `[FEXCore E] NoExec instruction in entry block: 0`, then c0000005 in loader_init. Looks like anti-cheat rejection but is an emulator bug.
+- Cause: FEX `POPOp` -> `Pop()` bumps RSP before StoreResultGPR; when the store faults on a self-modifying-code (SMC) tracked page, fexdarwin spills the already-incremented RSP and restarts, so POP consumes two stack items. SMC check covers the whole 16 KiB host page (macOS), so unrelated stores trigger it (82 restarts, none overlapping).
+- Fix (local, Obelisk voile-lkd 2fa7ab39 / FEX 625a82a8): for 64-bit POP with non-RSP memory dest, load [RSP], store, then commit RSP+size. Needs codegen cache-version bump. Not upstream-ready (Linux InstCountCI expectations).
+- Why it matters: any FEX/Rosetta-alternative path on 16K-page Macs may hit this with packers (Themida/VMProtect); check NotProton's FEX for the same POP code. After fix Hunt reaches renderer init (D3D 12_1) then dies with std::out_of_range (#46, cause unknown).
+- Hunt uses two anti-cheats (EAC + Anybrain); EAC refuses Rosetta Wine (code 206) per Obelisk profiles.json.
+
+## NotProton check (2026-10-29, partial)
+- NotProton 1.2.1 ships FEX only as binaries: runner crossover-27.0.0.41073-fex (xtajit64.dll 3.9MB + libarm64ecfex/libwow64fex.so shims, Oct 14 build). No source -> POPOp/Pop() diff NOT possible; static disassembly not done.
+- Note: `git/web fetch Zagrios/FEX/commit/625a82a8.diff` returned a different change (PostCompileGuard/PostCompile hook in Core.cpp), not the POP fix; use the Obelisk comment's description (voile-lkd 2fa7ab39) or find the right FEX commit before diffing.
+- Synthetic test written: knowledge/fex-popsmc-test.c (mingw x86_64; pushes 2, `pop qword [rcx]` into same-page dest on RWX page, expects 8 bytes left + dest=0x2222). Compiles. NOT RUN: NotProton's arm64 wine loader (CodeWeavers-signed, entitlement com.apple.developer.cross-architecture-support) is SIGKILLed (137) when started from my shell, even via the app's own launcher; re-signing a copy ad-hoc also dies. Runner's x86_64 loader runs under Rosetta, not FEX, so is not a valid test.
+- Result: UNKNOWN. Next: run popsmc.exe from inside NotProton (add as custom exe, v1.2.2 supports it) or find how the app launches the loader (probably needs to be spawned by the app); then watch for "NoExec instruction in entry block: 0".
+
+## RESULT (2026-10-29, run): NotProton FEX HAS THE BUG -> FAIL
+- popsmc.exe (fex-popsmc-test.c; test now saves/restores RSP so a double-pop reports instead of crashing): FAIL bad=200/200, `remaining=0 dest=0x1111` (POP consumed two stack items). Control fex-popsmc-ctl.c (same code, dest on a different 16K page): PASS. So double-consume on SMC-tracked same-page stores is reproduced in runner crossover-27.0.0.41073-fex.
+- How to run (no NotProton GUI needed): the per-game launchers/<appid>/X.app/Contents/MacOS/wine is a hardlink of the loader with a BROKEN seal ("invalid resource directory") -> SIGKILL "Taskgated Invalid Signature", from any spawner (shell, launchd, open). The real signed loader is runner/CrossOver/lib/wine/aarch64-unix/wine.app/Contents/MacOS/wine (codesign valid) and runs fine from the agent shell. Needs WINESERVER=<runner>/bin/wineserver-arm64, PATH=<runner>/bin, and a scratch WINEPREFIX (first run creates it, exit=5 once; rerun). See fex-popsmc-run.sh.
+- Beware: `launchctl submit` auto-restarts jobs (wine respawned every 10s until `launchctl remove`).

@@ -1,0 +1,10 @@
+# Steam overlay recording on D3DMetal; Squark MSFS2024 stack (2026-11-04)
+Sources: github.com/magic-cucumber/crossover-steam-recordfix, github.com/jason5545/msfs2024-notproton
+- Steam game recording under CX26.3 + D3DMetal 4.0b1 fails for 3 independent reasons: (1) D3DMetal COM vtable methods live in Mach-O modules; Wine's VirtualQuery reports MEM_FREE/PAGE_NOACCESS so Steam's VirtualProtect hook gets error 87; (2) Steam asks NV12+ALLOW_RENDER_TARGET, D3DMetal asserts "invalid pixelFormat (0)" - returning E_INVALIDARG makes Steam fall back to RGB/CPU convert; (3) GDI32 D3DKMTSetProcessSchedulingPriorityClass unimplemented -> turn off HW encoding (x264). Verified only on MHW DX12 by the author.
+- Squark (Hadron/NotProton fork) runs MSFS 2024 at ~30 fps (A330, M5 Max) via Highball engine + vkd3d-proton/DXVK as ARM64EC on KosmicKrisp + FEX with TSO. Needs GStreamer 1.28.7 else black start screen. winemac deadlocks when main thread waits on itself during OpenGL update (WPF installer hang); not fixed upstream (their patch 0060).
+- Open: does D3DMetal 4.0b2 fix NV12 RT? Does MoltenVK/KK path avoid it?
+
+## 2026-11-04 recordfix build attempt (repo c61390e)
+- No D3D12 game installed in any bottle (Everything bottle Steam has only ADOFAI, Megabonk, Necesse = D3D11/Unity/Java), so "does Steam recording fail (NV12 assert in CX_DEBUGMSG)" was NOT checked; nothing measured.
+- Builds outside the bottle with Homebrew mingw (no zig/MSVC): `cmake -S repo -B build-mingw -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_C_COMPILER=x86_64-w64-mingw32-gcc -DCMAKE_BUILD_TYPE=Release`; build targets steam_recordfix, recordfix_smoke separately. recordfix_preload.exe needs `-DCMAKE_EXE_LINKER_FLAGS=-municode` (wmain) but that flag breaks recordfix_smoke (plain main), so build the two with different flags. Output in ~/src/recordfix-src/build-mingw/ (PE32+ x86-64 DLL). Smoke test not run (needs Wine+Steam process).
+- Install would be: YAML preload (examples/game.yaml, mhw.yaml) pointing at the DLL; do not touch bottle while a game runs.

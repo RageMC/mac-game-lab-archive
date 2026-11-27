@@ -1,0 +1,22 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-applicable",
+   "env": {
+    "MULLION_D3D12_METAL4": "1",
+    "WINEMSYNC": "1"
+   }
+  }
+ ],
+ "source": "GAME-RESEARCH item 7 (Metal 4, Mullion). Added 11 (WINEMSYNC=1; a per-bottle CX toggle, cx-launch-contract.md, so the drop reason did not apply). Dropped: 1 (shader cache flush is an update-time step, not a runtime env), 8,9,10,12 (METALSHARP_*/MVK_* knobs: our lane is dxmt+Mullion, no VKD3D/MoltenVK path; 1 and 8 also conflict), 5,6 (MetalFX/DLSS upscaling changes the rendered image and resolution, breaks the fair-comparison rule), 2,3,4 (diagnostics, add overhead, not speed fixes)."
+}

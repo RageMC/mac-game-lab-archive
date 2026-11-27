@@ -1,0 +1,13 @@
+{
+ "window_s": 120,
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "rank_stage": "title",
+ "scene_timeout_s": 900,
+ "run_s": 1200,
+ "variants": [
+  {"name": "v102-default", "env": {}},
+  {"name": "v102-hibit", "env": {"MULLION_ATOMIC64_UMAX": "hibit"}}
+ ],
+ "source": "deep dive 2026-11-09: Mullion v102 (parts 1048576 + UMax check default) vs hibit per-word lock; bench lab/2054970/bench/runner-build-20261109.txt"
+}

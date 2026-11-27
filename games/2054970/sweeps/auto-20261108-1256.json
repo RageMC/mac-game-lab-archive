@@ -1,0 +1,39 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "mvk-config-enable-experimental-ray-traci",
+   "env": {
+    "MVK_CONFIG_ENABLE_EXPERIMENTAL_RAY_TRACING": "1"
+   }
+  },
+  {
+   "name": "mullion-gpu-family-apple7",
+   "env": {
+    "MULLION_GPU_FAMILY": "Apple7"
+   }
+  },
+  {
+   "name": "mullion-flight-exit",
+   "env": {
+    "MULLION_FLIGHT": "exit"
+   }
+  },
+  {
+   "name": "mullion-d3d12-dump-frames-1",
+   "env": {
+    "MULLION_D3D12_DUMP_FRAMES": "1"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)",
+ "flow": "sweep-flow-menu.json"
+}

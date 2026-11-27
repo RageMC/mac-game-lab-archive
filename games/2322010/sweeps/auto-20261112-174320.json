@@ -1,0 +1,23 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-1",
+   "env": {
+    "DXVK_STATE_CACHE": "1)"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "dxvk-state-cache-1-",
+   "env": {
+    "DXVK_STATE_CACHE": "1)"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

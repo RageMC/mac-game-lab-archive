@@ -1,0 +1,32 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "trace-sync-gpu",
+   "env": {
+    "MULLION_TRACE_GPU": "1",
+    "MULLION_TRACE_SYNC": "1",
+    "MULLION_TRACE_DIR": "/tmp/dd2trace2"
+   }
+  },
+  {
+   "name": "trace-all3",
+   "env": {
+    "MULLION_TRACE_GPU": "1",
+    "MULLION_TRACE_SYNC": "1",
+    "MULLION_TRACE_RESOURCE": "1",
+    "MULLION_TRACE_DIR": "/tmp/dd2trace3"
+   }
+  }
+ ],
+ "source": "test-findings-2 (2026-11-12): item 11 only; rest not applicable to Mullion (see GAME-RESEARCH marks). + test-findings-stack (2026-11-12): item 6 adds MULLION_TRACE_RESOURCE variant."
+}

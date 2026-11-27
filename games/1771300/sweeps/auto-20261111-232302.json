@@ -1,0 +1,42 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-2",
+   "env": {
+    "FEX_TSOENABLED": "1",
+    "MULLION_AIRCONV_SKIP": "cbuffer-bounds"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "FEX_TSOENABLED": "1"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "MULLION_AIRCONV_SKIP": "cbuffer-bounds"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "fex-tsoenabled-1",
+   "env": {
+    "FEX_TSOENABLED": "1"
+   }
+  },
+  {
+   "name": "mullion-airconv-skip-cbuffer-bounds",
+   "env": {
+    "MULLION_AIRCONV_SKIP": "cbuffer-bounds"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)"
+}

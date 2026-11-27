@@ -1,0 +1,56 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-3",
+   "env": {
+    "MULLION_D3D12_GPU_ERRORS": "1",
+    "D3DM_MTL4": "0",
+    "ROSETTA_ADVERTISE_AVX": "1)"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "MULLION_D3D12_GPU_ERRORS": "1",
+    "D3DM_MTL4": "0"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "ROSETTA_ADVERTISE_AVX": "1)"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "mullion-d3d12-gpu-errors-1",
+   "env": {
+    "MULLION_D3D12_GPU_ERRORS": "1"
+   }
+  },
+  {
+   "name": "d3dm-mtl4-0",
+   "env": {
+    "D3DM_MTL4": "0"
+   }
+  },
+  {
+   "name": "rosetta-advertise-avx-1-",
+   "env": {
+    "ROSETTA_ADVERTISE_AVX": "1)"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

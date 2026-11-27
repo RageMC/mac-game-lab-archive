@@ -1,0 +1,5 @@
+# mach9 capture keys, Triton DXR, Enshrouded MoltenVK cost (2026-11-16)
+- mach9 #148: compatdb keys vulkan_capture=true (GFXReconstruct, replayable natively on KosmicKrisp) and metal_capture=true (.gputrace via MESA_KK_GPU_CAPTURE, _DIRECTORY, _IMMEDIATELY from docs/drivers/kosmickrisp.rst in athei/mesa). Landed in mach9 main + Wine/Mesa/DXMT forks, awaiting game test. (src: https://github.com/athei/mach9/issues/148)
+- Use: Metal gputrace shows per-pass GPU time for one frame; useful for the Enshrouded fixed ~60 ms/frame cost reported in https://github.com/KhronosGroup/MoltenVK/issues/2841 (M2 Max, CrossOver 26.3, Rosetta, independent of resolution; open).
+- utmapp/mesa#7 (Triton12): DXR forwarded to host D3DMetal; D3DMetal only recognises an AS that is a committed DEFAULT buffer in RAYTRACING_ACCELERATION_STRUCTURE state; needs virglrenderer GET_SHADER_IDENTIFIER. Takeaway: D3DMetal DXR is functional on host side. (src: https://github.com/utmapp/mesa/pull/7)
+- highball-db: Windrose and Tokyo Xtreme Racer rate 5/5 with DXMT+msync on Sikarugir 10.0_6 macOS 27; WWE 2K25 pink dots on CrossOver 26.3.

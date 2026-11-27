@@ -1,0 +1,29 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-1",
+   "env": {
+    "DXMT_METALFX": "1)"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "dxmt-metalfx-1-",
+   "env": {
+    "DXMT_METALFX": "1)"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

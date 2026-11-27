@@ -1,0 +1,23 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-1",
+   "env": {
+    "FEX_TSOENABLED": "0"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "fex-tsoenabled-0",
+   "env": {
+    "FEX_TSOENABLED": "0"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

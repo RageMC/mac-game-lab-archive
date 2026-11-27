@@ -1,0 +1,5 @@
+# WATCH recheck 2026-11-10 (second pass)
+- MoltenVK: change is only #2853 closed unmerged (use-after-free fixes); latest release still v1.4.2. Open PRs #2900-2902 (fence wakeups, pipeline cache libs, useResources) unmerged. No merge -> nothing to cherry-pick. (src: https://github.com/KhronosGroup/MoltenVK/pulls)
+- MacGameFix: new commits only add Forza Horizon 5 / Planet Zoo 2 fixes; release still v1.6.0; no owned-game entries. Skip. (src: https://github.com/MathiasKowoll/MacGameFix)
+- Enshrouded: newest hotfix v1.0.1.2 (2026-11-04), excerpt shows only recipe pinning; no rendering/Vulkan change seen (excerpt truncated). User's own game, skip. (src: https://enshrouded.com/en-US/news/category/hot-fixes)
+- Mullion main 3009606e: only 2 commits over ac4b287 (PR #189, d3d12_texture.cpp +61: refuse views of missing mip/array slice; test only). Validation-only, no atomics/dispatch/archive, no DD2 perf effect. Skip until ac4b287 A/B is done. (src: https://github.com/dttdrv/mullion/compare/ac4b287...3009606e)

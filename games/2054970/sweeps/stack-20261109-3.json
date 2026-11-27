@@ -1,0 +1,12 @@
+{
+ "window_s": 120, "run_s": 900, "scene_timeout_s": 600, "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {"name": "base", "env": {}},
+  {"name": "stack-all", "env": {"DXMT_SHADER_CACHE": "1", "DXMT_LOG_LEVEL": "info", "DXMT_LOG_PATH": "~/claude-queue/lab/2054970/dxmt-logs2"}},
+  {"name": "half-a", "env": {"DXMT_SHADER_CACHE": "1"}},
+  {"name": "half-b", "env": {"DXMT_LOG_LEVEL": "info", "DXMT_LOG_PATH": "~/claude-queue/lab/2054970/dxmt-logs2"}}
+ ],
+ "source": "GAME-RESEARCH items 9,11 (github.com/3Shain/dxmt docs/DEVELOPMENT.md). Items 10 (CACHE_PATH: no effect per wiki/dxmt.md) and 12 (Xcode capture) not stacked; 1-2 Godot-only; 3-8 LLM-gateway infra."
+}

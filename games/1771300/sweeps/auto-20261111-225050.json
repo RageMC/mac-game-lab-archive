@@ -1,0 +1,23 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-1",
+   "env": {
+    "ROSETTA_ADVERTISE_AVX": "1"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "rosetta-advertise-avx-1",
+   "env": {
+    "ROSETTA_ADVERTISE_AVX": "1"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

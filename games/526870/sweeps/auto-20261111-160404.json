@@ -1,0 +1,50 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-3",
+   "env": {
+    "MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS": "1",
+    "MULLION_AIRCONV_SKIP": "cbuffer-bounds",
+    "MULLION_D3D12_GPU_ERRORS": "1"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS": "1",
+    "MULLION_AIRCONV_SKIP": "cbuffer-bounds"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "MULLION_D3D12_GPU_ERRORS": "1"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "mvk-config-synchronous-queue-submits-1",
+   "env": {
+    "MVK_CONFIG_SYNCHRONOUS_QUEUE_SUBMITS": "1"
+   }
+  },
+  {
+   "name": "mullion-airconv-skip-cbuffer-bounds",
+   "env": {
+    "MULLION_AIRCONV_SKIP": "cbuffer-bounds"
+   }
+  },
+  {
+   "name": "mullion-d3d12-gpu-errors-1",
+   "env": {
+    "MULLION_D3D12_GPU_ERRORS": "1"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

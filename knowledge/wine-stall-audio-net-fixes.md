@@ -1,0 +1,17 @@
+# Wine-on-Mac stall / jitter / audio / HDR fixes (2026-10-28)
+Source: ilianovi3/mac-gaming-fixes (M3 Max, CX26, Deadlock/CS2), saints LA Noire repo, witcher3-mac-hdr-fix.
+- **30 s hitch**: wineserver (single thread) rewrites big system.reg (~12 MB, Steam bottle) every 30 s -> ~240 ms server freeze. Fix: DYLD_INSERT wrapper around wineserver makes periodic save of >1 MB branch fail fast while server CPU share >0.05; retried 30 s later; exit saves untouched. 264->10 ms. Env REGSAVE_BUSY_CPU, REGSAVE_LOG.
+- **Wi-Fi jitter**: Wine never sets SO_NET_SERVICE_TYPE; Wi-Fi chip holds packets ~25 ms. Tag UDP sockets inside wineserver (type 3 interactive video): median 8.7->3.8 ms, late 25%->1.2%. UDP_SERVICE_TYPE env.
+- **Crackle/mic loss**: CoreAudio 512-frame block outlasts Wine's 10 ms period unless device is 96 kHz. Fix asks 5.3 ms buffer (coreaudio_iobuf.c, in winecoreaudio). silence 6.3%->0.1%.
+- **HDR leak**: CX reports HDR10 display -> Witcher 3 forced HDR; dinput8 shim answers SDR. Probably affects other DX12 games on XDR screens.
+- **Rockstar launcher**: SocialClubHelper.exe Chromium spins 300-400% CPU; SIGSTOP launcher-side helpers (PID < game's) while playing. Steam overlay DLLs -> access violation; override gameoverlayrenderer(64) empty.
+- Updates to CX overwrite patched files; re-apply.
+
+## Local test 2026-10-28 (CX Preview, scratch bottle d9mt-scratch, 3.4 MB system.reg, win64 -> wineserver-x86 = x86_64)
+- Source read first (/tmp/mgfsrc): wineserver_fix.c only interposes open() + socket(); no exec/network. Built x86_64+arm64 dylibs in /tmp/regbuild (clang, clean).
+- Probe: mingw exe (/tmp/regprobe), 100 ms event-wait loop + HKLM write every 2 s, logs gaps >40 ms, 140 s per run.
+- Baseline: gaps 46-87 ms at 28.8/58.8 s (the 30 s saves) but also at random times (13 s, 17 s, 81 s). Noise floor here ~50-100 ms, so a 3.4 MB save (~50 ms) is NOT cleanly separable. The 240 ms stall needs a ~12 MB reg (Steam bottle); not reproduced.
+- **Deployment catch**: wineserver-x86/-arm64 are hardened-runtime signed without allow-dyld-environment-variables -> DYLD_INSERT_LIBRARIES is silently stripped. And bin/wine (perl) overrides $WINESERVER. Only works by running a re-signed (codesign -s -) COPY started first with `-p` (copy needs ../lib and ../share beside it; I symlinked CX lib/share in /tmp/regprobe/t). Not done on the real app bundle.
+- Hook works mechanically with REGSAVE_BUSY_CPU=0.0005: log showed `save (first path)` then `defer` x2 (cpu 0.007, 0.003), branch retried every 30 s. Default 0.05 never defers with an idle server (by design; only a running game exceeds it). Max gap with fix 99 ms vs 87 baseline = no measurable benefit on this bottle.
+- Verdict: unproven here; plausible for big-registry Steam bottles. To prove: inflate system.reg to ~12 MB, run with a game-like server load, compare max gap.
+- **coreaudio_iobuf.c** (read): constructor sets kAudioDevicePropertyBufferFrameSize on every output device to 5.33 ms (96 kHz-equivalent) per process; ships as a replacement winecoreaudio.so re-exporting the real one renamed winecoreaudio_real.so. CP (Wine 11) has winecoreaudio.so in lib/wine/{x86_64,aarch64}-unix, so the mechanism applies and it is independent of Wine version (pure CoreAudio HAL calls). Targets crackle with SDL/Source 2 at 44.1/48 kHz. Untested (needs ears + modifying the app bundle) -> only worth trying if a game crackles; try via COREAUDIO_IO_MS env first? (env must reach the game process; CX launcher strips DYLD only, plain env passes.)

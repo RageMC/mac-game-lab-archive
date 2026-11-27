@@ -1,0 +1,16 @@
+diff --git a/src/d3d12/d3d12_device.cpp b/src/d3d12/d3d12_device.cpp
+index b9c161b..73a22a9 100644
+--- a/src/d3d12/d3d12_device.cpp
++++ b/src/d3d12/d3d12_device.cpp
+@@ -520,6 +520,11 @@ public:
+   std::span<const obj_handle_t>
+   PipelineArchives() override {
+     std::call_once(archive_opened_, [this] {
++      // LOCAL (lab, 2026-11-07): MULLION_PIPELINE_ARCHIVE=0 turns the archive off. With #154's single archive Dragon's
++      // Dogma 2 hung with every pipeline thread in -[_MTLBinaryArchive getBinaryDataForKey:] on M1 Max, macOS 27.2;
++      // this build carries PR #175 (shards of 32), which is on by default here to test that it fixes the hang
++      if (env::getEnvVar("MULLION_PIPELINE_ARCHIVE") == "0")
++        return;
+       auto directory = ShaderCacheDirectory();
+       WMT::Reference<WMT::Error> error;
+       WMT::Reference<WMT::BinaryArchive> added;

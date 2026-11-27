@@ -1,0 +1,29 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-1",
+   "env": {
+    "MVK_CONFIG_FAST_MATH_ENABLED": "2",
+    "MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS": "0",
+    "MVK_CONFIG_MAX_ACTIVE_METAL_COMMAND_BUFFERS_PER_QUEUE": "64",
+    "MVK_CONFIG_FORCE_LOW_POWER_GPU": "0)"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "mvk-config-fast-math-enabled-2-mvk-confi",
+   "env": {
+    "MVK_CONFIG_FAST_MATH_ENABLED": "2",
+    "MVK_CONFIG_PREFILL_METAL_COMMAND_BUFFERS": "0",
+    "MVK_CONFIG_MAX_ACTIVE_METAL_COMMAND_BUFFERS_PER_QUEUE": "64",
+    "MVK_CONFIG_FORCE_LOW_POWER_GPU": "0)"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

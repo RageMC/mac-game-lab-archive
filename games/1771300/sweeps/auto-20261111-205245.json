@@ -1,0 +1,80 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-7",
+   "env": {
+    "DXMT_SHADER_CACHE": "1",
+    "DXMT_ENABLE_NVEXT": "1",
+    "D3DM_ENABLE_METALFX": "1",
+    "D3DM_VENDOR_ID": "4318",
+    "D3DM_DEVICE_ID": "10370",
+    "WINEMSYNC": "1"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "DXMT_SHADER_CACHE": "1",
+    "DXMT_ENABLE_NVEXT": "1",
+    "D3DM_ENABLE_METALFX": "1"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "D3DM_VENDOR_ID": "4318",
+    "D3DM_DEVICE_ID": "10370",
+    "WINEMSYNC": "1"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "dxmt-shader-cache-1",
+   "env": {
+    "DXMT_SHADER_CACHE": "1"
+   }
+  },
+  {
+   "name": "dxmt-enable-nvext-1",
+   "env": {
+    "DXMT_ENABLE_NVEXT": "1"
+   }
+  },
+  {
+   "name": "dxmt-shader-cache-0",
+   "env": {
+    "DXMT_SHADER_CACHE": "0"
+   }
+  },
+  {
+   "name": "d3dm-enable-metalfx-1",
+   "env": {
+    "D3DM_ENABLE_METALFX": "1"
+   }
+  },
+  {
+   "name": "d3dm-vendor-id-4318",
+   "env": {
+    "D3DM_VENDOR_ID": "4318"
+   }
+  },
+  {
+   "name": "d3dm-device-id-10370",
+   "env": {
+    "D3DM_DEVICE_ID": "10370"
+   }
+  },
+  {
+   "name": "winemsync-1",
+   "env": {
+    "WINEMSYNC": "1"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)"
+}

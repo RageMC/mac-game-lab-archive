@@ -1,0 +1,14 @@
+{
+ "window_s": 120,
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "rank_stage": "title",
+ "scene_timeout_s": 900,
+ "run_s": 1200,
+ "variants": [
+  {"name": "gpuparts-on", "env": {}, "pre": ["launchctl unsetenv MULLION_D3D12_GPU_PARTS"]},
+  {"name": "gpuparts-off", "env": {}, "pre": ["launchctl setenv MULLION_D3D12_GPU_PARTS 0"], "restore": "launchctl unsetenv MULLION_D3D12_GPU_PARTS"},
+  {"name": "gpuparts-on-2", "env": {}, "pre": ["launchctl unsetenv MULLION_D3D12_GPU_PARTS"]}
+ ],
+ "source": "deep dive 2026-11-09 19:40: E1 profile showed 14 CPU settles/frame before indirect lock-pipeline dispatches (GPU idle ~38%); Mullion v103-lab GPU-written parts (MULLION_D3D12_GPU_PARTS, default 8) vs 0 = old CPU split"
+}

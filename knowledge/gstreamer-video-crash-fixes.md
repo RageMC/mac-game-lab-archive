@@ -1,0 +1,13 @@
+# GStreamer / video-playback crashes on CrossOver (updated 2026-10-28)
+- Symptom class: crash or black picture when a game plays a Media Foundation / WMV / H.264 cutscene or logo video (RE7 after logos, DMC5 skill preview, DMC3 loading, Dynasty Warriors Origins black cutscene, Deadlock #264 crashes before intro video — possibly same class).
+- Fix pattern 1 (armax9/crossover-preview-re7-media-fix): copy full Sikarugir-App GStreamer 1.28.1 x86_64 GStreamer.framework into CrossOver Preview lib64, repoint winegstreamer.so/winedmo.so search path via install_name_tool, ad-hoc codesign, per-bottle plugin dir + own registry. Needed plugins incl. deinterlace and videoflip (videofilter), libav, asf, playback. Tested Preview 20261006 / GPTK 4. Restorable (backups).
+- Fix pattern 2 (lypiut/macOs-crossover-game-patch tools/crossover-system-gstreamer): patcher swaps CX app runtime to official macOS GStreamer pkg; affects all bottles; backup + --restore.
+- Same repo: Witcher 3 DLSS/FG/RT unlock via exe patch (build 25773555, D3DMetal+DLSS on, MetalFX); DMC5/Alan Wake 2 HDR patches (RenoDX shaders).
+- Gamebox engine: macdrv patch so fullscreen keeps keyboard focus; Wine loader inside GameboxWine.app tagged LSApplicationCategoryType=games so macOS Game Mode activates (idea for NotProton/CX bottles).
+- Open: does Deadlock #264 intro crash vanish with the framework swap? Not tested.
+
+## Copy-test 2026-10-28 (gst-test, no game launch)
+- Done on COPY ~/gst-test/app (original untouched): extracted Sikarugir GStreamer 1.28.1 x86_64 tar.xz (34 MB, top dir GStreamer.framework) into CrossOver/lib64/, ran armax9 patch-preview.command (sha256 matches SHA256SUMS; reads clean: only edits the app's winegstreamer.so/winedmo.so rpath + codesign, bottle conf env vars, backup dir RE7-media-backup-*). Script demands sudo for install; sudo needs a password here, so ran a copy with the root check removed (~/gst-test/mod/patch-nosudo.command) against a scratch --bottles-dir. --check OK, install OK.
+- Verified: rpath now @loader_path/../../../lib64/GStreamer.framework/Libraries, codesign valid, x86_64 dlopen of both patched .so and all 12 RE7Plugins dylibs (incl. libav, asf, deinterlace, videofilter) succeeds. Bottle conf got GST_PLUGIN_PATH_1_0/SYSTEM_PATH/REGISTRY_1_0 pointing at RE7Plugins.
+- NOT verified: before/after game launch. Deadlock not owned/installed; installed Steam games (A Dance of Fire and Ice, Megabonk, Necesse) have no known MF startup video. Deadlock #264 question stays open. Needs a game with MF video (RE7, DMC5, DMC3) to confirm.
+- Notes: patch hard-codes bottle name Steam default and RE7 naming; --bottles-dir lets it target a scratch dir. Script is safe to read/run (no network).

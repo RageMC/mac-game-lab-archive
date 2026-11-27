@@ -1,0 +1,14 @@
+# runeon-dxmt backports probe + reentrant ResizeTarget hang (split from dxmt-probe-tests.md 2026-10-31)
+
+## runeon-dxmt 23 backports vs our fork + d3d11 probe (2026-10-31)
+- Source: Codewave-Seki/runeon-dxmt docs/upstream-reviews.md; patches/upstream/0001-0023 are cherry-picks of upstream main commits (CodeWeavers), listed by upstream hash. Our fork (~/src/dxmt-omnitroid/dxmt) is at upstream main 3b252590 (merge-base == up/main, 0 behind, + local uncommitted jdrly #26/#27 port). `git apply -R --check` of each patch: 23/23 present (19 clean, 0004/0007/0013/0022 confirmed by grep: RasterizationEnabled&&!PixelShader in pipeline_gs/ts, BufferViewKey struct, texture->width(viewId), Map nullptr check). **Our fork lacks none.** Fork was ahead of runeon's v0.80 base: shader cache version AIRCONV_VERSION = 26 (v0.80 = 18) -> every cached shader from older builds is invalid/rebuilt on first run.
+- Probe ~/dxmt230/d3d11fixes/p.cpp (mingw; run via CX Preview, scratch bottle `probe`, `--wait-children`, CX_GRAPHICS_BACKEND=dxmt; our DLLs via WINEDLLOVERRIDES="d3d11,dxgi,winemetal=n,b" with the DLLs from build/src next to the exe, verified by CX_DEBUGMSG=+loaddll). Results identical for bundled CX DXMT (v0.80-279) and our build:
+  - anisotropy 0/1/16/17/64/0xffffffff: CreateSamplerState ok, GetDesc echoes input (clamp not observable from outside; only crash-freedom shown).
+  - invalid draws (undefined topology, no shaders/buffers, 0xffffffff counts, null indirect args, DrawAuto): survived, no crash.
+  - ResizeTarget: non-reentrant (no WM_SIZE handler call) PASS; **reentrant ResizeTarget from the WM_SIZE handler (windowed, same thread) HANGS** on both builds even though patch 0021's `lock = {}` is in our source. So 0021 does not cover this repro (other lock/wsi path, or Wine-side). Not diagnosed. Next: gdb/spindump of the hang, or check wsi::resizeWindow / swapchain mutex users.
+- Caveat: our build's winemetal.so is older (Oct 30 04:57) than its dlls and the bottle's .so was used; no rendering checked.
+
+## Reentrant ResizeTarget hang resolved (2026-10-31)
+- Our current source (d3d11_swapchain.cpp ResizeTarget with `lock = {}` before wsi::resizeWindow) does NOT hang: freshly built build/src/d3d11/d3d11.dll passes p.exe (DONE). Bundled CX DXMT still hangs (timeout in the inner ResizeTarget). The earlier "ours" hang was a stale/wrong DLL in ~/dxmt230/d3d11fixes/ours (not reproducible after rebuild + recopy; exact old build origin unknown).
+- Hang is in the inner ResizeTarget even when the outer is a plain MoveWindow; pure Wine reentrant MoveWindow is fine. Instrumented ERR() trace on the fixed build shows lock → unlock → resize all complete.
+- Test: tests/dxmt-reentrant-resizetarget.sh (tests.list). Lesson: re-copy DLLs from build/ and check mtime before concluding a hang is "ours".

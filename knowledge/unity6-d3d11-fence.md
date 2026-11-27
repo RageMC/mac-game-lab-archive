@@ -1,0 +1,5 @@
+# Unity 6 on Wine/macOS: ID3D11Fence (2026-10-29)
+- Unity 6 D3D11 renderer calls ID3D11Device5::CreateFence at device setup. Wine d3d11_device_CreateFence returned E_NOTIMPL (up to ~11.14 at least) -> process exits before any window (log: "GpuFence::Create(): Failed to create ID3D11Fence, error 0x80004001"). WineHQ bugs 60300 (How to Fish, appid 4001890), 59414 (Hollow Knight Silksong: returning S_OK fixed it).
+- Userspace workaround: programmeruser517/unity6-wine-macos, version.dll that patches ID3D11Device5 vtable (CreateFence/OpenSharedFence slots 67/68) and DeviceContext4 Signal/Wait (147/148) with stubs; also bridges WM_POINTER for mouse. Trap: do NOT set dstorage=d; UnityPlayer.dll statically imports dstorage.dll, game dies silently (only via Steam).
+- Related: WINE_D3D_CONFIG=no_create_flags=0x800 fixes Silksong video/backtrace (bug 50277 c69); DXMT 0.73 has shared-handle issues on M1 (reporter used 0.71). Untested whether CX 26.3/NotProton already carry the fence stub.
+- Note: Bugzilla REST (component/order=changeddate, quicksearch "macOS arm64") surfaces Unity/ARM64EC/winevulkan bugs not seen via GitHub search.

@@ -1,0 +1,13 @@
+# Screenshot captions (local qwen3-vl, unverified; open the png for coordinates)
+- shot-20261104-235348-00.png: (no caption)
+- shot-20261105-000801-05.png: 1) Start-up dialog (EULA screen) | 2) Buttons: "Terms of Service", "Privacy Policy", "Accept" | 3) No visible error/warning text | 4) (Note: Text is EULA content, no alerts or errors present)
+- shot-20261105-001633-04.png: 1) Start-up dialog (explicit content warning screen) | 2) Visible items: "Show Sexual and Violent Cinematics" toggle (with "Yes"), "Continue" button | 3) Error/warning text: "This adventure contains mature and sensitive subject matter. You can moderate some of this content by toggling the option below. This option, among others, can be changed anytime in the Options menu." | 4) No errors, just content maturity warning.
+- shot-20261105-001633-03.png: 1) Start-up dialog (explicit content warning). | 2) "Show Sexual and Violent Cinematics" toggle with "Yes" button; "Continue" button. | 3) "This adventure contains mature and sensitive subject matter. You can moderate some of this content by toggling the option below. This option, among others, can be changed anytime in the Options menu."
+- shot-20261105-001633-02.png: (no caption)
+- shot-20261105-001633-01.png: 1) Start-up dialog (EULA screen) | 2) Buttons: "Terms of Service", "Privacy Policy", "Accept" | 3) No error/warning text visible
+- shot-20261105-001633-00.png: 1) Black/empty | 2) No visible buttons or menu items in the game window (OS menu bar items are external to the game UI) | 3) No error or warning text visible
+- shot-20261105-000801-04.png: 1) Start-up dialog (EULA screen). | 2) Buttons: "Terms of Service", "Privacy Policy", "Accept". | 3) No error/warning text. | 4) EULA content displayed with legal terms.
+- shot-20261105-000801-03.png: 1) Start-up dialog (EULA screen) | 2) Buttons: "Terms of Service", "Privacy Policy", "Accept" | 3) No error/warning text visible
+- shot-20261105-000801-02.png: (no caption)
+- shot-20261105-000801-01.png: 1. Start-up dialog (EULA screen). | 2. Buttons: "Terms of Service", "Privacy Policy", "Accept". | 3. No error/warning text visible. | 4. Screen shows EULA content (no errors).
+- shot-20261105-000801-00.png: (no caption)

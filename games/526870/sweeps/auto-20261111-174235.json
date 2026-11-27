@@ -1,0 +1,42 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-2",
+   "env": {
+    "D3DM_SUPPORT_DXR": "0",
+    "WINEESYNC": "1)"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "D3DM_SUPPORT_DXR": "0"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "WINEESYNC": "1)"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "d3dm-support-dxr-0",
+   "env": {
+    "D3DM_SUPPORT_DXR": "0"
+   }
+  },
+  {
+   "name": "wineesync-1-",
+   "env": {
+    "WINEESYNC": "1)"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

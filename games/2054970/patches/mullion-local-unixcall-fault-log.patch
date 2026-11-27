@@ -1,0 +1,59 @@
+diff --git a/src/winemetal/winemetal_thunks.c b/src/winemetal/winemetal_thunks.c
+index 37996b8..88a543e 100644
+--- a/src/winemetal/winemetal_thunks.c
++++ b/src/winemetal/winemetal_thunks.c
+@@ -9,7 +9,18 @@
+ #include "assert.h"
+ #include "string.h"
+ 
+-#ifdef NDEBUG
++#if defined(NDEBUG) && !defined(MULLION_NATIVE)
++// LOCAL (lab, 2026-11-07): a fault inside a unix call (Metal code) makes Wine's handle_syscall_fault return the
++// exception code from the syscall and drop the unix frames, so a dispatch_sync it was inside never unlocks its queue.
++// Release builds ignored that status; log each one to /tmp/mullion-unixcall-faults.log (call number, status, thread)
++void wmt_unix_call_failed(unsigned int code, NTSTATUS status);
++#define UNIX_CALL(code, params)                                                                                        \
++  {                                                                                                                    \
++    NTSTATUS status_ = WINE_UNIX_CALL(code, params);                                                                   \
++    if (status_)                                                                                                       \
++      wmt_unix_call_failed((code), status_);                                                                           \
++  }
++#elif defined(NDEBUG)
+ #define UNIX_CALL(code, params) WINE_UNIX_CALL(code, params)
+ #else
+ #define UNIX_CALL(code, params)                                                                                        \
+@@ -26,6 +37,34 @@
+ #include "winnls.h"
+ #include <intrin.h>
+ 
++static void
++wmt_hex(char **p, unsigned long long v, int digits) {
++  for (int i = digits - 1; i >= 0; i--)
++    *(*p)++ = "0123456789abcdef"[(v >> (i * 4)) & 15];
++}
++
++void
++wmt_unix_call_failed(unsigned int code, NTSTATUS status) {
++  char line[96], *p = line;
++  const char *t = "unix call ";
++  while (*t) *p++ = *t++;
++  wmt_hex(&p, code, 4);
++  t = " status ";
++  while (*t) *p++ = *t++;
++  wmt_hex(&p, (unsigned long)status, 8);
++  t = " tid ";
++  while (*t) *p++ = *t++;
++  wmt_hex(&p, GetCurrentThreadId(), 8);
++  *p++ = '\n';
++  HANDLE file = CreateFileA("Z:\\tmp\\mullion-unixcall-faults.log", FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE,
++                            NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
++  if (file != INVALID_HANDLE_VALUE) {
++    DWORD written;
++    WriteFile(file, line, (DWORD)(p - line), &written, NULL);
++    CloseHandle(file);
++  }
++}
++
+ int wmt_diag_calls;
+ static struct WMTDiagCall diag_calls[WMTUnixCallCount];
+ 

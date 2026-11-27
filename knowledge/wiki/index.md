@@ -1,0 +1,145 @@
+# Wiki index (one line per page; read this first, then open only the pages you need)
+
+## concept
+
+- [[apple-gpu-tbdr-and-dxvk-hang-diagnosis]] - Apple GPU TBDR and DXVK hang diagnosis - status: unknown - updated 2026-11-15 - 5 facts
+- [[assist-hook-quota-burn-and-fanout-per-provider-cap-2026-11-2]] - Assist hook quota burn and fanout per-provider cap (2026-11-21) - status: unknown - updated 2026-11-21 - 11 facts
+- [[crossover-backend-and-fex-memory-ordering-verification]] - CrossOver backend and FEX memory ordering verification - status: unknown - updated 2026-11-23 - 2 facts
+- [[dd2-hot-pipeline-visibility-buffer-sw-rasterizer-atomic64-lo]] - DD2 hot pipeline = visibility-buffer SW rasterizer; atomic64 lock table A/B - status: unknown - updated 2026-11-08 - 7 facts
+- [[dd2-mullion-dispatch-parts-were-the-gpu-bottleneck-v102-36]] - DD2: Mullion dispatch parts were the GPU bottleneck (v102, +36%) - status: partial - updated 2026-11-11 - 10 facts
+- [[distiller-gamehub-recipes-vs-our-list-0x3008-status]] - Distiller/GameHub recipes vs our list + 0x3008 status - status: unknown - updated 2026-11-17 - 6 facts
+- [[everything-bottle-port]] - Everything bottle port - status: unknown - updated 2026-11-12 - 15 facts
+- [[freellmpool-openrouter-ms-reset-circuit-bug]] - freellmpool OpenRouter ms reset circuit bug - status: unknown - updated 2026-11-15 - 8 facts
+- [[god-of-war-ragnarok-no-launch-root-cause-steam-showeula]] - God of War Ragnarok no-launch root cause (Steam ShowEula) - status: unknown - updated 2026-11-13 - 6 facts
+- [[kcd2-eula-key-and-guard-window-layer]] - KCD2 EULA key and guard window layer - status: unknown - updated 2026-11-12 - 6 facts
+- [[lab-system-notes]] - Lab system notes (hub) - status: working - updated 2026-11-24 - 7 facts
+- [[local-model-only-pause-pause-local]] - Local-model-only pause (PAUSE-LOCAL) - status: unknown - updated 2026-11-16 - 4 facts
+- [[macos-26-27-prefix-init-hang-and-d3dmetal-occlusion-lab-stat]] - macOS 26/27 prefix-init hang and D3DMetal occlusion: lab status - status: unknown - updated 2026-11-17 - 3 facts
+- [[moyu-eval]] - moyu eval - status: unknown - updated 2026-11-24 - 13 facts
+- [[notproton-launch-option-env-forwarding]] - NotProton launch-option env forwarding - status: unknown - updated 2026-11-08 - 7 facts
+- [[nvmac-review-fallout-nv-on-mac]] - nvmac review (Fallout NV on Mac) - status: unknown - updated 2026-11-20 - 11 facts
+- [[oversee-2026-11-13-lane-order-and-idle-local-hunt]] - Oversee 2026-11-13 lane order and idle local hunt - status: unknown - updated 2026-11-13 - 7 facts
+- [[ovh-keyless-model-list-drift-2026-11-17]] - OVH keyless model list drift (2026-11-17) - status: unknown - updated 2026-11-17 - 7 facts
+- [[project-digest-stalled-by-proxy-circuit-open-routes]] - Project digest stalled by proxy circuit-open routes - status: unknown - updated 2026-11-17 - 5 facts
+- [[scout-github-search-silent-while-lab-paused]] - Scout GitHub search silent while lab paused - status: unknown - updated 2026-11-17 - 5 facts
+- [[steam-blocked-by-leaked-posix-semaphores-kern-posix-sem-max]] - Steam blocked by leaked POSIX semaphores (kern.posix.sem.max) - status: partial - updated 2026-11-11 - 8 facts
+- [[swarm-search-site-operator-fix-nov15]] - swarm search site operator fix nov15 - status: unknown - updated 2026-11-15 - 11 facts
+- [[x87sidecar-on-notproton-fex-runner-nov-20]] - x87sidecar on NotProton fex runner (Nov 20) - status: unknown - updated 2026-11-20 - 9 facts
+
+## game
+
+- [[dragons-dogma-2-part-10]] - "Dragon's Dogma 2: Part (10) ac4b287 A/B, queued-sweep and swarm-suggestion history" - status: partial - updated 2026-11-11 - 28 facts
+- [[dragons-dogma-2-part-11]] - Dragon's Dogma 2 (Steam 2054970) - lab FOCUS game: Part (11) - status: partial - updated 2026-11-12 - 36 facts
+- [[dragons-dogma-2-part-12]] - Dragon's Dogma 2 (Steam 2054970) - lab FOCUS game: Part (12) - status: partial - updated 2026-11-12 - 12 facts
+- [[dragons-dogma-2-part-2]] - Dragon's Dogma 2 (Steam 2054970) - lab FOCUS game: Part (2) - status: partial - updated 2026-11-10 - 36 facts
+- [[dragons-dogma-2-part-3]] - Dragon's Dogma 2 (Steam 2054970) - lab FOCUS game: Part (3) - status: partial - updated 2026-11-10 - 29 facts
+- [[dragons-dogma-2-part-4]] - Dragon's Dogma 2 (Steam 2054970) - lab FOCUS game: Part (4) - status: partial - updated 2026-11-10 - 31 facts
+- [[dragons-dogma-2-part-5]] - Dragon's Dogma 2 (Steam 2054970) - lab FOCUS game: Part (5) - status: partial - updated 2026-11-10 - 36 facts
+- [[dragons-dogma-2-part-6]] - Dragon's Dogma 2 (Steam 2054970) - lab FOCUS game: Part (6) - status: partial - updated 2026-11-10 - 28 facts
+- [[dragons-dogma-2-part-7]] - Dragon's Dogma 2 (Steam 2054970) - lab FOCUS game: Part (7) - status: partial - updated 2026-11-10 - 21 facts
+- [[dragons-dogma-2-part-8]] - Dragon's Dogma 2 (Steam 2054970) - lab FOCUS game: Part (8) archive - status: partial - updated 2026-11-10 - 27 facts
+- [[dragons-dogma-2-part-9]] - "Dragon's Dogma 2: Part (9) (archive, overwritten)" - status: partial - updated 2026-11-11 - 1 facts
+- [[dragons-dogma-2-part]] - Dragon's Dogma 2 (Steam 2054970) - lab FOCUS game: Part - status: partial - updated 2026-11-10 - 23 facts
+- [[dragons-dogma-2]] - Dragon's Dogma 2 (Steam 2054970) - lab FOCUS game - status: partial - updated 2026-11-12 - 31 facts
+
+## problem
+
+- [[anti-cheat-part-2]] - Anti-cheat on Mac/Wine (EAC, BattlEye, ...) (continued: anti-cheat-part-2) - status: partial - updated 2026-11-13 - 19 facts
+- [[anti-cheat]] - Anti-cheat on Mac/Wine (EAC, BattlEye, ...) - status: partial - updated 2026-11-21 - 23 facts
+- [[cursor-hiding]] - Cursor hiding / capture problems under Wine on macOS - status: partial - updated 2026-11-19 - 18 facts
+- [[i64-atomics-apple7]] - 64-bit atomics on Apple7 (M1) GPUs - status: partial - updated 2026-11-17 - 17 facts
+- [[shader-compile-archive]] - "Archive 1 of shader-compile (superseded and overflow)" - status: partial - updated 2026-11-26 - 30 facts
+- [[shader-compile]] - Shader compilation stalls and caches (D3DMetal/DXMT/Mullion) - status: partial - updated 2026-11-26 - 27 facts
+
+## tool
+
+- [[crossover-archive-2]] - "Archive 2 of crossover (superseded and overflow)" - status: partial - updated 2026-11-20 - 35 facts
+- [[crossover-archive-3]] - "Archive 3 of crossover (superseded and overflow)" - status: partial - updated 2026-11-23 - 35 facts
+- [[crossover-archive-4]] - "Archive 4 of crossover (superseded and overflow)" - status: partial - updated 2026-11-24 - 37 facts
+- [[crossover-archive-5]] - "Archive 5 of crossover (superseded and overflow)" - status: partial - updated 2026-11-25 - 33 facts
+- [[crossover-archive]] - "Archive 1 of crossover (superseded and overflow)" - status: partial - updated 2026-11-17 - 35 facts
+- [[crossover-part-2]] - CrossOver / CrossOver Preview: Part (2) - status: partial - updated 2026-11-10 - 27 facts
+- [[crossover-part-3]] - CrossOver / CrossOver Preview: Part (3) - status: partial - updated 2026-11-10 - 35 facts
+- [[crossover-part-4]] - CrossOver / CrossOver Preview: Part (4) - status: partial - updated 2026-11-10 - 11 facts
+- [[crossover-part-5]] - CrossOver / CrossOver Preview: Part (5) - status: partial - updated 2026-11-13 - 28 facts
+- [[crossover-part-6]] - CrossOver / CrossOver Preview (continued: crossover-part-6) - status: partial - updated 2026-11-16 - 20 facts
+- [[crossover-part]] - CrossOver / CrossOver Preview: Part - status: partial - updated 2026-11-10 - 41 facts
+- [[crossover]] - CrossOver / CrossOver Preview - status: partial - updated 2026-11-26 - 21 facts
+- [[d3dmetal-archive-2]] - "Archive 2 of d3dmetal (superseded and overflow)" - status: partial - updated 2026-11-17 - 48 facts
+- [[d3dmetal-archive-3]] - "Archive 3 of d3dmetal (superseded and overflow)" - status: partial - updated 2026-11-20 - 42 facts
+- [[d3dmetal-archive-4]] - "Archive 4 of d3dmetal (superseded and overflow)" - status: partial - updated 2026-11-21 - 38 facts
+- [[d3dmetal-archive-5]] - "Archive 5 of d3dmetal (superseded and overflow)" - status: partial - updated 2026-11-22 - 33 facts
+- [[d3dmetal-archive-6]] - "Archive 6 of d3dmetal (superseded and overflow)" - status: partial - updated 2026-11-24 - 31 facts
+- [[d3dmetal-archive-7]] - "Archive 7 of d3dmetal (superseded and overflow)" - status: partial - updated 2026-11-25 - 11 facts
+- [[d3dmetal-archive]] - "Archive 1 of d3dmetal (superseded and overflow)" - status: partial - updated 2026-11-20 - 34 facts
+- [[d3dmetal-part-10]] - D3DMetal / GPTK: Part (10) - status: partial - updated 2026-11-14 - 29 facts
+- [[d3dmetal-part-11]] - D3DMetal / GPTK (continued: d3dmetal-part-11) - status: partial - updated 2026-11-16 - 21 facts
+- [[d3dmetal-part-2]] - D3DMetal / GPTK: Part (2) - status: partial - updated 2026-11-10 - 29 facts
+- [[d3dmetal-part-3]] - D3DMetal / GPTK: Part (3) - status: partial - updated 2026-11-10 - 28 facts
+- [[d3dmetal-part-4]] - D3DMetal / GPTK: Part (4) - status: partial - updated 2026-11-10 - 28 facts
+- [[d3dmetal-part-5]] - D3DMetal / GPTK: Part (5) - status: partial - updated 2026-11-10 - 30 facts
+- [[d3dmetal-part-6]] - D3DMetal / GPTK: Part (6) - status: partial - updated 2026-11-10 - 33 facts
+- [[d3dmetal-part-7]] - D3DMetal / GPTK: Part (7) - status: partial - updated 2026-11-10 - 30 facts
+- [[d3dmetal-part-8]] - D3DMetal / GPTK: Part (8) - status: partial - updated 2026-11-10 - 24 facts
+- [[d3dmetal-part-9]] - "D3DMetal / GPTK: Part (9)" - status: partial - updated 2026-11-11 - 8 facts
+- [[d3dmetal-part]] - D3DMetal / GPTK: Part - status: partial - updated 2026-11-10 - 31 facts
+- [[d3dmetal]] - D3DMetal / GPTK - status: partial - updated 2026-11-26 - 17 facts
+- [[dxmt-archive-2]] - "Archive 2 of dxmt (superseded and overflow)" - status: partial - updated 2026-11-20 - 40 facts
+- [[dxmt-archive-3]] - "Archive 3 of dxmt (superseded and overflow)" - status: partial - updated 2026-11-21 - 33 facts
+- [[dxmt-archive-4]] - "Archive 4 of dxmt (superseded and overflow)" - status: partial - updated 2026-11-24 - 25 facts
+- [[dxmt-archive]] - "Archive 1 of dxmt (superseded and overflow)" - status: partial - updated 2026-11-19 - 39 facts
+- [[dxmt-part-2]] - DXMT (D3D10/11 -> Metal): Part (2) - status: partial - updated 2026-11-10 - 32 facts
+- [[dxmt-part-3]] - DXMT (D3D10/11 -> Metal): Part (3) - status: partial - updated 2026-11-10 - 37 facts
+- [[dxmt-part-4]] - DXMT (D3D10/11 -> Metal): Part (4) - status: partial - updated 2026-11-10 - 35 facts
+- [[dxmt-part-5]] - DXMT (D3D10/11 -> Metal): Part (5) - status: partial - updated 2026-11-10 - 40 facts
+- [[dxmt-part-6]] - DXMT (D3D10/11 -> Metal): Part (6) - status: partial - updated 2026-11-20 - 29 facts
+- [[dxmt-part-7]] - DXMT (D3D10/11 -> Metal): Part (7) - status: partial - updated 2026-11-15 - 13 facts
+- [[dxmt-part-8]] - DXMT (D3D10/11 -> Metal) (continued: dxmt-part-8) - status: partial - updated 2026-11-16 - 21 facts
+- [[dxmt-part]] - DXMT (D3D10/11 -> Metal): Part - status: partial - updated 2026-11-10 - 30 facts
+- [[dxmt]] - DXMT (D3D10/11 -> Metal) - status: partial - updated 2026-11-25 - 20 facts
+- [[fex-archive-2]] - "Archive 2 of fex (superseded and overflow)" - status: partial - updated 2026-11-21 - 44 facts
+- [[fex-archive-3]] - "Archive 3 of fex (superseded and overflow)" - status: partial - updated 2026-11-25 - 36 facts
+- [[fex-archive-4]] - "Archive 4 of fex (superseded and overflow)" - status: partial - updated 2026-11-25 - 10 facts
+- [[fex-archive]] - "Archive 1 of fex (superseded and overflow)" - status: partial - updated 2026-11-17 - 39 facts
+- [[fex-part-2]] - FEX-Emu on macOS: Part (2) - status: partial - updated 2026-11-10 - 31 facts
+- [[fex-part-3]] - FEX-Emu on macOS: Part (3) - status: partial - updated 2026-11-10 - 33 facts
+- [[fex-part-4]] - FEX-Emu on macOS: Part (4) - status: partial - updated 2026-11-10 - 12 facts
+- [[fex-part-5]] - FEX-Emu on macOS: Part (5) - status: partial - updated 2026-11-13 - 18 facts
+- [[fex-part]] - FEX-Emu on macOS: Part - status: partial - updated 2026-11-10 - 36 facts
+- [[fex]] - FEX-Emu on macOS - status: partial - updated 2026-11-26 - 24 facts
+- [[kosmickrisp]] - KosmicKrisp (Mesa Metal Vulkan driver) - status: partial - updated 2026-11-25 - 21 facts
+- [[metalsharp-archive]] - "Archive 1 of metalsharp (superseded and overflow)" - status: working - updated 2026-11-25 - 13 facts
+- [[metalsharp]] - MetalSharp / MetalSharp-Wine - status: working - updated 2026-11-26 - 31 facts
+- [[moltenvk-archive-2]] - "Archive 2 of moltenvk (superseded and overflow)" - status: partial - updated 2026-11-23 - 34 facts
+- [[moltenvk-archive-3]] - "Archive 3 of moltenvk (superseded and overflow)" - status: partial - updated 2026-11-24 - 11 facts
+- [[moltenvk-archive]] - "Archive 1 of moltenvk (superseded and overflow)" - status: partial - updated 2026-11-20 - 42 facts
+- [[moltenvk-part-2]] - MoltenVK (Vulkan -> Metal): Part (2) - status: partial - updated 2026-11-10 - 15 facts
+- [[moltenvk-part-3]] - MoltenVK (Vulkan -> Metal): Part (3) - status: partial - updated 2026-11-13 - 14 facts
+- [[moltenvk-part-4]] - MoltenVK (Vulkan -> Metal) (continued: moltenvk-part-4) - status: partial - updated 2026-11-16 - 26 facts
+- [[moltenvk-part]] - MoltenVK (Vulkan -> Metal): Part - status: partial - updated 2026-11-10 - 41 facts
+- [[moltenvk]] - MoltenVK (Vulkan -> Metal) - status: partial - updated 2026-11-26 - 28 facts
+- [[mullion-archive]] - "Archive 1 of mullion (superseded and overflow)" - status: partial - updated 2026-11-24 - 21 facts
+- [[mullion-part-2]] - Mullion (DXMT fork with D3D12): Part (2) - status: partial - updated 2026-11-10 - 26 facts
+- [[mullion-part-3]] - Mullion (DXMT fork with D3D12): Part (3) - status: partial - updated 2026-11-10 - 23 facts
+- [[mullion-part-4]] - "Mullion: Part (4) ac4b287 A/B and sweep-queue history" - status: partial - updated 2026-11-11 - 16 facts
+- [[mullion-part-5]] - Mullion (DXMT fork with D3D12) (continued: mullion-part-5) - status: partial - updated 2026-11-13 - 19 facts
+- [[mullion-part]] - Mullion (DXMT fork with D3D12): Part - status: partial - updated 2026-11-10 - 39 facts
+- [[mullion]] - Mullion (DXMT fork with D3D12) - status: partial - updated 2026-11-24 - 32 facts
+- [[notproton-archive]] - "Archive 1 of notproton (superseded and overflow)" - status: partial - updated 2026-11-24 - 36 facts
+- [[notproton-part-2]] - NotProton (Steam compat tool for macOS): Part (2) - status: partial - updated 2026-11-10 - 29 facts
+- [[notproton-part-3]] - NotProton (Steam compat tool for macOS): Part (3) - status: partial - updated 2026-11-10 - 25 facts
+- [[notproton-part-4]] - NotProton (Steam compat tool for macOS): Part (4) - status: partial - updated 2026-11-10 - 40 facts
+- [[notproton-part-5]] - NotProton (Steam compat tool for macOS): Part (5) - status: partial - updated 2026-11-10 - 9 facts
+- [[notproton-part-6]] - NotProton (Steam compat tool for macOS): Part (6) - status: partial - updated 2026-11-15 - 34 facts
+- [[notproton-part-7]] - NotProton (Steam compat tool for macOS): Part (7) - status: partial - updated 2026-11-15 - 47 facts
+- [[notproton-part-8]] - NotProton (Steam compat tool for macOS): Part (8) - status: partial - updated 2026-11-15 - 13 facts
+- [[notproton-part-9]] - NotProton (Steam compat tool for macOS) (continued: notproton-part-9) - status: partial - updated 2026-11-16 - 24 facts
+- [[notproton-part]] - NotProton (Steam compat tool for macOS): Part - status: partial - updated 2026-11-10 - 45 facts
+- [[notproton]] - NotProton (Steam compat tool for macOS) - status: partial - updated 2026-11-24 - 29 facts
+- [[project-6]] - Engine winvm build instructions for Mac - status: working - updated 2026-11-20 - 13 facts
+- [[rosetta-archive-2]] - "Archive 2 of rosetta (superseded and overflow)" - status: partial - updated 2026-11-25 - 32 facts
+- [[rosetta-archive]] - "Archive 1 of rosetta (superseded and overflow)" - status: partial - updated 2026-11-20 - 40 facts
+- [[rosetta-part-2]] - Rosetta 2 (x86_64 on Apple Silicon): Part (2) - status: partial - updated 2026-11-10 - 33 facts
+- [[rosetta-part-3]] - Rosetta 2 (x86_64 on Apple Silicon): Part (3) - status: partial - updated 2026-11-10 - 22 facts
+- [[rosetta-part]] - Rosetta 2 (x86_64 on Apple Silicon): Part - status: partial - updated 2026-11-10 - 36 facts
+- [[rosetta]] - Rosetta 2 (x86_64 on Apple Silicon) - status: partial - updated 2026-11-25 - 25 facts

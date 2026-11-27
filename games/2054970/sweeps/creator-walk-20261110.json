@@ -1,0 +1,15 @@
+{
+ "window_s": 1500,
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-newgame.json",
+ "rank_stage": "prologue",
+ "scene_timeout_s": 1300,
+ "run_s": 3000,
+ "variants": [
+  {
+   "name": "creator-walk",
+   "env": {}
+  }
+ ],
+ "source": "deep dive 2026-11-10 14:10: hold the game in the Character Creator so the deep dive can walk it live (gkey + shots) to the prologue"
+}

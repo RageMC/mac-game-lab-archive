@@ -1,0 +1,12 @@
+{
+ "window_s": 120, "run_s": 900, "scene_timeout_s": 600, "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {"name": "base", "env": {}},
+  {"name": "stack-all", "env": {"WINEMSYNC": "1", "D3DM_SUPPORT_DXR": "1"}},
+  {"name": "half-a", "env": {"WINEMSYNC": "1"}},
+  {"name": "half-b", "env": {"D3DM_SUPPORT_DXR": "1"}}
+ ],
+ "source": "GAME-RESEARCH items 6,8 (DewFill/Death-Stranding-2-CrossOver). Dropped: 7 CXPatcher + 9 Procyon + 12 mhmdrz/wine (modify/replace CrossOver runner, not Mullion lane; MetalSharp A/B already queued in tasks/20261109-0700-metalsharp-ab.md), 10 exe patch (DS2-specific, binary patch), 11 gamepolicyctl (system toggle, no launcher effect), 1-5 study-only (no test). Caveat: WINEMSYNC=1 may already be default in the current launcher (seen in process env), then half-a == base; DXR is irrelevant to the no-RT benchmark."
+}

@@ -1,0 +1,6 @@
+# Lightscale + Elite Dangerous Mac port (2026-11-21)
+- Lightscale (MaximKotliar, MIT): CrossOver-side overlay app. Frame gen via Lossless Scaling LSFG 3.1 (Metal, needs the Steam LS copy), scalers LS1/FSR1/BCAS/NIS/nearest, Arm Neural Super Sampling replacing DLSS (claimed sharper than MetalFX at similar GPU cost), per-stage GPU cost HUD. 64-bit DX only; macOS 15+. Src: https://github.com/MaximKotliar/lightscale
+- Relevance: user's "perfect" definition forbids lowering settings, but upscaler+framegen matching a benchmark's DLSS/FSR settings is a legit like-for-like path for M1 Max. Unverified on M1 Max; web search found no third-party reports of Lightscale (only the README).
+- ED-Unofficial-Patch-Mac (ProbabilityEngineer): DXMT-only port, MetalFX AA/upscale, no VR/DLSS/XeSS. Src: https://github.com/ProbabilityEngineer/ED-Unofficial-Patch-Mac
+- Elite Dangerous (owned via legendary/Epic): AppleGamingWiki says CX Perfect 60+ fps (dips 38-45, Jul 2024); CodeWeavers forum: DXMT crash at planetary generation on CX25, D3DMetal safer. Src: https://applegamingwiki.com/wiki/Elite_Dangerous:_Odyssey , https://www.codeweavers.com/compatibility/crossover/forum/elite-dangerous
+- Open: does ED run in the lab (backend D3DMetal vs DXMT, M1 Max)? Does Lightscale NSS work on D3D11 DXMT games?

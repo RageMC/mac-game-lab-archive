@@ -1,0 +1,15 @@
+{
+ "window_s": 120,
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "rank_stage": "title",
+ "scene_timeout_s": 900,
+ "run_s": 1200,
+ "variants": [
+  {"name": "qpair-on", "env": {}, "pre": ["~/claude-queue/lab/2054970/bench/ddcfg.sh UseComputeQueuePairing Enable"]},
+  {"name": "qpair-off", "env": {}, "pre": ["~/claude-queue/lab/2054970/bench/ddcfg.sh UseComputeQueuePairing Disable"], "restore": "~/claude-queue/lab/2054970/bench/ddcfg.sh UseComputeQueuePairing Enable"},
+  {"name": "qpair-on-2", "env": {}, "pre": ["~/claude-queue/lab/2054970/bench/ddcfg.sh UseComputeQueuePairing Enable"]},
+  {"name": "qpair-off-2", "env": {}, "pre": ["~/claude-queue/lab/2054970/bench/ddcfg.sh UseComputeQueuePairing Disable"], "restore": "~/claude-queue/lab/2054970/bench/ddcfg.sh UseComputeQueuePairing Enable"}
+ ],
+ "source": "deep dive 2026-11-10: Mullion Wait() holds a queue thread on the CPU until the other queue's Signal is committed; DD2 async compute (UseComputeQueuePairing) puts work on 2 queues with cross-queue fences each frame"
+}

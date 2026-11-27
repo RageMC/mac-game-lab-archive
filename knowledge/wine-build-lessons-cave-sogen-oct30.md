@@ -1,0 +1,7 @@
+# Wine-on-Mac build lessons from Cave and sogen (2026-10-30)
+- Cave (brunet-guillaume/cave): builds wine-cx from CrossOver LGPL sources. Windows side MUST be GCC mingw-w64; llvm-mingw (clang) builds open Steam but it never connects (bisected to kernelbase.dll). Relevant if we ever build our own Wine.
+- Steam black window: steamwebhelper.exe replaced by tiny shim relaunching the real one with --no-sandbox --in-process-gpu --disable-gpu (same as CrossOver). Steam needs -noverifyfiles or it restores the original; Steam's Run registry key autostarts it each bottle start (remove from user.reg). Idea from notpop/steam-on-m1-wine.
+- Graphics per bottle: ntdll patch reads WINEDLLPATH_PREPEND, puts DXMT / apple_gptk dirs first; D3DMetal loads libd3dshared.dylib via CX_APPLEGPTK_LIBD3DSHARED_PATH. GStreamer bundled for Media Foundation videos. Epic launcher UI works without shim.
+- sogen PR #1690: FEX on Darwin cannot map the low 4GB (__PAGEZERO), so 32-bit/WoW64 guests need a separate host window with FEX rebasing guest addrs <4GB; same idea needed for 32-bit games under FEX on macOS (CX27/NotProton FEX path).
+- mach9 (athei): compatdb.so per-process rules (WINE_COMPATDB) choose dxmt/wined3d/mtld3d; D3D12 via vkd3d-proton on KosmicKrisp. allquixotic proposes joint KK refinement for Enshrouded (MoltenVK#2841 / mach9#36).
+- Dead ends this run: GitHub repo searches on dxmt/metalfx/gptk mostly return native engines and wrappers; generic web search returns only old pages.

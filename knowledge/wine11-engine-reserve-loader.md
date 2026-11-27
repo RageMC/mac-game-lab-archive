@@ -1,0 +1,10 @@
+# Wine 11 Sikarugir engine on macOS 27 (found 2026-10-29)
+- Sikarugir #295 (M2 Max, macOS 27.0.1): engine WS12WineSikarugir11.0_1 `bin/wine` has 4GB __PAGEZERO and no WINE_RESERVE/WINE_TOP_DOWN segments (upstream reserves low 8GB via preloader/zero-fill section). Child processes die in virtual_alloc_first_teb ("failed to map the shared user data", c0000017). 10.0_8 loader has the segments and works. Even via lib/wine/x86_64-unix/wine, children exit 1 silently after mapping ntdll/apisetschema. Reporter sent a runtime low-8GB reserve loader PR to Sikarugir-App/wine. Maintainer reply: Gcenx engines not designed to run outside Sikarugir's wrapper.
+- Lesson for our Wine/NotProton builds: check `otool -l bin/wine | grep -A3 PAGEZERO` and WINE_RESERVE segment presence when children fail on macOS 27.
+- GPU-driver faults on non-Wine threads (no TEB) re-enter segv_handler forever (highball-engine#23); Cosmopolitan PR #15 works around via CPU-counter fault-loop detection.
+- Fable PR #92: NotProton's Steam bridge is one ntdll detour (steamclient64 -> lsteamclient); Wine 10 ntdll.so lacks ntdll_get_dos_file_name/ntdll_get_unix_file_name so NotProton's bridge needs rebuild vs wine-10.0.
+
+## Audit 2026-10-29 (read-only, no wineserver running)
+- OK: NotProton runner crossover-27.0.0.41073-fex, CrossOver Preview (gst-test), ~/src/cxsrc runner-new, scratch-d9mt engine, gamemac 10000073: x86_64 `lib/wine/x86_64-unix/wine` has WINE_RESERVE(0x1fffff000)+WINE_TOP_DOWN; aarch64 `wine.app/.../wine` (incl. NotProton launchers/*.app) has 6GB __PAGEZERO (0x170000000)+WINE_TOP_DOWN, no WINE_RESERVE (pagezero covers it, CX design).
+- Sikarugir-#295-style (4GB 0x100000000 PAGEZERO, no reserve): ~/athei-wine-eval aarch64 wine.app only (eval build, not an installed runner).
+- segv_handler (cxsrc dlls/ntdll/unix/signal_arm64.c:1129, x86_64:2358): NO NtCurrentTeb()/data==NULL guard. get_thread_data() = pthread_getspecific -> NULL on foreign (GPU driver) threads, then virtual_handle_fault/setup_raise_exception deref it. highball-engine#23 patch not present. Not runtime-tested (needs D3DMetal GPU fault repro).

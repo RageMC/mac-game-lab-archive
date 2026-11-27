@@ -1,0 +1,32 @@
+{
+ "window_s": 180,
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-newgame.json",
+ "rank_stage": "prologue",
+ "scene_timeout_s": 1300,
+ "run_s": 1700,
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "umax-racy",
+   "env": {
+    "MULLION_ATOMIC64_UMAX": "racy"
+   }
+  },
+  {
+   "name": "base-2",
+   "env": {}
+  },
+  {
+   "name": "umax-hibit",
+   "env": {
+    "MULLION_ATOMIC64_UMAX": "hibit"
+   }
+  }
+ ],
+ "source": "deep dive 2026-11-10 13:30 (Opus): H2 - prisoner lineup is GPU-bound (GPU 36.8 ms = frame interval). racy = no lock at all (TEST ONLY upper bound of the 64-bit atomic emulation cost), hibit = lock-free exact mode. If racy ~= base the atomics are not the GPU cost and F4 (pipeline ranking) is next.",
+ "priority": 2
+}

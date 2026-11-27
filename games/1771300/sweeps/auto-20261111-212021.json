@@ -1,0 +1,50 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-3",
+   "env": {
+    "D3DM_SUPPORT_DXR": "0",
+    "D3DM_ENABLE_METALFX": "0",
+    "CX_GRAPHICS_BACKEND": "dxmt"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "D3DM_SUPPORT_DXR": "0",
+    "D3DM_ENABLE_METALFX": "0"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "CX_GRAPHICS_BACKEND": "dxmt"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "d3dm-support-dxr-0",
+   "env": {
+    "D3DM_SUPPORT_DXR": "0"
+   }
+  },
+  {
+   "name": "d3dm-enable-metalfx-0",
+   "env": {
+    "D3DM_ENABLE_METALFX": "0"
+   }
+  },
+  {
+   "name": "cx-graphics-backend-dxmt",
+   "env": {
+    "CX_GRAPHICS_BACKEND": "dxmt"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)"
+}

@@ -1,0 +1,6 @@
+# New wrapper repos and M1 Max baselines (2026-11-17)
+- Wrapper wave (all pushed 2026-11-13..16, mostly 0-10 stars): Silo (49 stars), mac-game-porter, Kelter x2, winplay, decanter, queens-domain-mac. All wrap Wine 11 + GPTK4/D3DMetal + DXMT; none add new Wine-layer fixes. Skip unless stars grow.
+- Silo design worth copying (src: https://github.com/mikaelhug/Silo): per-game backend auto-pick (D3DMetal default, 32-bit -> DXMT), detects silent GPTK->wined3d fallback and flips game to DXMT, logs fully resolved env at launch. Lab could add the wined3d-fallback detector.
+- Queen's Domain (appid 1799840): Windows-only; wrapper disables Steam Input; achievements don't unlock under Wine; first launch black screen 1-2 min (src: queens-domain-mac README).
+- M1 Max 32c baselines (not same-settings benchmarks, resolution/preset unstated): Cyberpunk MetalFX Perf ~55-60, Quality ~45 fps on macOS 26 beta + CX (src: notebookcheck 1034516); Wukong/Hogwarts/Witcher3 ~60 fps with GPTK3 (src: notebookcheck 1040850). Unsure of settings, so not usable for the "perfect" comparison yet.
+- Tildes/Andrew Tsai (2026-06-12): 19 games on GPTK4+CX26 incl. 007 First Light, Monster Hunter Wilds, RE9, Expedition 33, SF6, Tekken 8 (M3 Max 48GB); no fps in text (src: tildes.net/~games/1uo7).

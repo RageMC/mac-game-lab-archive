@@ -1,0 +1,177 @@
+diff --git a/src/d3d12/d3d12_command_allocator.cpp b/src/d3d12/d3d12_command_allocator.cpp
+index 57fa3f5..817bcb1 100644
+--- a/src/d3d12/d3d12_command_allocator.cpp
++++ b/src/d3d12/d3d12_command_allocator.cpp
+@@ -425,7 +425,7 @@ MTLD3D12CommandAllocatorImpl::AcquireICB(WMTIndirectCommandBufferInfo &info, uin
+ }
+ 
+ IndirectComputeCommandData *
+-MTLD3D12CommandAllocatorImpl::EncodeIndirectComputeCommand(MTLD3D12CommandSignature *pCmdSig, MTLD3D12ComputePipelineState *pPSO, size_t MaxCount) {
++MTLD3D12CommandAllocatorImpl::EncodeIndirectComputeCommand(MTLD3D12CommandSignature *pCmdSig, MTLD3D12ComputePipelineState *pPSO, size_t MaxCount, uint32_t Parts) {
+   WMTIndirectCommandBufferInfo info;
+   info.inherit_buffers = !pCmdSig->UpdateRootArguments;
+   info.inherit_pso = 1;
+@@ -448,7 +448,7 @@ MTLD3D12CommandAllocatorImpl::EncodeIndirectComputeCommand(MTLD3D12CommandSignat
+   info.max_object_threadgroup_memory_binding = 0;
+   info.gpu_resource_id = 0;
+ 
+-  auto icb = AcquireICB(info, MaxCount, WMTResourceStorageModeShared);
++  auto icb = AcquireICB(info, MaxCount * std::max<uint32_t>(Parts, 1), WMTResourceStorageModeShared);
+ 
+   auto &cmd_use_icb = EncodeComputeCommand<wmtcmd_compute_useresource>();
+   cmd_use_icb.type = WMTComputeCommandUseResource;
+@@ -457,6 +457,7 @@ MTLD3D12CommandAllocatorImpl::EncodeIndirectComputeCommand(MTLD3D12CommandSignat
+ 
+   auto data = EncodeComputeResolver(pCmdSig, MaxCount);
+   data->cmd_buf = info.gpu_resource_id;
++  data->parts = Parts;
+   data->tgsize_x = pPSO->threadgroup_size.width;
+   data->tgsize_y = pPSO->threadgroup_size.height;
+   data->tgsize_z = pPSO->threadgroup_size.depth;
+diff --git a/src/d3d12/d3d12_command_allocator.hpp b/src/d3d12/d3d12_command_allocator.hpp
+index dc02abd..89280eb 100644
+--- a/src/d3d12/d3d12_command_allocator.hpp
++++ b/src/d3d12/d3d12_command_allocator.hpp
+@@ -55,6 +55,10 @@ struct IndirectComputeCommandData {
+   uint64_t statistics;
+   WMTIndirectCommandBufferExecutionRange execution_range;
+   uint64_t dispatches;
++  // lab (MULLION_D3D12_GPU_PARTS): a lock pipeline's command is up to `parts` commands of the indirect command buffer,
++  // each at most parts_at_once threadgroups, written by the resolver: no CPU wait for the arguments
++  uint32_t parts;
++  uint32_t parts_at_once;
+ };
+ 
+ // what a command signature's resolver makes of an indirect DispatchRays command: the arguments of the pipeline's
+@@ -532,7 +536,7 @@ public:
+   }
+ 
+   IndirectComputeCommandData *EncodeComputeResolver(MTLD3D12CommandSignature *pCmdSig, size_t MaxCount);
+-  IndirectComputeCommandData *EncodeIndirectComputeCommand(MTLD3D12CommandSignature *pCmdSig, MTLD3D12ComputePipelineState *pPSO, size_t MaxCount);
++  IndirectComputeCommandData *EncodeIndirectComputeCommand(MTLD3D12CommandSignature *pCmdSig, MTLD3D12ComputePipelineState *pPSO, size_t MaxCount, uint32_t Parts = 0);
+ 
+   // `Pipeline` is the variant of pPSO that the commands draw with
+   IndirectRenderCommandData *EncodeIndirectRenderCommand(
+diff --git a/src/d3d12/d3d12_command_list.cpp b/src/d3d12/d3d12_command_list.cpp
+index 153da36..0fee5f7 100644
+--- a/src/d3d12/d3d12_command_list.cpp
++++ b/src/d3d12/d3d12_command_list.cpp
+@@ -3798,8 +3798,30 @@ public:
+           Isolate(0, 0, 0);
+           return;
+         }
+-        cmd = parts ? allocator_->EncodeComputeResolver(sig, MaxCommandCount)
+-                    : allocator_->EncodeIndirectComputeCommand(sig, pso_compute_.ptr(), MaxCommandCount);
++        // lab: MULLION_D3D12_GPU_PARTS=<parts> (default 8, 0 = the queue's parts, read after the queue waits for
++        // the arguments) lets the resolver write a lock pipeline's parts into the indirect command buffer
++        static const uint32_t gpu_parts = [] {
++          auto v = env::getEnvVar("MULLION_D3D12_GPU_PARTS");
++          return v.empty() ? 8u : uint32_t(std::min<unsigned long>(strtoul(v.c_str(), nullptr, 10), 64));
++        }();
++        // only where parts are large (MULLION_D3D12_GPU_PARTS_MIN_THREADS, default 262144: past what an M1 Max keeps
++        // resident, the regime the queue's own big parts already run in): the resolver's slabs split one axis and the
++        // last takes what `gpu_parts` slabs leave, which small parts of lock-waiting groups cannot afford
++        static const uint64_t gpu_parts_min = [] {
++          auto v = env::getEnvVar("MULLION_D3D12_GPU_PARTS_MIN_THREADS");
++          return v.empty() ? uint64_t(262144) : uint64_t(strtoull(v.c_str(), nullptr, 10));
++        }();
++        bool on_gpu = parts && gpu_parts && pso_compute_->groups_at_once <= UINT32_MAX &&
++                      pso_compute_->groups_at_once * pso_compute_->threadgroup_size.width *
++                              pso_compute_->threadgroup_size.height * pso_compute_->threadgroup_size.depth >=
++                          gpu_parts_min;
++        cmd = parts && !on_gpu ? allocator_->EncodeComputeResolver(sig, MaxCommandCount)
++                               : allocator_->EncodeIndirectComputeCommand(sig, pso_compute_.ptr(), MaxCommandCount,
++                                                                          on_gpu ? gpu_parts : 0);
++        if (on_gpu) {
++          cmd->parts_at_once = uint32_t(std::max<uint64_t>(pso_compute_->groups_at_once, 1));
++          parts = false;
++        }
+         if (!active_statistics_.empty()) {
+           // the resolver's threads write a command each
+           size_t size = std::max<size_t>(MaxCommandCount, 1) * sizeof(uint64_t);
+diff --git a/src/d3d12/d3d12_command_signature.cpp b/src/d3d12/d3d12_command_signature.cpp
+index 29486f5..6291036 100644
+--- a/src/d3d12/d3d12_command_signature.cpp
++++ b/src/d3d12/d3d12_command_signature.cpp
+@@ -43,6 +43,8 @@ struct mullion_compute_command_data {
+   device ulong *statistics;
+   packed_uint2 execution_range;
+   device packed_uint3 * dispatches;
++  uint parts;
++  uint parts_at_once;
+ };
+ 
+ struct d3d12_draw_arguments {
+@@ -397,6 +399,8 @@ public:
+     if (!rays && !indexed) {
+       source << "if (i == 0) command_data.execution_range = uint2(0, "
+                 "min(count, uint(command_data.max_count))";
++      if (is_compute)
++        source << " * max(command_data.parts, 1u)";
+       source << ");\n";
+     }
+     source << "if (i >= command_data.max_count) return;\n";
+@@ -421,7 +425,8 @@ public:
+       source << "threadgroups = uint3(0);\n";
+     } else if (is_compute) {
+       source << "if (command_data.dispatches) command_data.dispatches[i] = uint3(0);\n"
+-                "else { compute_command cmd(command_data.cmd_buf, i); cmd.reset(); }\n";
++                "else for (uint k = 0; k < max(command_data.parts, 1u); k++) "
++                "{ compute_command cmd(command_data.cmd_buf, i * max(command_data.parts, 1u) + k); cmd.reset(); }\n";
+     } else {
+       // each command's draw is command i of the indirect command buffer (an indexed one's extras are past them, below)
+       source << "render_command cmd(command_data.cmd_buf, i);\n";
+@@ -564,8 +569,34 @@ public:
+       case D3D12_INDIRECT_ARGUMENT_TYPE_DISPATCH: {
+         source << "if (command_data.statistics) command_data.statistics[i] = ulong(arg.dispatch.x) * arg.dispatch.y * "
+                   "arg.dispatch.z * command_data.tgsize.x * command_data.tgsize.y * command_data.tgsize.z;\n";
+-        source << "if (command_data.dispatches) command_data.dispatches[i] = arg.dispatch;\n"
+-                  "else {\n"
++        source << "if (command_data.dispatches) command_data.dispatches[i] = arg.dispatch;\n";
++        // lab (MULLION_D3D12_GPU_PARTS): the queue's parts of a lock pipeline's dispatch, split here along the longest
++        // axis into slabs of at most parts_at_once threadgroups (the last slab takes the rest past `parts`), each
++        // waiting for the one before, as the queue's own parts do
++        source << "else if (command_data.parts) {\n"
++                  "uint3 g = uint3(arg.dispatch);\n"
++                  "uint K = command_data.parts;\n"
++                  "uint axis = (g.y > g.x && g.y >= g.z) ? 1 : (g.z > g.x && g.z > g.y) ? 2 : 0;\n"
++                  "uint dim = g[axis];\n"
++                  "ulong other = dim ? ulong(g.x) * g.y * g.z / dim : 0;\n"
++                  "uint t = other ? uint(clamp(ulong(command_data.parts_at_once) / other, ulong(1), ulong(dim))) : 1;\n"
++                  "uint need = (dim && other) ? (dim + t - 1) / t : 0;\n"
++                  "if (need > K) { t = (dim + K - 1) / K; need = (dim + t - 1) / t; }\n"
++                  "for (uint k = 0; k < K; k++) {\n"
++                  "compute_command cmd(command_data.cmd_buf, i * K + k);\n"
++                  "if (k >= need) { cmd.reset(); continue; }\n"
++                  "uint3 o = uint3(0); o[axis] = k * t;\n"
++                  "uint3 s = g; s[axis] = min(t, dim - k * t);\n";
++        if (UpdateRootArguments) {
++          set("cmd", "kernel", KernelBufferBindCount, "rootsig_qwords", SM50_BINDING_INDEX_ROOT_ARGUMENTS);
++          set("cmd", "kernel", KernelBufferBindCount, "command_data.static_samplers", SM50_BINDING_INDEX_STATIC_SAMPLERS);
++        }
++        source << "cmd.set_stage_in_region(o, s);\n"
++                  "cmd.concurrent_dispatch_threadgroups(s, command_data.tgsize);\n"
++                  "cmd.set_barrier();\n"
++                  "}\n"
++                  "}\n";
++        source << "else {\n"
+                   "compute_command cmd(command_data.cmd_buf, i);\n";
+         if (UpdateRootArguments) {
+           set("cmd", "kernel", KernelBufferBindCount, "rootsig_qwords", SM50_BINDING_INDEX_ROOT_ARGUMENTS);
+diff --git a/tests/d3d12/d3d12_atomic64_parts.cpp b/tests/d3d12/d3d12_atomic64_parts.cpp
+index a15c3cf..b324af6 100644
+--- a/tests/d3d12/d3d12_atomic64_parts.cpp
++++ b/tests/d3d12/d3d12_atomic64_parts.cpp
+@@ -267,7 +267,11 @@ main(int argc, char **argv) {
+             const bool runs = mode != EqualSkip && mode != NotEqualSkip && mode != CountZero &&
+                               mode != IndirectEqualSkip && mode != IndirectNotEqualSkip && mode != NoCommands;
+             const UINT draws = mode == TwoCommands ? maximum : 1, executed = runs ? draws * count : 0;
+-            if (locks) {
++            // lab: with MULLION_D3D12_GPU_PARTS the resolver writes an indirect command's parts on the GPU, which
++            // this probe of the CPU's encoding cannot see
++            static const bool gpu_parts = [] { char v[16]; DWORD n = GetEnvironmentVariableA("MULLION_D3D12_GPU_PARTS", v, sizeof(v)); return !n || strcmp(v, "0"); }();
++            if (locks && gpu_parts && mode >= Indirect && mode != NoCommands) {
++            } else if (locks) {
+               expect(part_groups == (runs ? draws * groups : 0), "%llu groups in parts, want %u", part_groups,
+                      runs ? draws * groups : 0);
+               expect(largest_part <= boundary, "part of %llu groups exceeds %u", largest_part, boundary);

@@ -1,0 +1,3 @@
+- [3] https://github.com/ClarkCheekyKent/CheekyFoveatedDLSS/issues/75 (open, 2026-11-02): The patch fixes the problem by using the gaze snapshot for both eyes in the colour path, ensuring the FG boxes follow gaze and overlap.
+- [2] https://github.com/Kizzuwatnaa/DLSS5-Autopilot/issues/950 (closed, 2026-11-01): Use the optiscaler DX12 route with DXVK 2.0.9 (or equivalent) to enable DLSS and achieve ~75% work area and ~38.9 ms frame time on the M1 Max.
+- [2] https://github.com/BlueHeisenberg/SCSKiller/issues/313 (open, 2026-11-07): The issue pinpoints a hook conflict between OptiScaler’s dxgi.dll and the recorder, recommending temporarily renaming or disabling OptiScaler while recording to avoid crashes.

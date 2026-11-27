@@ -1,0 +1,8 @@
+# Lab keyboard input (gkey) — 2026-11-06
+`game-lab.py gkey APPID KEY [--shot f.png]` (keys: e enter space esc tab y f x arrows) queues a press for `run`'s poll loop; shot-daemon activates the game window and posts via CGEventPostToPid (`.key` request). Replays from lab/<appid>/ingame-keys ("after_s key"). Guards as gclick. Verified: Witcher 3 intro "Space Skip" -> main menu, 57 fps, via live gkey space at 140 s. Mouse clicks on "[E] Continue" don't work there (keyboard-only UI). Test: tests/live-key-test.sh.
+
+## Update 2026-11-07: DD2 keys did nothing (fixed, only verified on a stand-in window)
+- Cause: `activateWithOptions(2)` is ignored for a background app on current macOS, so winemac's window never became key and Wine dropped the pid-posted key (HUD "Game Mode" flipped Off = focus not on game). The old window lookup also accepted any layer<=30, so Dock overlay windows could be picked as the target pid.
+- Fix: tools/post-key.sh (called by shot-daemon): topmost layer-0 non-Dock window at the point -> System Events `set frontmost` (verified, 3 tries) -> key via CGEventPost HID tap with a HID-state source; falls back to CGEventPostToPid if not frontmost. focus-hold 9 s. Test tests/key-post-test.sh (Cocoa stand-in window, tests/data/keyprobe.swift). A plain Cocoa app does receive CGEventPostToPid keys while in the background, so winemac is the picky one.
+- Not yet verified on a real Wine game (none was running). Check next DD2/Witcher run: `gkey` result file shows pressed + the .out line "via=hid front=<pid>".
+- Stage: result `stage` now "loading" (OCR "Compiling shaders...", "Loading", ...) and menu OCR covers DD2 labels (Load from Last Saved Data, Change Save Slot, ...). Cases in tests/data/dd2-*.png, tests/game-lab-stage-test.sh.

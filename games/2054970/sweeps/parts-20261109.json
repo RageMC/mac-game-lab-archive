@@ -1,0 +1,13 @@
+{
+ "window_s": 120,
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "rank_stage": "title",
+ "scene_timeout_s": 600,
+ "run_s": 900,
+ "variants": [
+  {"name": "base", "env": {}},
+  {"name": "parts-1m", "env": {"MULLION_D3D12_THREADS_AT_ONCE": "1048576"}}
+ ],
+ "source": "deep dive 2026-11-09: lock-emulated i64 atomics force dispatch in parts of total_lanes (4096) threads; offline bench 215.8 -> 17.1 ms/dispatch at 1048576 (lab/2054970/bench/parts-sweep-20261108.txt)"
+}

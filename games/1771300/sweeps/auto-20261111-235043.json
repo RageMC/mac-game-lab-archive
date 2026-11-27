@@ -1,0 +1,23 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-1",
+   "env": {
+    "D3DM_VENDOR_ID": "0x10DE"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "d3dm-vendor-id-0x10de",
+   "env": {
+    "D3DM_VENDOR_ID": "0x10DE"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)"
+}

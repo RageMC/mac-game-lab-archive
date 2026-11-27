@@ -1,0 +1,5 @@
+# Cave vs our Steam bottle (checked 2026-10-30, read-only; wine was running)
+Source: https://github.com/brunet-guillaume/cave/blob/HEAD/docs/how-it-works.md
+Cave: swaps bin/cef/cef.win*/steamwebhelper.exe for 8 KB shim (real exe -> steamwebhelper_real.exe) launching it with --no-sandbox --in-process-gpu --disable-gpu (same as CrossOver); starts Steam with -noverifyfiles (else Steam restores the helper); reinstalls shim after updates; deletes Steam's HKCU Run entry from user.reg before start and after close (Wine runs Run keys at every bottle start, so even winecfg launched Steam).
+Ours (CX bottle Everything, only Steam install): NO shim (steamwebhelper.exe is the original 7.5 MB in cef.win64/win7x64/win7), no -noverifyfiles, no flags. user.reg line ~839 HKCU Run has "Steam"="...steam.exe -silent" -> Steam autostarts on every wineserver start of that bottle (-silent = tray, no window). Heroic/WinOpen have empty Run keys.
+No black window recorded for Everything, so nothing changed. Fix if needed: delete the Run "Steam" value (wineserver stopped); shim + -noverifyfiles only on a bottle copy.

@@ -1,0 +1,6 @@
+# Oversee 2026-11-17 08:40: project swarm file growth, wiki orphans, agy hold
+
+- Triptych docs/research/SWARM-CONFIRMED.md (tracked in git) had grown to 7.3 MB (+~1.5 MB/day since 11-14) with no rotation; runner.py's size check explicitly exempted it. project_swarm.digest_loop now rotates it at 2 MB (keep newest 1 MB) into SWARM-CONFIRMED-ARCHIVE.md and shifts digest.json "off" by the moved chars. Verified live: 7.32 MB -> 1.01 MB, archive 6.31 MB, offset 962896 (lossless dry run on a copy first). docs/research/*-ARCHIVE.md is gitignored in the project (SWARM-ARCHIVE.md was 16 MB untracked).
+- Wiki lint: fileback pages were permanent ORPHANs (only alias = long title) and permanent "status unknown" gaps. wiki.py backlink() adds "See also: [[slug]]" to the top 3 pages the filed page mentions; lint back-links orphans first; fileback pages carry `origin: fileback` and are not research gaps. Orphans 9 -> 2, gaps 12 -> 0.
+- 64-bit atomic min/max in Metal needs Apple8 (A15/M2)+; M1 Max listed unsupported (src: https://github.com/philipturner/ue5-nanite-macos/blob/main/AtomicsWorkaround). Emulation (Mullion) is the only M1 route.
+- Antigravity lane rc=75 since 11-16 17:12 is agy-run's even-pace hold (Gemini weekly 38% left vs ~56% even line), not a fault; it resumes when the line drops (~14 h).

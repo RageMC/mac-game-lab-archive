@@ -1,0 +1,33 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "metal4-off",
+   "env": {
+    "MULLION_D3D12_METAL4": "0"
+   }
+  },
+  {
+   "name": "msync-on",
+   "env": {
+    "WINEMSYNC": "1"
+   }
+  },
+  {
+   "name": "msync-metal4-off",
+   "env": {
+    "WINEMSYNC": "1",
+    "MULLION_D3D12_METAL4": "0"
+   }
+  }
+ ],
+ "flow": "sweep-flow-menu.json"
+}

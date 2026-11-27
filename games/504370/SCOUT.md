@@ -1,0 +1,1 @@
+- [3] https://github.com/ValveSoftware/Proton/issues/944 (closed, 2026-10-20): Set the `TZ` environment variable to a non-ambiguous value (e.g., `America/New_York`) or empty string in the Wine/CrossOver launch options to bypass the Unity Mono timezone parsing crash.

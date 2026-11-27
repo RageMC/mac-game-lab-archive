@@ -1,0 +1,7 @@
+# game-lab auto-remediation (2026-10-29)
+- `tools/game-lab.py`: REMEDIATIONS table (class from lab-classify -> winetricks verbs). `run` retries ONCE after `remediate()` only if the run looked failed (wine never started / exited early) AND a class has auto=True. Result JSON gets `remediation`. `game-lab.py remediate APPID CLASS..` applies by hand (`LAB_DRY=1` dry, `LAB_PFX=dir` override prefix).
+- Verbs (checked in upstream winetricks src): vcredist->vcrun2022 (covers 2015-2022), dotnet-fw->dotnet48 (fragile on win64), legacy-directx->d3dx9 d3dx11_43 d3dcompiler_47, xaudio->xact, missing-dll->vcrun2022+d3dcompiler_47. Manual only: dxvk (needs MoltenVK; use dxmt), d3d11-device (switch backend).
+- Winetricks is vendored at tools/vendor/winetricks (no brew copy). The CrossOver `bin/wine` is a perl bottle wrapper and breaks it (lipo error, empty %AppData%); use `lib/wine/aarch64-unix/wine.app/Contents/MacOS/wine` + WINEDLLPATH as NotProton does, WINEPREFIX=compatdata/APPID/pfx.
+- Tested on a clone of the 1203620 pfx: vcrun2022 extracts+overrides DLLs, then `vc_redist.x86.exe /q` returns 102 under wine; treated as usable.
+- 1070910 is not installed and its "vcredist" tag is a classifier false positive (see tasks/20261029-1500), so no real retry was exercised; the looks_failed gate stops needless installs.
+- BG3 (1086940) first lab run: blocked by Steam's per-game EULA dialog (screenshot shot-20261029-152810-03.png); result class "no-launch" is NOT a wine failure. Needs user to accept EULA once. Don't auto-click legal agreements.

@@ -1,0 +1,9 @@
+# Hadron (Broyojo/hadron) findings — 2026-10-28
+Open-source arm64 stack (no Rosetta): Wine arm64 + FEX; D3D9 via athei mtld3d, D3D11 via DXMT, D3D12 via vkd3d-proton on KosmicKrisp, GL via Zink. Mac Steam integration (brew cask broyojo/hadron/hadron). Needs macOS 27. docs/findings.md has ~60 numbered root-cause notes; test set in docs/test-games.md (Portal, Among Us, Subnautica, Teardown, Just Cause 3...).
+Lessons useful for our layers:
+- #33 GPU stuck at lowest clock (444 of 1398 MHz): if CPU and GPU take turns (frame-latency waitable swapchain at latency 1 + KosmicKrisp releasing the present wait only when the frame is on screen), GPU util <85% target (gpu-perf-tgt-utilization) so DVFS never ups the clock. Diagnose with `sudo powermetrics --samplers gpu_power` and `xctrace record --template "Metal System Trace"`. Could explain "fixed GPU cost"/low-clock behaviour in Enshrouded (check on M1 Max).
+- #57/#58 KK depth bounds before Apple family 10 (M1-M4) fixed; buffer descriptor range past buffer aborted DOOM (vkd3d/KK).
+- #28 native host mappings stall thread creation; #43/#42 16KB pages writable shared sections, partial decommit stale data; #48 top-down allocs below 4GB; #49 RtlIsEcCode faults above user space.
+- #26 UE launcher runs prereq installer when Wine VC runtime version old; #38 Media Foundation needs GStreamer; #37 mscoree must stay enabled for .NET; #50 first launch deleted Steam cloud saves (Hadron-specific); #27 Java HotSpot wrong code under FEX (open).
+- Cities: Skylines II repo: Wine 11.16 stock + DXMT v0.80 fixes alt-tab exclusive-fullscreen freeze (dxmt#206 on Wine 11.0); Steam store black on stock stack. macOS 28 reportedly drops general Rosetta -> arm64 route (FEX) matters long-term.
+Open: do #57 depth-bounds and #33 clock fixes exist as diffs we can apply to our KK/Wine builds?

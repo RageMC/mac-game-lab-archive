@@ -1,0 +1,15 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {"name": "base", "env": {}},
+  {"name": "stack-all", "env": {"DXMT_LOG_PATH": "~/claude-queue/lab/2054970/dxmt-logs", "MULLION_D3D12_METAL4": "0"}},
+  {"name": "half-a", "env": {"DXMT_LOG_PATH": "~/claude-queue/lab/2054970/dxmt-logs"}},
+  {"name": "half-b", "env": {"MULLION_D3D12_METAL4": "0"}}
+ ],
+ "source": "research stack 2026-11-09 from lab/2054970/GAME-RESEARCH.md items 1 (DXMT_LOG_PATH) and 3 (MULLION_D3D12_METAL4=0). WINEMSYNC=1 and ROSETTA_ADVERTISE_AVX=1 were already in the launch env (not re-tested)."
+}

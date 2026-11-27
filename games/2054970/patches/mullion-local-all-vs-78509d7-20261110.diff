@@ -1,0 +1,562 @@
+diff --git a/src/airconv/airconv_public.h b/src/airconv/airconv_public.h
+index c5ddccd..5bba07a 100644
+--- a/src/airconv/airconv_public.h
++++ b/src/airconv/airconv_public.h
+@@ -6,7 +6,7 @@
+ #ifndef __AIRCONV_H
+ #define __AIRCONV_H
+ 
+-#define AIRCONV_VERSION 101
++#define AIRCONV_VERSION 102 // mullion-local: 102 = atomic64 umax modes (lab 2026-11-09)
+ 
+ #ifdef __cplusplus
+ #include <string>
+diff --git a/src/airconv/dxil_converter.cpp b/src/airconv/dxil_converter.cpp
+index e575c98..c6f3876 100644
+--- a/src/airconv/dxil_converter.cpp
++++ b/src/airconv/dxil_converter.cpp
+@@ -2389,6 +2389,134 @@ convert_dxil(
+       hi = ir.CreateAdd(hi, ir.CreateZExt(ir.CreateICmpULT(ir.CreateAdd(old, lo), old), i32));
+     air.CreateAtomicRMW(kind, high, hi);
+   };
++  // mullion-local-atomic64-umax (lab, Dragon's Dogma 2): a 64-bit max on a buffer word whose old value goes unused, in
++  // a shader whose every 64-bit atomic is such a max (a visibility buffer's depth << 32 | id, RE Engine's and Nanite's
++  // software rasterizers). MULLION_ATOMIC64_UMAX picks how (it is part of the shader cache's key):
++  // "lock": as any 64-bit atomic, under the lock table. "check" (default): the same, but a lane that reads a greater
++  // high half takes no lock (a max-only word only grows, so ours cannot win). "hibit": no lock table: bit 31 of the
++  // word's high half is the word's own lock, exact while no value put in has that bit (a non-negative float depth); a
++  // lane whose value has it raises the table's flag (device removed) rather than leave a wrong word. "racy": TEST
++  // ONLY, no lock at all, the halves may tear (an upper bound for the others' cost)
++  static const std::string umax_mode = [] {
++    auto v = getenv("MULLION_ATOMIC64_UMAX");
++    return std::string(v && *v ? v : "check");
++  }();
++  auto umax_unused = [&](const Word64 &word, Value *locks, Value *v) {
++    // a pass that discards its writes (air.DiscardWrites) puts nothing in: a lock taken there would never be freed
++    if (air.DiscardWrites)
++      return;
++    auto i32 = ir.getInt32Ty();
++    auto lo_ptr = ir.CreateBitCast(word.halves, i32->getPointerTo(word.halves->getType()->getPointerAddressSpace()));
++    auto hi_ptr = ir.CreateConstGEP1_32(i32, lo_ptr, 1);
++    auto lo = ir.CreateTrunc(v, i32), hi = ir.CreateTrunc(ir.CreateLShr(v, 32), i32);
++    auto read = [&](Value *p) { return air.CreateAtomicRMW(AtomicRMWInst::Or, p, ir.getInt32(0)); };
++    auto head = ir.GetInsertBlock();
++    auto exit = SplitBlock(head, &*ir.GetInsertPoint());
++    auto block = [&](const char *name) { return llvm::BasicBlock::Create(ctx.llvm, name, ctx.function, exit); };
++    if (umax_mode == "racy") {
++      auto won = block("umax_racy_won"), tied = block("umax_racy_tied"), write = block("umax_racy_write");
++      ir.SetInsertPoint(head->getTerminator());
++      auto old = air.CreateAtomicRMW(AtomicRMWInst::UMax, hi_ptr, hi);
++      head->getTerminator()->eraseFromParent();
++      ir.SetInsertPoint(head);
++      ir.CreateCondBr(ir.CreateICmpULE(old, hi), write, exit);
++      ir.SetInsertPoint(write);
++      ir.CreateCondBr(ir.CreateICmpULT(old, hi), won, tied);
++      ir.SetInsertPoint(won);
++      air.CreateAtomicRMW(AtomicRMWInst::Xchg, lo_ptr, lo);
++      ir.CreateBr(exit);
++      ir.SetInsertPoint(tied);
++      air.CreateAtomicRMW(AtomicRMWInst::UMax, lo_ptr, lo);
++      ir.CreateBr(exit);
++      ir.SetInsertPoint(&*exit->getFirstInsertionPt());
++      return;
++    }
++    // "hibit". the lanes of a SIMD group loop together: in each round every pending lane reads the high half, is done
++    // when it is greater than ours (the lock bit aside), and else, when it is free, tries to take it; a lane that takes
++    // it writes the word and frees it in the same round, so no lane waits across rounds on its own group
++    constexpr uint32_t kSpins = 1u << 24;
++    auto loop = block("umax_loop"), attempt = block("umax_attempt"), check = block("umax_check"),
++         try_lock = block("umax_try"), held = block("umax_held"), win = block("umax_win"), keep = block("umax_keep"),
++         busy = block("umax_busy"), given_up = block("umax_given_up"), next = block("umax_next");
++    ir.SetInsertPoint(head->getTerminator());
++    auto bad = ir.CreateICmpSLT(hi, ir.getInt32(0));
++    Value *lane = ctx.shader_type == D3D10_SB_PIXEL_SHADER
++                      ? ir.CreateNot(simd("simd_is_helper_thread", ir.getInt1Ty(), {}))
++                      : (Value *)ir.getTrue();
++    auto mask = ir.CreateLoad(ir.getInt32Ty(), locks);
++    head->getTerminator()->setSuccessor(0, loop);
++    ir.SetInsertPoint(loop);
++    auto pending = ir.CreatePHI(ir.getInt1Ty(), 2), spins = ir.CreatePHI(i32, 2);
++    pending->addIncoming(lane, head);
++    spins->addIncoming(ir.getInt32(0), head);
++    ir.CreateCondBr(simd("simd_any", ir.getInt1Ty(), {pending}), attempt, exit);
++    ir.SetInsertPoint(attempt);
++    ir.CreateCondBr(pending, check, next);
++    ir.SetInsertPoint(check);
++    auto seen = read(hi_ptr);
++    auto seen_value = ir.CreateAnd(seen, ir.getInt32(0x7fffffff));
++    auto done = ir.CreateOr(bad, ir.CreateICmpUGT(seen_value, hi));
++    auto locked_now = ir.CreateICmpSLT(seen, ir.getInt32(0));
++    auto check_end = ir.GetInsertBlock();
++    // a value with the lock bit cannot be put in exactly: flag it
++    auto flag = block("umax_flag");
++    ir.CreateCondBr(done, flag, try_lock);
++    ir.SetInsertPoint(flag);
++    auto flag_entry = ir.GetInsertBlock();
++    auto do_flag = block("umax_do_flag");
++    ir.CreateCondBr(bad, do_flag, next);
++    ir.SetInsertPoint(do_flag);
++    air.CreateAtomicRMW(
++        AtomicRMWInst::Or, ir.CreateGEP(ir.getInt32Ty(), locks, {ir.CreateAdd(mask, ir.getInt32(2))}), ir.getInt32(1)
++    );
++    ir.CreateBr(next);
++    ir.SetInsertPoint(try_lock);
++    auto try_entry = ir.GetInsertBlock();
++    auto cas = block("umax_cas");
++    ir.CreateCondBr(locked_now, busy, cas);
++    ir.SetInsertPoint(cas);
++    auto exchange = ir.CreateAtomicCmpXchg(hi_ptr, seen, ir.CreateOr(seen, ir.getInt32(0x80000000u)), {},
++                                           AtomicOrdering::Monotonic, AtomicOrdering::Monotonic);
++    ir.CreateCondBr(ir.CreateExtractValue(exchange, 1), held, busy);
++    ir.SetInsertPoint(held);
++    air.CreateAtomicFence(word.memory, llvm::air::ThreadScope::Device);
++    auto old_lo = read(lo_ptr);
++    auto wins = ir.CreateOr(ir.CreateICmpUGT(hi, seen), ir.CreateAnd(ir.CreateICmpEQ(hi, seen), ir.CreateICmpUGT(lo, old_lo)));
++    ir.CreateCondBr(wins, win, keep);
++    ir.SetInsertPoint(win);
++    air.CreateAtomicRMW(AtomicRMWInst::Xchg, lo_ptr, lo);
++    air.CreateAtomicFence(word.memory, llvm::air::ThreadScope::Device);
++    air.CreateAtomicRMW(AtomicRMWInst::Xchg, hi_ptr, hi);
++    ir.CreateBr(next);
++    ir.SetInsertPoint(keep);
++    air.CreateAtomicFence(word.memory, llvm::air::ThreadScope::Device);
++    air.CreateAtomicRMW(AtomicRMWInst::Xchg, hi_ptr, seen);
++    ir.CreateBr(next);
++    // a lock that does not move for kSpins rounds is not freed by a lane that runs: give up and flag it
++    ir.SetInsertPoint(busy);
++    auto spun = ir.CreateAdd(spins, ir.getInt32(1));
++    ir.CreateCondBr(ir.CreateICmpEQ(spun, ir.getInt32(kSpins)), given_up, next);
++    ir.SetInsertPoint(given_up);
++    air.CreateAtomicRMW(
++        AtomicRMWInst::Or, ir.CreateGEP(ir.getInt32Ty(), locks, {ir.CreateAdd(mask, ir.getInt32(2))}), ir.getInt32(1)
++    );
++    ir.CreateBr(next);
++    ir.SetInsertPoint(next);
++    auto still = ir.CreatePHI(ir.getInt1Ty(), 7), spins_next = ir.CreatePHI(i32, 7);
++    for (auto [from, s, n] : std::initializer_list<std::tuple<llvm::BasicBlock *, Value *, Value *>>{
++             {attempt, pending, spins}, {flag_entry, ir.getFalse(), spins}, {do_flag, ir.getFalse(), spins},
++             {win, ir.getFalse(), spins}, {keep, ir.getFalse(), spins}, {busy, ir.getTrue(), spun},
++             {given_up, ir.getFalse(), spins}}) {
++      still->addIncoming(s, from);
++      spins_next->addIncoming(n, from);
++    }
++    (void)check_end;
++    (void)try_entry;
++    pending->addIncoming(still, next);
++    spins->addIncoming(spins_next, next);
++    ir.CreateBr(loop);
++    ir.SetInsertPoint(&*exit->getFirstInsertionPt());
++  };
+   // a 64-bit atomic, which Apple GPUs lack (but min and max without a result): `update` of `word`'s old value under a
+   // lock word of `locks` hashed from its key, returning the old value. the native min and max and the split ones take
+   // no lock, so where another shader (another stage of a draw, an overlapping dispatch or another queue's work) does
+@@ -2403,7 +2531,8 @@ convert_dxil(
+   // its own group holds (the group's lanes do not run apart), lanes of different words do not wait for each other, and
+   // lanes of one word take turns as one lane at a time did
+   auto locked = [&](const Word64 &word, Value *locks, std::function<Value *(Value *)> update,
+-                    std::optional<AtomicRMWInst::BinOp> op = std::nullopt, Value *operand = nullptr) -> Value * {
++                    std::optional<AtomicRMWInst::BinOp> op = std::nullopt, Value *operand = nullptr,
++                    Value *skip = nullptr) -> Value * {
+     if (air.DiscardWrites && word.memory != llvm::air::MemFlags::Threadgroup)
+       return word.read();
+     auto scope = word.memory == llvm::air::MemFlags::Threadgroup ? llvm::air::ThreadScope::Threadgroup
+@@ -2422,6 +2551,10 @@ convert_dxil(
+     Value *lane = ctx.shader_type == D3D10_SB_PIXEL_SHADER
+                       ? ir.CreateNot(simd("simd_is_helper_thread", ir.getInt1Ty(), {}))
+                       : (Value *)ir.getTrue();
++    // a max whose result goes unused and whose word already holds a greater high half cannot win (a max-only word only
++    // grows): that lane takes no lock (mullion-local-atomic64-fastpath)
++    if (skip)
++      lane = ir.CreateAnd(lane, ir.CreateNot(skip));
+     // Fibonacci hashing of the key, the table's mask in its word 0
+     auto hash =
+         ir.CreateTrunc(ir.CreateLShr(ir.CreateMul(word.key, ir.getInt64(0x9e3779b97f4a7c15)), 32), ir.getInt32Ty());
+@@ -2593,6 +2726,13 @@ convert_dxil(
+            native_extreme(call);
+   });
+   auto split_buffers = native_extremes ? std::nullopt : buffer_split(calls, info);
++  // mullion-local-atomic64-umax: every 64-bit atomic of the shader a max without its old value (umax_unused)
++  bool umax_only = std::all_of(calls.begin(), calls.end(), [&](CallInst *call) {
++    if (!call->getType()->isIntegerTy(64) || (opcode(call) != AtomicBinOp && opcode(call) != AtomicCompareExchange))
++      return true;
++    return opcode(call) == AtomicBinOp && call->use_empty() &&
++           atomic_op(cast<ConstantInt>(call->getArgOperand(2))->getZExtValue()) == AtomicRMWInst::UMax;
++  });
+ 
+   for (auto call : calls) {
+     ir.SetInsertPoint(call);
+@@ -3770,6 +3910,25 @@ convert_dxil(
+         auto operand = [&](unsigned i) {
+           return float_texel ? ir.CreateZExt(ir.CreateBitCast(a(i), ir.getInt32Ty()), ir.getInt64Ty()) : a(i);
+         };
++        if (umax_only && h.buffer && !exchange && ty->isIntegerTy(64) && word.halves &&
++            atomic_op(code) == AtomicRMWInst::UMax && call->use_empty() && umax_mode != "lock") {
++          if (umax_mode == "hibit" || umax_mode == "racy") {
++            umax_unused(word, locks, a(6));
++          } else {
++            auto i32 = ir.getInt32Ty();
++            auto high = ir.CreateConstGEP1_32(
++                i32, ir.CreateBitCast(word.halves, i32->getPointerTo(word.halves->getType()->getPointerAddressSpace())), 1
++            );
++            auto seen = air.CreateAtomicRMW(AtomicRMWInst::Or, high, ir.getInt32(0));
++            auto skip = ir.CreateICmpUGT(seen, ir.CreateTrunc(ir.CreateLShr(a(6), 32), i32));
++            locked(
++                word, locks, [&](Value *old) { return buildAtomicRMWValue(AtomicRMWInst::UMax, ir, old, a(6)); },
++                std::optional(AtomicRMWInst::UMax), a(6), skip
++            );
++          }
++          ret = UndefValue::get(ty);
++          break;
++        }
+         ret = locked(
+             word, locks,
+             [&](Value *old) {
+@@ -4597,9 +4756,22 @@ convert_dxil(
+       return make_error<UnsupportedFeature>("64-bit groupshared atomic without a lock table");
+     Value *ret;
+     if (auto rmw = dyn_cast<AtomicRMWInst>(I)) {
+-      ret = locked(word_at(rmw->getPointerOperand()), locks, [&](Value *old) {
+-        return buildAtomicRMWValue(rmw->getOperation(), ir, old, rmw->getValOperand());
+-      });
++      Value *skip = nullptr;
++      if (rmw->getOperation() == AtomicRMWInst::UMax && rmw->use_empty() &&
++          rmw->getPointerAddressSpace() != (unsigned)air::AddressSpace::threadgroup) {
++        auto i32 = ir.getInt32Ty();
++        auto high = ir.CreateConstGEP1_32(
++            i32, ir.CreateBitCast(rmw->getPointerOperand(), i32->getPointerTo(rmw->getPointerAddressSpace())), 1
++        );
++        auto seen = air.HasAtomicMinMax64() ? air.CreateDeviceCoherentLoad(i32, high)
++                                            : air.CreateAtomicRMW(AtomicRMWInst::Or, high, ir.getInt32(0));
++        skip = ir.CreateICmpUGT(seen, ir.CreateTrunc(ir.CreateLShr(rmw->getValOperand(), 32), i32));
++      }
++      ret = locked(
++          word_at(rmw->getPointerOperand()), locks,
++          [&](Value *old) { return buildAtomicRMWValue(rmw->getOperation(), ir, old, rmw->getValOperand()); },
++          std::nullopt, nullptr, skip
++      );
+     } else {
+       auto cx = cast<AtomicCmpXchgInst>(I);
+       auto old = locked(word_at(cx->getPointerOperand()), locks, [&](Value *old) {
+diff --git a/src/d3d12/d3d12_command_allocator.cpp b/src/d3d12/d3d12_command_allocator.cpp
+index 57fa3f5..817bcb1 100644
+--- a/src/d3d12/d3d12_command_allocator.cpp
++++ b/src/d3d12/d3d12_command_allocator.cpp
+@@ -425,7 +425,7 @@ MTLD3D12CommandAllocatorImpl::AcquireICB(WMTIndirectCommandBufferInfo &info, uin
+ }
+ 
+ IndirectComputeCommandData *
+-MTLD3D12CommandAllocatorImpl::EncodeIndirectComputeCommand(MTLD3D12CommandSignature *pCmdSig, MTLD3D12ComputePipelineState *pPSO, size_t MaxCount) {
++MTLD3D12CommandAllocatorImpl::EncodeIndirectComputeCommand(MTLD3D12CommandSignature *pCmdSig, MTLD3D12ComputePipelineState *pPSO, size_t MaxCount, uint32_t Parts) {
+   WMTIndirectCommandBufferInfo info;
+   info.inherit_buffers = !pCmdSig->UpdateRootArguments;
+   info.inherit_pso = 1;
+@@ -448,7 +448,7 @@ MTLD3D12CommandAllocatorImpl::EncodeIndirectComputeCommand(MTLD3D12CommandSignat
+   info.max_object_threadgroup_memory_binding = 0;
+   info.gpu_resource_id = 0;
+ 
+-  auto icb = AcquireICB(info, MaxCount, WMTResourceStorageModeShared);
++  auto icb = AcquireICB(info, MaxCount * std::max<uint32_t>(Parts, 1), WMTResourceStorageModeShared);
+ 
+   auto &cmd_use_icb = EncodeComputeCommand<wmtcmd_compute_useresource>();
+   cmd_use_icb.type = WMTComputeCommandUseResource;
+@@ -457,6 +457,7 @@ MTLD3D12CommandAllocatorImpl::EncodeIndirectComputeCommand(MTLD3D12CommandSignat
+ 
+   auto data = EncodeComputeResolver(pCmdSig, MaxCount);
+   data->cmd_buf = info.gpu_resource_id;
++  data->parts = Parts;
+   data->tgsize_x = pPSO->threadgroup_size.width;
+   data->tgsize_y = pPSO->threadgroup_size.height;
+   data->tgsize_z = pPSO->threadgroup_size.depth;
+diff --git a/src/d3d12/d3d12_command_allocator.hpp b/src/d3d12/d3d12_command_allocator.hpp
+index dc02abd..89280eb 100644
+--- a/src/d3d12/d3d12_command_allocator.hpp
++++ b/src/d3d12/d3d12_command_allocator.hpp
+@@ -55,6 +55,10 @@ struct IndirectComputeCommandData {
+   uint64_t statistics;
+   WMTIndirectCommandBufferExecutionRange execution_range;
+   uint64_t dispatches;
++  // lab (MULLION_D3D12_GPU_PARTS): a lock pipeline's command is up to `parts` commands of the indirect command buffer,
++  // each at most parts_at_once threadgroups, written by the resolver: no CPU wait for the arguments
++  uint32_t parts;
++  uint32_t parts_at_once;
+ };
+ 
+ // what a command signature's resolver makes of an indirect DispatchRays command: the arguments of the pipeline's
+@@ -532,7 +536,7 @@ public:
+   }
+ 
+   IndirectComputeCommandData *EncodeComputeResolver(MTLD3D12CommandSignature *pCmdSig, size_t MaxCount);
+-  IndirectComputeCommandData *EncodeIndirectComputeCommand(MTLD3D12CommandSignature *pCmdSig, MTLD3D12ComputePipelineState *pPSO, size_t MaxCount);
++  IndirectComputeCommandData *EncodeIndirectComputeCommand(MTLD3D12CommandSignature *pCmdSig, MTLD3D12ComputePipelineState *pPSO, size_t MaxCount, uint32_t Parts = 0);
+ 
+   // `Pipeline` is the variant of pPSO that the commands draw with
+   IndirectRenderCommandData *EncodeIndirectRenderCommand(
+diff --git a/src/d3d12/d3d12_command_list.cpp b/src/d3d12/d3d12_command_list.cpp
+index 153da36..0fee5f7 100644
+--- a/src/d3d12/d3d12_command_list.cpp
++++ b/src/d3d12/d3d12_command_list.cpp
+@@ -3798,8 +3798,30 @@ public:
+           Isolate(0, 0, 0);
+           return;
+         }
+-        cmd = parts ? allocator_->EncodeComputeResolver(sig, MaxCommandCount)
+-                    : allocator_->EncodeIndirectComputeCommand(sig, pso_compute_.ptr(), MaxCommandCount);
++        // lab: MULLION_D3D12_GPU_PARTS=<parts> (default 8, 0 = the queue's parts, read after the queue waits for
++        // the arguments) lets the resolver write a lock pipeline's parts into the indirect command buffer
++        static const uint32_t gpu_parts = [] {
++          auto v = env::getEnvVar("MULLION_D3D12_GPU_PARTS");
++          return v.empty() ? 8u : uint32_t(std::min<unsigned long>(strtoul(v.c_str(), nullptr, 10), 64));
++        }();
++        // only where parts are large (MULLION_D3D12_GPU_PARTS_MIN_THREADS, default 262144: past what an M1 Max keeps
++        // resident, the regime the queue's own big parts already run in): the resolver's slabs split one axis and the
++        // last takes what `gpu_parts` slabs leave, which small parts of lock-waiting groups cannot afford
++        static const uint64_t gpu_parts_min = [] {
++          auto v = env::getEnvVar("MULLION_D3D12_GPU_PARTS_MIN_THREADS");
++          return v.empty() ? uint64_t(262144) : uint64_t(strtoull(v.c_str(), nullptr, 10));
++        }();
++        bool on_gpu = parts && gpu_parts && pso_compute_->groups_at_once <= UINT32_MAX &&
++                      pso_compute_->groups_at_once * pso_compute_->threadgroup_size.width *
++                              pso_compute_->threadgroup_size.height * pso_compute_->threadgroup_size.depth >=
++                          gpu_parts_min;
++        cmd = parts && !on_gpu ? allocator_->EncodeComputeResolver(sig, MaxCommandCount)
++                               : allocator_->EncodeIndirectComputeCommand(sig, pso_compute_.ptr(), MaxCommandCount,
++                                                                          on_gpu ? gpu_parts : 0);
++        if (on_gpu) {
++          cmd->parts_at_once = uint32_t(std::max<uint64_t>(pso_compute_->groups_at_once, 1));
++          parts = false;
++        }
+         if (!active_statistics_.empty()) {
+           // the resolver's threads write a command each
+           size_t size = std::max<size_t>(MaxCommandCount, 1) * sizeof(uint64_t);
+diff --git a/src/d3d12/d3d12_command_signature.cpp b/src/d3d12/d3d12_command_signature.cpp
+index 29486f5..6291036 100644
+--- a/src/d3d12/d3d12_command_signature.cpp
++++ b/src/d3d12/d3d12_command_signature.cpp
+@@ -43,6 +43,8 @@ struct mullion_compute_command_data {
+   device ulong *statistics;
+   packed_uint2 execution_range;
+   device packed_uint3 * dispatches;
++  uint parts;
++  uint parts_at_once;
+ };
+ 
+ struct d3d12_draw_arguments {
+@@ -397,6 +399,8 @@ public:
+     if (!rays && !indexed) {
+       source << "if (i == 0) command_data.execution_range = uint2(0, "
+                 "min(count, uint(command_data.max_count))";
++      if (is_compute)
++        source << " * max(command_data.parts, 1u)";
+       source << ");\n";
+     }
+     source << "if (i >= command_data.max_count) return;\n";
+@@ -421,7 +425,8 @@ public:
+       source << "threadgroups = uint3(0);\n";
+     } else if (is_compute) {
+       source << "if (command_data.dispatches) command_data.dispatches[i] = uint3(0);\n"
+-                "else { compute_command cmd(command_data.cmd_buf, i); cmd.reset(); }\n";
++                "else for (uint k = 0; k < max(command_data.parts, 1u); k++) "
++                "{ compute_command cmd(command_data.cmd_buf, i * max(command_data.parts, 1u) + k); cmd.reset(); }\n";
+     } else {
+       // each command's draw is command i of the indirect command buffer (an indexed one's extras are past them, below)
+       source << "render_command cmd(command_data.cmd_buf, i);\n";
+@@ -564,8 +569,34 @@ public:
+       case D3D12_INDIRECT_ARGUMENT_TYPE_DISPATCH: {
+         source << "if (command_data.statistics) command_data.statistics[i] = ulong(arg.dispatch.x) * arg.dispatch.y * "
+                   "arg.dispatch.z * command_data.tgsize.x * command_data.tgsize.y * command_data.tgsize.z;\n";
+-        source << "if (command_data.dispatches) command_data.dispatches[i] = arg.dispatch;\n"
+-                  "else {\n"
++        source << "if (command_data.dispatches) command_data.dispatches[i] = arg.dispatch;\n";
++        // lab (MULLION_D3D12_GPU_PARTS): the queue's parts of a lock pipeline's dispatch, split here along the longest
++        // axis into slabs of at most parts_at_once threadgroups (the last slab takes the rest past `parts`), each
++        // waiting for the one before, as the queue's own parts do
++        source << "else if (command_data.parts) {\n"
++                  "uint3 g = uint3(arg.dispatch);\n"
++                  "uint K = command_data.parts;\n"
++                  "uint axis = (g.y > g.x && g.y >= g.z) ? 1 : (g.z > g.x && g.z > g.y) ? 2 : 0;\n"
++                  "uint dim = g[axis];\n"
++                  "ulong other = dim ? ulong(g.x) * g.y * g.z / dim : 0;\n"
++                  "uint t = other ? uint(clamp(ulong(command_data.parts_at_once) / other, ulong(1), ulong(dim))) : 1;\n"
++                  "uint need = (dim && other) ? (dim + t - 1) / t : 0;\n"
++                  "if (need > K) { t = (dim + K - 1) / K; need = (dim + t - 1) / t; }\n"
++                  "for (uint k = 0; k < K; k++) {\n"
++                  "compute_command cmd(command_data.cmd_buf, i * K + k);\n"
++                  "if (k >= need) { cmd.reset(); continue; }\n"
++                  "uint3 o = uint3(0); o[axis] = k * t;\n"
++                  "uint3 s = g; s[axis] = min(t, dim - k * t);\n";
++        if (UpdateRootArguments) {
++          set("cmd", "kernel", KernelBufferBindCount, "rootsig_qwords", SM50_BINDING_INDEX_ROOT_ARGUMENTS);
++          set("cmd", "kernel", KernelBufferBindCount, "command_data.static_samplers", SM50_BINDING_INDEX_STATIC_SAMPLERS);
++        }
++        source << "cmd.set_stage_in_region(o, s);\n"
++                  "cmd.concurrent_dispatch_threadgroups(s, command_data.tgsize);\n"
++                  "cmd.set_barrier();\n"
++                  "}\n"
++                  "}\n";
++        source << "else {\n"
+                   "compute_command cmd(command_data.cmd_buf, i);\n";
+         if (UpdateRootArguments) {
+           set("cmd", "kernel", KernelBufferBindCount, "rootsig_qwords", SM50_BINDING_INDEX_ROOT_ARGUMENTS);
+diff --git a/src/d3d12/d3d12_device.cpp b/src/d3d12/d3d12_device.cpp
+index fa525c9..dbb7667 100644
+--- a/src/d3d12/d3d12_device.cpp
++++ b/src/d3d12/d3d12_device.cpp
+@@ -390,7 +390,14 @@ public:
+     // is word 0, and after them the flag of an atomic that gave up waiting
+     // before them, where every shader finds it, the header of the structure of nothing
+     // (SM50_NULL_ACCELERATION_STRUCTURE_HEADER_SIZE)
+-    auto locks = std::bit_ceil(total_lanes_);
++    // mullion-local-atomic64-locktable: lanes of different words that hash to one lock wait for each other; a
++    // visibility buffer of a million texels on as many locks as lanes collides on most writes. 64 locks a lane by
++    // default (1 MB at 4096 lanes); MULLION_ATOMIC64_LOCKS gives the count (rounded up to a power of two)
++    static const uint64_t given_locks = strtoull(env::getEnvVar("MULLION_ATOMIC64_LOCKS").c_str(), nullptr, 10);
++    auto locks = std::bit_ceil(
++        given_locks ? std::clamp<uint64_t>(given_locks, 64, 1ull << 24) : uint64_t(total_lanes_) * 64
++    );
++    WARN("atomic64 lock table: ", locks, " locks");
+     WMTBufferInfo locks_info{
+         sizeof(AccelerationStructureHeader) + sizeof(uint32_t) * (locks + 2), WMTResourceStorageModeShared
+     };
+@@ -475,8 +482,15 @@ public:
+   GroupsAtOnce(WMT::ComputePipelineState pipeline, uint64_t threads, bool kept) {
+     // MULLION_D3D12_THREADS_AT_ONCE gives the threads, for a test or to tell what a part's size does
+     static const uint64_t given = strtoull(env::getEnvVar("MULLION_D3D12_THREADS_AT_ONCE").c_str(), nullptr, 10);
++    // mullion-local-dispatch-parts (lab, Dragon's Dogma 2, 2026-11-09): a pipeline that takes 64-bit atomic locks
++    // (!kept) ran in parts of total_lanes_ threads (4096 on M1 Max), each its own dispatch behind a barrier, which left
++    // the GPU mostly idle: DD2's visibility rasterizer 054f6c09 took ~half of every frame. Parts of 1048576 threads
++    // passed d3d12_atomic64_pixels, d3d12_atomic64, d3d12_visibility and a DD2-shaped benchmark (12.6x faster) and
++    // DD2 itself (GPU 40 -> 21.5 ms a frame); MULLION_D3D12_LOCK_THREADS_AT_ONCE=0 restores total_lanes_
++    static const auto lock_env = env::getEnvVar("MULLION_D3D12_LOCK_THREADS_AT_ONCE");
++    static const uint64_t lock_threads = lock_env.empty() ? uint64_t(1) << 20 : strtoull(lock_env.c_str(), nullptr, 10);
+     if (given || !kept)
+-      return std::max<uint64_t>((given ? given : total_lanes_) / threads, 1);
++      return std::max<uint64_t>((given ? given : (lock_threads ? lock_threads : total_lanes_)) / threads, 1);
+     // a core keeps a threadgroup of the most threads the device takes in one, whose barriers need them all at once, so
+     // as many of these groups as fit in those threads (not the pipeline's own most: the converter declares it as its
+     // group's size), and in the core's threadgroup memory where that is fixed: dynamic caching (Apple9 on) gives
+@@ -505,6 +519,10 @@ public:
+   obj_handle_t
+   PipelineArchive() override {
+     std::call_once(archive_opened_, [this] {
++      // LOCAL (lab, 2026-11-06): off unless MULLION_PIPELINE_ARCHIVE=1. Dragon's Dogma 2 hung with every pipeline
++      // thread waiting in -[_MTLBinaryArchive getBinaryDataForKey:] (dispatch queue owner gone) on M1 Max, macOS 27.2
++      if (env::getEnvVar("MULLION_PIPELINE_ARCHIVE") != "1")
++        return;
+       auto directory = ShaderCacheDirectory();
+       if (directory.empty())
+         return;
+diff --git a/src/winemetal/unix/cache.c b/src/winemetal/unix/cache.c
+index 7590960..27a25b3 100644
+--- a/src/winemetal/unix/cache.c
++++ b/src/winemetal/unix/cache.c
+@@ -224,6 +224,10 @@ _CacheReader_get(void *obj) {
+   const char *hoist = getenv("MULLION_AIRCONV_HOIST_LOADS");
+   if (hoist)
+     [key appendBytes:hoist length:strlen(hoist)];
++  /* mullion-local-atomic64-umax: the 64-bit max's form is part of the converted shader */
++  const char *umax = getenv("MULLION_ATOMIC64_UMAX");
++  if (umax)
++    [key appendBytes:umax length:strlen(umax)];
+   CacheReader *reader = (CacheReader *)params->cache;
+   params->ret_data = (obj_handle_t)[reader get:key];
+   [key release];
+@@ -251,6 +255,10 @@ _CacheWriter_set(void *obj) {
+   const char *hoist = getenv("MULLION_AIRCONV_HOIST_LOADS");
+   if (hoist)
+     [key appendBytes:hoist length:strlen(hoist)];
++  /* mullion-local-atomic64-umax: the 64-bit max's form is part of the converted shader */
++  const char *umax = getenv("MULLION_ATOMIC64_UMAX");
++  if (umax)
++    [key appendBytes:umax length:strlen(umax)];
+   CacheWriter *writer = (CacheWriter *)params->cache;
+   [writer set:key value:(dispatch_data_t)params->value_data];
+   [key release];
+diff --git a/src/winemetal/winemetal_thunks.c b/src/winemetal/winemetal_thunks.c
+index 37996b8..88a543e 100644
+--- a/src/winemetal/winemetal_thunks.c
++++ b/src/winemetal/winemetal_thunks.c
+@@ -9,7 +9,18 @@
+ #include "assert.h"
+ #include "string.h"
+ 
+-#ifdef NDEBUG
++#if defined(NDEBUG) && !defined(MULLION_NATIVE)
++// LOCAL (lab, 2026-11-07): a fault inside a unix call (Metal code) makes Wine's handle_syscall_fault return the
++// exception code from the syscall and drop the unix frames, so a dispatch_sync it was inside never unlocks its queue.
++// Release builds ignored that status; log each one to /tmp/mullion-unixcall-faults.log (call number, status, thread)
++void wmt_unix_call_failed(unsigned int code, NTSTATUS status);
++#define UNIX_CALL(code, params)                                                                                        \
++  {                                                                                                                    \
++    NTSTATUS status_ = WINE_UNIX_CALL(code, params);                                                                   \
++    if (status_)                                                                                                       \
++      wmt_unix_call_failed((code), status_);                                                                           \
++  }
++#elif defined(NDEBUG)
+ #define UNIX_CALL(code, params) WINE_UNIX_CALL(code, params)
+ #else
+ #define UNIX_CALL(code, params)                                                                                        \
+@@ -26,6 +37,34 @@
+ #include "winnls.h"
+ #include <intrin.h>
+ 
++static void
++wmt_hex(char **p, unsigned long long v, int digits) {
++  for (int i = digits - 1; i >= 0; i--)
++    *(*p)++ = "0123456789abcdef"[(v >> (i * 4)) & 15];
++}
++
++void
++wmt_unix_call_failed(unsigned int code, NTSTATUS status) {
++  char line[96], *p = line;
++  const char *t = "unix call ";
++  while (*t) *p++ = *t++;
++  wmt_hex(&p, code, 4);
++  t = " status ";
++  while (*t) *p++ = *t++;
++  wmt_hex(&p, (unsigned long)status, 8);
++  t = " tid ";
++  while (*t) *p++ = *t++;
++  wmt_hex(&p, GetCurrentThreadId(), 8);
++  *p++ = '\n';
++  HANDLE file = CreateFileA("Z:\\tmp\\mullion-unixcall-faults.log", FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE,
++                            NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
++  if (file != INVALID_HANDLE_VALUE) {
++    DWORD written;
++    WriteFile(file, line, (DWORD)(p - line), &written, NULL);
++    CloseHandle(file);
++  }
++}
++
+ int wmt_diag_calls;
+ static struct WMTDiagCall diag_calls[WMTUnixCallCount];
+ 
+diff --git a/tests/d3d12/d3d12_atomic64_parts.cpp b/tests/d3d12/d3d12_atomic64_parts.cpp
+index a15c3cf..b324af6 100644
+--- a/tests/d3d12/d3d12_atomic64_parts.cpp
++++ b/tests/d3d12/d3d12_atomic64_parts.cpp
+@@ -267,7 +267,11 @@ main(int argc, char **argv) {
+             const bool runs = mode != EqualSkip && mode != NotEqualSkip && mode != CountZero &&
+                               mode != IndirectEqualSkip && mode != IndirectNotEqualSkip && mode != NoCommands;
+             const UINT draws = mode == TwoCommands ? maximum : 1, executed = runs ? draws * count : 0;
+-            if (locks) {
++            // lab: with MULLION_D3D12_GPU_PARTS the resolver writes an indirect command's parts on the GPU, which
++            // this probe of the CPU's encoding cannot see
++            static const bool gpu_parts = [] { char v[16]; DWORD n = GetEnvironmentVariableA("MULLION_D3D12_GPU_PARTS", v, sizeof(v)); return !n || strcmp(v, "0"); }();
++            if (locks && gpu_parts && mode >= Indirect && mode != NoCommands) {
++            } else if (locks) {
+               expect(part_groups == (runs ? draws * groups : 0), "%llu groups in parts, want %u", part_groups,
+                      runs ? draws * groups : 0);
+               expect(largest_part <= boundary, "part of %llu groups exceeds %u", largest_part, boundary);
+diff --git a/tests/d3d12/meson.build b/tests/d3d12/meson.build
+index b242b29..92d2fbc 100644
+--- a/tests/d3d12/meson.build
++++ b/tests/d3d12/meson.build
+@@ -41,7 +41,7 @@ exe = executable('d3d12_xrbias', ['d3d12_xrbias.cpp'], dependencies: d3d12_test_
+ foreach front_end : ['dxil', 'dxbc']
+   test('d3d12_xrbias_' + front_end, exe, args: [ front_end ], suite: 'window', timeout: 600)
+ endforeach
+-foreach t : [['d3d12_sdk_configuration', []], ['d3d12_metal4_passes', []], ['d3d12_atomic64_forms', [], ['dxil']], ['d3d12_blending', []], ['d3d12_cull_mesh', []], ['d3d12_cull_distance', []], ['d3d12_block_values', []], ['d3d12_buffer_description', []], ['d3d12_placement', []], ['d3d12_buffer_regions', []], ['d3d12_buffer_stores', [], ['dxil']], ['d3d12_depth_copy', []], ['d3d12_depth_formats', []], ['d3d12_depth_stencil', []], ['d3d12_descriptor_ranges', []], ['d3d12_device_removal', []], ['d3d12_dxbc_arithmetic', [], ['dxbc']], ['d3d12_dxbc_calls', [], ['dxbc']], ['d3d12_footprints', []], ['d3d12_format_blend', []], ['d3d12_format_cpu', []], ['d3d12_format_logic', []], ['d3d12_format_msaa', []], ['d3d12_format_values', []], ['d3d12_format_vertices', []], ['d3d12_gather', []], ['d3d12_ia_patches', []], ['d3d12_indirect_roots', []], ['d3d12_indirect_state', []], ['d3d12_isnormal', [], ['dxil']], ['d3d12_logic', []], ['d3d12_objects', []], ['d3d12_om_order', []], ['d3d12_packed', [], ['dxil']], ['d3d12_raster', []], ['d3d12_raster_bias', []], ['d3d12_raster_samples', []], ['d3d12_residency_api', []], ['d3d12_resource_map', []], ['d3d12_root_constants', []], ['d3d12_root_limits', []], ['d3d12_root_ranges', []], ['d3d12_sample_mask', []], ['d3d12_sample_positions', []], ['d3d12_shader_groups', []], ['d3d12_streamout_indirect', []], ['d3d12_swapchain_rendering', ['window']], ['d3d12_vertex_formats', []], ['d3d12_wave_helpers', [], ['dxil']], ['d3d12_wave_size', [], ['dxil']], ['d3d12_wave_types', [], ['dxil']], ['d3d12_sm67', [], ['dxil']], ['d3d12_conservative', []], ['d3d12_conservative_hull', []], ['d3d12_pipeline_formats', []], ['d3d12_pipeline_acceptance', []], ['d3d12_query_validation', []], ['d3d12_geometry_oversize', []], ['d3d12_startup', []], ['d3d12_sampler_slots', []], ['d3d12_sampler_anisotropy', []], ['d3d12_anisotropy_bias', []], ['d3d12_groupsync', []], ['d3d12_custom_readback', []], ['d3d12_frac', []], ['d3d12_pixel_math', []], ['d3d12_atomic64_parts', [], ['dxil']], ['d3d12_view_types', []], ['d3d12_indirect_many', []], ['d3d12_commandlist8', []], ['d3d12_queued_present', []], ['d3d12_statistics_heap', []], ['d3d12_shader_flags', []], ['d3d12_atomic64_fallback', [], ['dxil']], ['d3d12_atomic64_split', [], ['dxil']], ['d3d12_late', []], ['d3d12_minmax', []], ['d3d12_wave_float', [], ['dxil']], ['d3d12_fmad', []], ['d3d12_rgb32', []], ['d3d12_clear_rectangles', []], ['d3d12_clear_values', []], ['d3d12_clear_uav_bits', [], ['dxil']], ['d3d12_clear_folds', []], ['d3d12_copy_runs', [], ['dxil']], ['d3d12_double_ops', []], ['d3d12_view_threads', []], ['d3d12_alias_submissions', []], ['d3d12_view_instance_mask', []], ['d3d12_uav_casts', []], ['d3d12_attachments', []], ['d3d12_copy_formats', []], ['d3d12_destruction', []], ['d3d12_heap_import', []], ['d3d12_library', []], ['d3d12_ray_exports', [], ['dxil']], ['d3d12_root_versions', []], ['d3d12_sparse_remap', []], ['d3d12_psout', []], ['d3d12_shared_fence', []], ['d3d12_fence_release', []], ['d3d12_resource_interfaces', []], ['d3d12_planar', []], ['d3d12_feature_queries', []], ['d3d12_embedded', []], ['d3d12_stream_defaults', []], ['d3d12_cbuffer_layout', []], ['d3d12_rov_root', []], ['d3d12_integer_blending', []], ['d3d12_state_validation', [], ['dxil']], ['d3d12_swapchain_refs', []], ['d3d12_swapchain_creation', []], ['d3d12_sample_residency', []], ['d3d12_denorm', []], ['d3d12_recording_failure', []], ['d3d12_validation', []], ['d3d12_swapchain_fullscreen', ['window']], ['d3d12_buffer_loads', []], ['d3d12_profile', ['timing']], ['d3d12_shadercache', []], ['d3d12_pipeline_times', []], ['d3d12_sampling', []], ['d3d12_compute', []], ['d3d12_dispatch_order', []], ['d3d12_resources', []], ['d3d12_math', []], ['d3d12_msaa', []], ['d3d12_features', []], ['d3d12_obligations', []], ['d3d12_sizes', []], ['d3d12_queues', []], ['d3d12_submission', []], ['d3d12_persistent', []], ['d3d12_residency', []], ['d3d12_together', []], ['d3d12_together_size', []], ['d3d12_fetch', []], ['d3d12_parts', []], ['d3d12_corpus', []], ['d3d12_operations', []], ['d3d12_precache', []], ['d3d12_garbled', []], ['d3d12_mipchain', []], ['d3d12_layers', []], ['d3d12_groupshared', []], ['d3d12_groupleader', []], ['d3d12_wavegroups', [], ['dxil']], ['d3d12_later', []], ['d3d12_indirect', []], ['d3d12_indirect_draw', []], ['d3d12_indirect_written', []], ['d3d12_indirect_frames', []], ['d3d12_steady', []], ['d3d12_released', []], ['d3d12_released_memory', []], ['d3d12_bounds', []], ['d3d12_instances', []], ['d3d12_atomic64_pixels', [], ['dxil']], ['d3d12_reads', []], ['d3d12_indirect_vertices', []], ['d3d12_barrier', []], ['d3d12_fences', []], ['d3d12_wave', [], ['dxil']], ['d3d12_heap', [], ['dxil']], ['d3d12_sm66', [], ['dxil']], ['d3d12_quads', [], ['dxil']], ['d3d12_half', [], ['dxil']], ['d3d12_levels', []], ['d3d12_viewports', []], ['d3d12_viewport_reach', []], ['d3d12_texel_reach', []], ['d3d12_rectangles_many', []], ['d3d12_queries', []], ['d3d12_pipeline_statistics', []], ['d3d12_occlusion_far', []], ['d3d12_occlusion_many', []], ['d3d12_occlusion_passes', []], ['d3d12_occlusion_replay', []], ['d3d12_frames', []], ['d3d12_indirect_start', []], ['d3d12_indirect_extras', []], ['d3d12_indirect_stride', []], ['d3d12_streamout_arguments', []], ['d3d12_recorded', []], ['d3d12_predication', []], ['d3d12_cached', []], ['d3d12_shared_shaders', []], ['d3d12_resolve', []], ['d3d12_tiled', []], ['d3d12_tiled3d', []], ['d3d12_bundle', []], ['d3d12_recording', []], ['d3d12_loader', []], ['d3d12_copytiles', []], ['d3d12_depthbounds', []], ['d3d12_depthbounds_samples', []], ['d3d12_pass_overlap', []], ['d3d12_list_overlap', []], ['d3d12_list_join', []], ['d3d12_vrs', []], ['d3d12_vrs_discard', []], ['d3d12_tilemap', []], ['d3d12_tile_unmap', []], ['d3d12_border', []], ['d3d12_border_pipelines', []], ['d3d12_sampler_pipelines', []], ['d3d12_tessellation', []], ['d3d12_patches', []], ['d3d12_tessellator', []], ['d3d12_tessellation_payload', []], ['d3d12_atomic64', [], ['dxil']], ['d3d12_visibility', [], ['dxil']], ['d3d12_geometry', []], ['d3d12_streamout', []], ['d3d12_streamout_writes', []], ['d3d12_streamout_fixed', []], ['d3d12_assembly', []], ['d3d12_primitiveid', []], ['d3d12_draws', []], ['d3d12_copies', []], ['d3d12_wide', []], ['d3d12_mesh', [], ['dxil']], ['d3d12_meshout', [], ['dxil']], ['d3d12_mesh_groups', [], ['dxil']], ['d3d12_varyings', []], ['d3d12_feedback', [], ['dxil']], ['d3d12_feedback_lanes', [], ['dxil']], ['d3d12_rayquery', [], ['dxil']], ['d3d12_raytracing', [], ['dxil']], ['d3d12_ray_generation', [], ['dxil']], ['d3d12_ray_shader_kinds', [], ['dxil']], ['d3d12_present', ['window']], ['d3d12_video', ['window']], ['d3d12_presented', ['window']], ['d3d12_swapchain', ['window']], ['d3d12_child', ['window']], ['d3d12_ps_writes', []], ['d3d12_minmax_filters', []], ['d3d12_load_order', []], ['d3d12_ray_local_only', [], ['dxil']], ['d3d12_integer_division', []], ['d3d12_barrier_arrays', []], ['d3d12_tiling_untiled', [], ['dxil']], ['d3d12_target_array_rest', [], ['dxil']], ['d3d12_refused_views', []], ['d3d12_heap_out_of_memory', [], ['dxil']], ['d3d12_placed_heap_released', []], ['d3d12_dsv_unknown_format', []], ['d3d12_device_singleton', []], ['d3d12_sample_mask_depth', []], ['d3d12_coverage_blend', []], ['d3d12_vertex_buffer_slots', []], ['d3d12_geometry_limit', []], ['d3d12_sampler_table_lod', []], ['d3d12_sample_branch_merge', []], ['d3d12_clear_arguments', []], ['d3d12_markers', []], ['d3d12_completion', []], ['d3d12_completion_buffers', []], ['d3d12_indirect_allocators', []], ['d3d12_alias_enhanced', []], ['d3d12_alias_chain', []], ['d3d12_shared_fence_value', []], ['d3d12_shared_fence_waits', []], ['d3d12_shared_fence_teardown', []], ['d3d12_sample_compare_1d', []], ['d3d12_fence_event_handles', []], ['d3d12_float_atomics', [], ['dxil']], ['d3d12_viewport_index', []], ['d3d12_depthbounds_queries', []], ['d3d12_streamout_reset', []], ['d3d12_view_kinds', [], ['dxbc']], ['d3d12_raytracing_off', []], ['d3d12_pipeline_sharing', []]]
++foreach t : [['d3d12_sdk_configuration', []], ['d3d12_metal4_passes', []], ['d3d12_atomic64_forms', [], ['dxil']], ['d3d12_blending', []], ['d3d12_cull_mesh', []], ['d3d12_cull_distance', []], ['d3d12_block_values', []], ['d3d12_buffer_description', []], ['d3d12_placement', []], ['d3d12_buffer_regions', []], ['d3d12_buffer_stores', [], ['dxil']], ['d3d12_depth_copy', []], ['d3d12_depth_formats', []], ['d3d12_depth_stencil', []], ['d3d12_descriptor_ranges', []], ['d3d12_device_removal', []], ['d3d12_dxbc_arithmetic', [], ['dxbc']], ['d3d12_dxbc_calls', [], ['dxbc']], ['d3d12_footprints', []], ['d3d12_format_blend', []], ['d3d12_format_cpu', []], ['d3d12_format_logic', []], ['d3d12_format_msaa', []], ['d3d12_format_values', []], ['d3d12_format_vertices', []], ['d3d12_gather', []], ['d3d12_ia_patches', []], ['d3d12_indirect_roots', []], ['d3d12_indirect_state', []], ['d3d12_isnormal', [], ['dxil']], ['d3d12_logic', []], ['d3d12_objects', []], ['d3d12_om_order', []], ['d3d12_packed', [], ['dxil']], ['d3d12_raster', []], ['d3d12_raster_bias', []], ['d3d12_raster_samples', []], ['d3d12_residency_api', []], ['d3d12_resource_map', []], ['d3d12_root_constants', []], ['d3d12_root_limits', []], ['d3d12_root_ranges', []], ['d3d12_sample_mask', []], ['d3d12_sample_positions', []], ['d3d12_shader_groups', []], ['d3d12_streamout_indirect', []], ['d3d12_swapchain_rendering', ['window']], ['d3d12_vertex_formats', []], ['d3d12_wave_helpers', [], ['dxil']], ['d3d12_wave_size', [], ['dxil']], ['d3d12_wave_types', [], ['dxil']], ['d3d12_sm67', [], ['dxil']], ['d3d12_conservative', []], ['d3d12_conservative_hull', []], ['d3d12_pipeline_formats', []], ['d3d12_pipeline_acceptance', []], ['d3d12_query_validation', []], ['d3d12_geometry_oversize', []], ['d3d12_startup', []], ['d3d12_sampler_slots', []], ['d3d12_sampler_anisotropy', []], ['d3d12_anisotropy_bias', []], ['d3d12_groupsync', []], ['d3d12_custom_readback', []], ['d3d12_frac', []], ['d3d12_pixel_math', []], ['d3d12_atomic64_parts', [], ['dxil']], ['d3d12_view_types', []], ['d3d12_indirect_many', []], ['d3d12_commandlist8', []], ['d3d12_queued_present', []], ['d3d12_statistics_heap', []], ['d3d12_shader_flags', []], ['d3d12_atomic64_fallback', [], ['dxil']], ['d3d12_atomic64_split', [], ['dxil']], ['d3d12_late', []], ['d3d12_minmax', []], ['d3d12_wave_float', [], ['dxil']], ['d3d12_fmad', []], ['d3d12_rgb32', []], ['d3d12_clear_rectangles', []], ['d3d12_clear_values', []], ['d3d12_clear_uav_bits', [], ['dxil']], ['d3d12_clear_folds', []], ['d3d12_copy_runs', [], ['dxil']], ['d3d12_double_ops', []], ['d3d12_view_threads', []], ['d3d12_alias_submissions', []], ['d3d12_view_instance_mask', []], ['d3d12_uav_casts', []], ['d3d12_attachments', []], ['d3d12_copy_formats', []], ['d3d12_destruction', []], ['d3d12_heap_import', []], ['d3d12_library', []], ['d3d12_ray_exports', [], ['dxil']], ['d3d12_root_versions', []], ['d3d12_sparse_remap', []], ['d3d12_psout', []], ['d3d12_shared_fence', []], ['d3d12_fence_release', []], ['d3d12_resource_interfaces', []], ['d3d12_planar', []], ['d3d12_feature_queries', []], ['d3d12_embedded', []], ['d3d12_stream_defaults', []], ['d3d12_cbuffer_layout', []], ['d3d12_rov_root', []], ['d3d12_integer_blending', []], ['d3d12_state_validation', [], ['dxil']], ['d3d12_swapchain_refs', []], ['d3d12_swapchain_creation', []], ['d3d12_sample_residency', []], ['d3d12_denorm', []], ['d3d12_recording_failure', []], ['d3d12_validation', []], ['d3d12_swapchain_fullscreen', ['window']], ['d3d12_buffer_loads', []], ['d3d12_profile', ['timing']], ['d3d12_shadercache', []], ['d3d12_pipeline_times', []], ['d3d12_sampling', []], ['d3d12_compute', []], ['d3d12_dispatch_order', []], ['d3d12_resources', []], ['d3d12_math', []], ['d3d12_msaa', []], ['d3d12_features', []], ['d3d12_obligations', []], ['d3d12_sizes', []], ['d3d12_queues', []], ['d3d12_submission', []], ['d3d12_persistent', []], ['d3d12_residency', []], ['d3d12_together', []], ['d3d12_together_size', []], ['d3d12_fetch', []], ['d3d12_parts', []], ['d3d12_corpus', []], ['d3d12_operations', []], ['d3d12_precache', []], ['d3d12_garbled', []], ['d3d12_mipchain', []], ['d3d12_layers', []], ['d3d12_groupshared', []], ['d3d12_groupleader', []], ['d3d12_wavegroups', [], ['dxil']], ['d3d12_later', []], ['d3d12_indirect', []], ['d3d12_indirect_draw', []], ['d3d12_indirect_written', []], ['d3d12_indirect_frames', []], ['d3d12_steady', []], ['d3d12_released', []], ['d3d12_released_memory', []], ['d3d12_bounds', []], ['d3d12_instances', []], ['d3d12_atomic64_pixels', [], ['dxil']], ['d3d12_reads', []], ['d3d12_indirect_vertices', []], ['d3d12_barrier', []], ['d3d12_fences', []], ['d3d12_wave', [], ['dxil']], ['d3d12_heap', [], ['dxil']], ['d3d12_sm66', [], ['dxil']], ['d3d12_quads', [], ['dxil']], ['d3d12_half', [], ['dxil']], ['d3d12_levels', []], ['d3d12_viewports', []], ['d3d12_viewport_reach', []], ['d3d12_texel_reach', []], ['d3d12_rectangles_many', []], ['d3d12_queries', []], ['d3d12_pipeline_statistics', []], ['d3d12_occlusion_far', []], ['d3d12_occlusion_many', []], ['d3d12_occlusion_passes', []], ['d3d12_occlusion_replay', []], ['d3d12_frames', []], ['d3d12_indirect_start', []], ['d3d12_indirect_extras', []], ['d3d12_indirect_stride', []], ['d3d12_streamout_arguments', []], ['d3d12_recorded', []], ['d3d12_predication', []], ['d3d12_cached', []], ['d3d12_shared_shaders', []], ['d3d12_resolve', []], ['d3d12_tiled', []], ['d3d12_tiled3d', []], ['d3d12_bundle', []], ['d3d12_recording', []], ['d3d12_loader', []], ['d3d12_copytiles', []], ['d3d12_depthbounds', []], ['d3d12_depthbounds_samples', []], ['d3d12_pass_overlap', []], ['d3d12_list_overlap', []], ['d3d12_list_join', []], ['d3d12_vrs', []], ['d3d12_vrs_discard', []], ['d3d12_tilemap', []], ['d3d12_tile_unmap', []], ['d3d12_border', []], ['d3d12_border_pipelines', []], ['d3d12_sampler_pipelines', []], ['d3d12_tessellation', []], ['d3d12_patches', []], ['d3d12_tessellator', []], ['d3d12_tessellation_payload', []], ['d3d12_atomic64', [], ['dxil']], ['d3d12_visibility', [], ['dxil']], ['d3d12_vbraster', [], ['dxil']], ['d3d12_geometry', []], ['d3d12_streamout', []], ['d3d12_streamout_writes', []], ['d3d12_streamout_fixed', []], ['d3d12_assembly', []], ['d3d12_primitiveid', []], ['d3d12_draws', []], ['d3d12_copies', []], ['d3d12_wide', []], ['d3d12_mesh', [], ['dxil']], ['d3d12_meshout', [], ['dxil']], ['d3d12_mesh_groups', [], ['dxil']], ['d3d12_varyings', []], ['d3d12_feedback', [], ['dxil']], ['d3d12_feedback_lanes', [], ['dxil']], ['d3d12_rayquery', [], ['dxil']], ['d3d12_raytracing', [], ['dxil']], ['d3d12_ray_generation', [], ['dxil']], ['d3d12_ray_shader_kinds', [], ['dxil']], ['d3d12_present', ['window']], ['d3d12_video', ['window']], ['d3d12_presented', ['window']], ['d3d12_swapchain', ['window']], ['d3d12_child', ['window']], ['d3d12_ps_writes', []], ['d3d12_minmax_filters', []], ['d3d12_load_order', []], ['d3d12_ray_local_only', [], ['dxil']], ['d3d12_integer_division', []], ['d3d12_barrier_arrays', []], ['d3d12_tiling_untiled', [], ['dxil']], ['d3d12_target_array_rest', [], ['dxil']], ['d3d12_refused_views', []], ['d3d12_heap_out_of_memory', [], ['dxil']], ['d3d12_placed_heap_released', []], ['d3d12_dsv_unknown_format', []], ['d3d12_device_singleton', []], ['d3d12_sample_mask_depth', []], ['d3d12_coverage_blend', []], ['d3d12_vertex_buffer_slots', []], ['d3d12_geometry_limit', []], ['d3d12_sampler_table_lod', []], ['d3d12_sample_branch_merge', []], ['d3d12_clear_arguments', []], ['d3d12_markers', []], ['d3d12_completion', []], ['d3d12_completion_buffers', []], ['d3d12_indirect_allocators', []], ['d3d12_alias_enhanced', []], ['d3d12_alias_chain', []], ['d3d12_shared_fence_value', []], ['d3d12_shared_fence_waits', []], ['d3d12_shared_fence_teardown', []], ['d3d12_sample_compare_1d', []], ['d3d12_fence_event_handles', []], ['d3d12_float_atomics', [], ['dxil']], ['d3d12_viewport_index', []], ['d3d12_depthbounds_queries', []], ['d3d12_streamout_reset', []], ['d3d12_view_kinds', [], ['dxbc']], ['d3d12_raytracing_off', []], ['d3d12_pipeline_sharing', []]]
+   exe = executable(t[0], [t[0] + '.cpp'] + d3d12_test_sources.get(t[0], []), dependencies: d3d12_test_deps +
+                    (t[0] in ['d3d12_swapchain_fullscreen', 'd3d12_shared_fence', 'd3d12_shared_fence_teardown'] ? [cpp.find_library('d3d11')] : []))
+   foreach front_end : t.get(2, ['dxil', 'dxbc'])

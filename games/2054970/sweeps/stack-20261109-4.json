@@ -1,0 +1,12 @@
+{
+ "window_s": 120, "run_s": 900, "scene_timeout_s": 600, "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {"name": "base", "env": {}},
+  {"name": "stack-all", "env": {"DXMT_CONFIG": "dxgi.customVendorId = 10de;dxgi.customDeviceId = 2684;dxmt.shaderMetalVersion = 320;d3d11.ignoreMapFlagNoWait = True;d3d11.sampleNaNToZero = True;d3d11.defuseFma = True;dxgi.forceSDR = True;dxgi.handleAltTab = True"}},
+  {"name": "half-a", "env": {"DXMT_CONFIG": "dxmt.shaderMetalVersion = 320;d3d11.ignoreMapFlagNoWait = True;d3d11.sampleNaNToZero = True;d3d11.defuseFma = True"}},
+  {"name": "half-b", "env": {"DXMT_CONFIG": "dxgi.customVendorId = 10de;dxgi.customDeviceId = 2684;dxgi.forceSDR = True;dxgi.handleAltTab = True"}}
+ ],
+ "source": "GAME-RESEARCH items 3-8,11 (dxmt.conf keys verified present in ~/src/dxmt-omnitroid/dxmt/dxmt.conf + config.cpp; applied via DXMT_CONFIG env, DXVK-style). Excluded: 1 (frame cap masks fps vs benchmark), 2 (default 64 = no-op; lower cap changes fidelity), 9 (DXMT_FRAME_RATE not in DXMT source), 10 (validation layers slow runs), 12 (unrelated). Caveat: d3d11.* keys only matter if DD2 renders via DXMT D3D11, not the D3D12 path."
+}

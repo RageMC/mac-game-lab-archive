@@ -1,0 +1,6 @@
+# 2026-10-30 finds
+- NotProton #264 Deadlock (closed): root cause = game picked its Vulkan path, shader compilation failed. Fix: delete game prefix, launch with forced D3DMetal (not DXMT-black-screen path first time); afterwards DXMT also works. Confirmed on M1 Max. Lesson: stale prefix + wrong backend choice can persist; clearing prefix is the first step.
+- NotProton #270 Lara Croft GoL: fixed by commit 1a1f9fc (tiny); apply by deleting prefix and Verify File Integrity. Included in later builds.
+- Coderx64/wine-macos-crossprocess-iosurface: winemac prints "fixme:wgl:macdrv_surface_create DC for window of other process: not implemented"; CEF launchers (window in one process, GPU process in another) show a black/transparent window. Patch shares a global IOSurface via /tmp/.wine-iosurface-<hash>/<hwnd>, enable WINE_CROSSPROCESS_IOSURFACE=1. Tested only Intel/Wine 11.0. Candidate fix for black launcher windows (Steam/Epic webviews) – unverified on arm64.
+- GameHub-MacOS-Game-Fixes #1: Witcher 3 DX12 on M4/macOS 27.2 hangs windowless (Cocoa loop + D3DMetalWineThread waiting) – same family as Cmd+Tab/no-window cases.
+- cities-skylines-2-macos #13: one-frame black flash on live resize = child layer composited pre-first-drawable; architectural, mitigation only (class background brush).

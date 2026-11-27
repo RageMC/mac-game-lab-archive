@@ -1,0 +1,8 @@
+# macOS 27: Wine loses TLS (gnutls) unless DYLD_LIBRARY_PATH is set (found 2026-10-29)
+- Symptom: `err:winediag:gnutls_process_attach failed to load libgnutls`, no schannel; Battle.net Setup fails BLZBNTBTS0000004A; launchers/online games using TLS may fail.
+- Cause (D4Mac#22, M4 Pro, macOS 27.0): wrapper sets only DYLD_FALLBACK_LIBRARY_PATH; inside Wine dlopen of lib/external/libgnutls.30.dylib fails, but a plain test program succeeds. DYLD_LIBRARY_PATH=<lib/external> loads it. Fix = D4Mac PR #23.
+- Apply: if any launcher/bottle on this macOS 27 shows the winediag error, export DYLD_LIBRARY_PATH to the engine's lib/external. Untested on this M1 Max.
+- Related: Bridgeplay#1637 - quarantine xattr not cleared on engine/CX clone gives "library load disallowed by system policy"; check `xattr -dr com.apple.quarantine` on copied engines.
+- d9mt (jdrly/d9mt, D3D9->Metal 4 for Wine) #101: uninitialized DEFAULT-pool texture sampled before first write shows magenta; candidate fix is zero-init on creation (unverified).
+- highball-db: M1/macOS 27.0.1 + Sikarugir r28 D3DMetal+msync reports are easy per-game data (Steelrising 5/5).
+- Checked 2026-10-29 on this M1 Max, macOS 27.2 (Darwin 27.2.0), CrossOver Preview.app, bottle ms-base: `wine --bottle ms-base --debugmsg err+winediag,+loaddll rundll32 schannel.dll,foo` loads builtin schannel.dll with NO "failed to load libgnutls" error, with and without DYLD_LIBRARY_PATH. Not reproduced here, so no launcher change made. (Wrapper ignores plain WINEDEBUG env; use --debugmsg. CX libs: lib/x86_64 and lib/aarch64, no lib/external.) NotProton.app has no libgnutls inside; not tested.

@@ -1,0 +1,21 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "dxvk-shader-cache-path-dev-shm-localjit-",
+   "env": {
+    "DXVK_SHADER_CACHE_PATH": "/dev/shm/localjit_cache"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)",
+ "flow": "sweep-flow-menu.json"
+}

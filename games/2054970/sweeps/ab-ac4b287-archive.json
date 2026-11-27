@@ -1,0 +1,1 @@
+{"window_s": 120, "run_s": 2200, "scene_timeout_s": 1500, "rank_stage": "title", "base_launch": "CX_GRAPHICS_BACKEND=dxmt", "flow": "sweep-flow-menu.json", "variants": [{"name": "archive1", "env": {"MULLION_PIPELINE_ARCHIVE": "1"}}], "source": "A/B Mullion 78509d7 vs ac4b287, task 20261110-2000"}

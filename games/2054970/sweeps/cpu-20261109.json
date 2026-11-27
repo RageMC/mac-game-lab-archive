@@ -1,0 +1,9 @@
+{
+ "window_s": 120, "base_launch": "CX_GRAPHICS_BACKEND=dxmt", "flow": "sweep-flow-menu.json", "rank_stage": "title",
+ "scene_timeout_s": 600, "run_s": 900,
+ "variants": [
+  {"name": "base", "env": {}},
+  {"name": "msync", "env": {"WINEMSYNC": "1"}}
+ ],
+ "source": "deep dive 2026-11-09: after Mullion v102 DD2 is CPU-bound (frame 40 ms, GPU 21 ms); retest wine sync"
+}

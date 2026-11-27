@@ -1,0 +1,48 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-2",
+   "env": {
+    "MULLION_USE_DEFAULT_METAL_CACHE": "1",
+    "MULLION_METALFX_SPATIAL_SWAPCHAIN": "1"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "MULLION_USE_DEFAULT_METAL_CACHE": "1"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "MULLION_METALFX_SPATIAL_SWAPCHAIN": "1"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "mullion-use-default-metal-cache-1",
+   "env": {
+    "MULLION_USE_DEFAULT_METAL_CACHE": "1"
+   }
+  },
+  {
+   "name": "mullion-metalfx-spatial-swapchain-1",
+   "env": {
+    "MULLION_METALFX_SPATIAL_SWAPCHAIN": "1"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

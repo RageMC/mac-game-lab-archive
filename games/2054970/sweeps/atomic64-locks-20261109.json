@@ -1,0 +1,12 @@
+{
+ "window_s": 120,
+ "run_s": 1500,
+ "scene_timeout_s": 900,
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "rank_stage": "scene",
+ "variants": [
+  {"name": "base", "env": {}},
+  {"name": "locks-4096", "env": {}, "pre": ["launchctl setenv MULLION_ATOMIC64_LOCKS 4096"], "restore": "launchctl unsetenv MULLION_ATOMIC64_LOCKS"},
+  {"name": "locks-65536", "env": {}, "pre": ["launchctl setenv MULLION_ATOMIC64_LOCKS 65536"], "restore": "launchctl unsetenv MULLION_ATOMIC64_LOCKS"}
+ ]
+}

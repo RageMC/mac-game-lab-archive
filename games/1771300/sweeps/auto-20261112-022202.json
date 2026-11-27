@@ -1,0 +1,23 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-1",
+   "env": {
+    "WINEMSYNC_QLIMIT": "50"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "winemsync-qlimit-50",
+   "env": {
+    "WINEMSYNC_QLIMIT": "50"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

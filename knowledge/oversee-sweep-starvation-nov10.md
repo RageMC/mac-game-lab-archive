@@ -1,0 +1,7 @@
+# Oversee 2026-11-10 23:20: why DD2's next test never ran
+
+- Deep dive 13:50 ranked H2 (64-bit atomics cost, sweeps/atomics-gameplay-20261110.json, priority 2) as "QUEUED next", but no .queue file was ever written. Sweeps that ran instead (14:03-22:54): auto env stacks from research-to-sweep (MVK_*, DXMT_ENABLE_NVEXT, FEX_SERVERSOCKETPATH, MVK_CONFIG_USE_METAL_PRIVATE_API), the Mullion ac4b287 A/B, two creator-walk attempts (failed at 'start'/'lineup').
+- MVK_*/FEX_* do not occur in crossover-27.0.0.41073-mullion (grep -RlaF; checked 2026-11-10), only in the FEX runner; DD2 runs on notproton-mullion-rosetta-41073 (build file 27.0.0.41073-mullion, flavor rosetta). Results: all inside the ~2 fps noise (SWEEP-20261110-1934, -2010, -2032).
+- Mullion main after ac4b287: only #189 d3d12 view-range correctness (src: https://github.com/dttdrv/mullion/commits/main).
+- No published DD2 benchmark on Apple silicon/CrossOver found (src: https://codeweavers.com/compatibility/crossover/dragons-dogma-2). M1 (Apple7) has no 64-bit atomic min/max; Apple8+/Apple9 do (src: https://developer.apple.com/forums/thread/848400, https://developer.apple.com/metal/capabilities/, https://github.com/philipturner/ue5-nanite-macos/blob/main/AtomicsWorkaround).
+- Fixes: sweep .ran markers + worker auto-queue of priority matrices; per-game runner env check; lab retry deferral while a sweep is pending; research/triage file rotation.

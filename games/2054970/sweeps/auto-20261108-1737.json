@@ -1,0 +1,56 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-3",
+   "env": {
+    "DXVK_HUD": "compiler",
+    "DXVK_ASYNC": "1",
+    "MULLION_SHADER_CACHE": "0"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "DXVK_HUD": "compiler",
+    "DXVK_ASYNC": "1"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "MULLION_SHADER_CACHE": "0"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "dxvk-hud-compiler",
+   "env": {
+    "DXVK_HUD": "compiler"
+   }
+  },
+  {
+   "name": "dxvk-async-1",
+   "env": {
+    "DXVK_ASYNC": "1"
+   }
+  },
+  {
+   "name": "mullion-shader-cache-0",
+   "env": {
+    "MULLION_SHADER_CACHE": "0"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)",
+ "flow": "sweep-flow-menu.json"
+}

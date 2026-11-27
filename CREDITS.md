@@ -1,0 +1,1820 @@
+# Credits and sources
+
+## Projects this lab is built on
+Thank you to everyone behind these. This lab only combines and tests their work.
+- **Wine**: https://www.winehq.org (the Wine project and contributors)
+- **CrossOver**: https://www.codeweavers.com (CodeWeavers; their Wine work is upstreamed for everyone)
+- **Apple Game Porting Toolkit / D3DMetal**: https://developer.apple.com/games/game-porting-toolkit/ (Apple)
+- **DXMT**: https://github.com/3Shain/dxmt (3Shain and contributors)
+- **MoltenVK**: https://github.com/KhronosGroup/MoltenVK (Khronos Group and contributors)
+- **NotProton**: https://github.com/NotProtonNot/NotProton
+- **FEX-Emu**: https://github.com/FEX-Emu/FEX
+- **DXVK / vkd3d-proton**: https://github.com/doitsujin/dxvk, https://github.com/HansKristian-Work/vkd3d-proton
+- **Valve Steam / Proton**: https://github.com/ValveSoftware/Proton
+- **ProtonDB** (community reports): https://www.protondb.com
+- **LLM Wiki pattern** (knowledge/wiki design: raw sources / wiki / schema, ingest-query-lint, index.md + log.md): Andrej Karpathy, https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+- **Vault organisation** (properties instead of folders, templates, capture then consolidate): Steph Ango (kepano), https://stephango.com/vault
+- **MetaGPT** (fixed output document per agent role, SOPs): https://github.com/FoundationAgents/MetaGPT (FoundationAgents); **AFlow** (scoring workflow variants, ICLR 2025): https://arxiv.org/abs/2410.10762
+- **prompts.chat** (reusable prompt templates; reviewed, nothing adopted): https://github.com/f/prompts.chat
+- **freellmpool** (free LLM pool): https://github.com/0xzr/freellmpool and every keyless provider it routes to
+  (Pollinations, OVHcloud AI Endpoints, Kilo Gateway, LLM7, OpenCode Zen) and the open models they serve
+- **Ollama**: https://github.com/ollama/ollama; **AgentiLoop** (local agent CLI)
+- **Claude Code** by Anthropic: https://claude.com/claude-code (runs the lab's reasoning)
+- Every forum poster, Reddit user, GitHub issue author and blogger whose findings are linked below.
+
+## GitHub projects referenced (816)
+
+- [007hacky007/need-for-speed-4-macos-arm64](https://github.com/007hacky007/need-for-speed-4-macos-arm64)
+- [007hacky007/nfs-porsche-macos-arm64](https://github.com/007hacky007/nfs-porsche-macos-arm64)
+- [0xbiel/crossover-ffb](https://github.com/0xbiel/crossover-ffb)
+- [0ximu/deadlock-on-mac](https://github.com/0ximu/deadlock-on-mac)
+- [0xzcr/rawr-silicon](https://github.com/0xzcr/rawr-silicon)
+- [0xzr/freellmpool](https://github.com/0xzr/freellmpool) (6 links)
+- [1JRobertson/bedrock-mac](https://github.com/1JRobertson/bedrock-mac)
+- [2akouwu/reverify](https://github.com/2akouwu/reverify)
+- [3Shain/dxmt](https://github.com/3Shain/dxmt) (23 links)
+- [3Shain/wine](https://github.com/3Shain/wine)
+- [4kord/AACMac](https://github.com/4kord/AACMac)
+- [532771197god-ops/GPTKSU-UITRA](https://github.com/532771197god-ops/GPTKSU-UITRA)
+- [5wwhfzt2pj-cyber/Ferry](https://github.com/5wwhfzt2pj-cyber/Ferry)
+- [989xinye/Barrel](https://github.com/989xinye/Barrel)
+- [98przem/mist](https://github.com/98przem/mist)
+- [A113NWu/Humanaize2-Project](https://github.com/A113NWu/Humanaize2-Project)
+- [a8594755-maker/winsteam](https://github.com/a8594755-maker/winsteam)
+- [aaf2tbz/mullion](https://github.com/aaf2tbz/mullion)
+- [aaf2tbz/native-arm64-development-skills](https://github.com/aaf2tbz/native-arm64-development-skills)
+- [Aatricks/FrameLimiter](https://github.com/Aatricks/FrameLimiter)
+- [AbdelmoumenDeghbouche/wipeout_pc](https://github.com/AbdelmoumenDeghbouche/wipeout_pc)
+- [abdur169rahim/cod-mw4-sikarugir-compatibility](https://github.com/abdur169rahim/cod-mw4-sikarugir-compatibility)
+- [abduzeedo/mapc-engine](https://github.com/abduzeedo/mapc-engine) (5 links)
+- [abgitdev/TrailBridge-VR](https://github.com/abgitdev/TrailBridge-VR)
+- [activeing123/mcptoon](https://github.com/activeing123/mcptoon)
+- [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
+- [adevra/macOS-Dispres](https://github.com/adevra/macOS-Dispres)
+- [ADM1SH/Forza-Horizon-5-for-mac](https://github.com/ADM1SH/Forza-Horizon-5-for-mac)
+- [adrbn/bo2-mac](https://github.com/adrbn/bo2-mac)
+- [affaan-m/ECC](https://github.com/affaan-m/ECC)
+- [Ag3497120/VeRantyx](https://github.com/Ag3497120/VeRantyx)
+- [ahaan6118-rgb/FEX-for-mac](https://github.com/ahaan6118-rgb/FEX-for-mac)
+- [alamshafil/fexcore-darwin](https://github.com/alamshafil/fexcore-darwin)
+- [Albasha0x0/Corvus](https://github.com/Albasha0x0/Corvus)
+- [albvalort/proton-macos](https://github.com/albvalort/proton-macos)
+- [alex-stampede/GRFS-Recomp](https://github.com/alex-stampede/GRFS-Recomp)
+- [alex-stout/civ6-mac-updater](https://github.com/alex-stout/civ6-mac-updater)
+- [alexandreunitypro/MetalHorizon-FH6-Mac-Launcher](https://github.com/alexandreunitypro/MetalHorizon-FH6-Mac-Launcher)
+- [alexdremov/MoltenVK](https://github.com/alexdremov/MoltenVK)
+- [alexwinskii/steam-on-m1-wine](https://github.com/alexwinskii/steam-on-m1-wine)
+- [Alien4042x/USync](https://github.com/Alien4042x/USync)
+- [Alien4042x/WFDXCompat](https://github.com/Alien4042x/WFDXCompat)
+- [Alien4042x/WineForge](https://github.com/Alien4042x/WineForge) (2 links)
+- [alimicious/cellar](https://github.com/alimicious/cellar)
+- [allquixotic/MoltenVK](https://github.com/allquixotic/MoltenVK) (3 links)
+- [Almosst-DEV/Cobalt64](https://github.com/Almosst-DEV/Cobalt64)
+- [AlpyneDreams/d8vk](https://github.com/AlpyneDreams/d8vk)
+- [Alsace08/Chain-of-Embedding](https://github.com/Alsace08/Chain-of-Embedding)
+- [Alyx-ML/Bloodlines-MacOS-Metal](https://github.com/Alyx-ML/Bloodlines-MacOS-Metal)
+- [amithm3/metro2033-redux-nextgen-crossover-fix](https://github.com/amithm3/metro2033-redux-nextgen-crossover-fix)
+- [ammaarreshi/WindowsiOS](https://github.com/ammaarreshi/WindowsiOS)
+- [an2tha/cmo-macos-d3dmetal](https://github.com/an2tha/cmo-macos-d3dmetal)
+- [an2tha/cmo-on-macos](https://github.com/an2tha/cmo-on-macos)
+- [AndreaCodinLife/metalflight-wine](https://github.com/AndreaCodinLife/metalflight-wine)
+- [AndreRH/hangover](https://github.com/AndreRH/hangover)
+- [andrewmd5/orion](https://github.com/andrewmd5/orion)
+- [AndrewTriesToCode/bg3mfx](https://github.com/AndrewTriesToCode/bg3mfx)
+- [androchini44-design/majesty2-gem3-boost](https://github.com/androchini44-design/majesty2-gem3-boost)
+- [Andytizer/fh5-crossover-steam-fix](https://github.com/Andytizer/fh5-crossover-steam-fix)
+- [Anonymous137-sudo/Khronos_AppleICDs](https://github.com/Anonymous137-sudo/Khronos_AppleICDs)
+- [anoshmisiosdev/oxrsys-winebridge](https://github.com/anoshmisiosdev/oxrsys-winebridge)
+- [anthropics/claude-code](https://github.com/anthropics/claude-code) (2 links)
+- [aonetimeusername/uncork-releases](https://github.com/aonetimeusername/uncork-releases)
+- [aoserdardemirkol/mesa](https://github.com/aoserdardemirkol/mesa)
+- [apple/game-porting-toolkit](https://github.com/apple/game-porting-toolkit)
+- [aprilmaccydee/gta5enhanced-mac](https://github.com/aprilmaccydee/gta5enhanced-mac)
+- [aprilmaccydee/rosetta-timewalker](https://github.com/aprilmaccydee/rosetta-timewalker)
+- [arealjim/frame-stream](https://github.com/arealjim/frame-stream)
+- [AreWeAntiCheatYet/AreWeAntiCheatYet](https://github.com/AreWeAntiCheatYet/AreWeAntiCheatYet)
+- [armax9/notproton-bottlepatch](https://github.com/armax9/notproton-bottlepatch)
+- [artificialguybr/wine-macos-ai-runner](https://github.com/artificialguybr/wine-macos-ai-runner)
+- [arvindfroi/FEX](https://github.com/arvindfroi/FEX)
+- [AryanKansagara/Decanter](https://github.com/AryanKansagara/Decanter)
+- [AsadSi/fixframe-debugger](https://github.com/AsadSi/fixframe-debugger)
+- [AsherJN/recall](https://github.com/AsherJN/recall) (2 links)
+- [astropy/astropy](https://github.com/astropy/astropy)
+- [athei/mach9](https://github.com/athei/mach9) (18 links)
+- [athei/mesa](https://github.com/athei/mesa)
+- [athei/mtld3d](https://github.com/athei/mtld3d) (4 links)
+- [athei/wine-build](https://github.com/athei/wine-build) (2 links)
+- [athei/x87sidecar](https://github.com/athei/x87sidecar) (2 links)
+- [aurora-silicon/mesa](https://github.com/aurora-silicon/mesa)
+- [AWSNygma/isthmus](https://github.com/AWSNygma/isthmus)
+- [AxiraDev/Vela](https://github.com/AxiraDev/Vela)
+- [azahar-emu/azahar](https://github.com/azahar-emu/azahar)
+- [BabyJoda420/WovenGames](https://github.com/BabyJoda420/WovenGames)
+- [batteryshark/decant](https://github.com/batteryshark/decant)
+- [batuhanoymak/steam-wine-macos27](https://github.com/batuhanoymak/steam-wine-macos27)
+- [BCD1210/soju](https://github.com/BCD1210/soju) (7 links)
+- [bdefore/protondb-data](https://github.com/bdefore/protondb-data) (2 links)
+- [beeradmoore/dlss-swapper](https://github.com/beeradmoore/dlss-swapper)
+- [Benehiko/protium](https://github.com/Benehiko/protium)
+- [beyond-all-reason/RecoilEngine](https://github.com/beyond-all-reason/RecoilEngine)
+- [Bil0000/steamac](https://github.com/Bil0000/steamac)
+- [bipinkrish/sf2recomp](https://github.com/bipinkrish/sf2recomp)
+- [bitwize-ai/FEX-Intel](https://github.com/bitwize-ai/FEX-Intel)
+- [blankfourdigits/Kelter](https://github.com/blankfourdigits/Kelter) (4 links)
+- [BlenderRUS/enfusion-d3dmetal-fix](https://github.com/BlenderRUS/enfusion-d3dmetal-fix)
+- [bloodf/durindoor](https://github.com/bloodf/durindoor)
+- [BlueHeisenberg/SCSKiller](https://github.com/BlueHeisenberg/SCSKiller) (2 links)
+- [bmy/bbport-mac](https://github.com/bmy/bbport-mac) (2 links)
+- [boburning/portcove](https://github.com/boburning/portcove)
+- [BranzinoBros/Cemu-Silicon](https://github.com/BranzinoBros/Cemu-Silicon)
+- [Broyojo/hadron](https://github.com/Broyojo/hadron) (6 links)
+- [brunet-guillaume/cave](https://github.com/brunet-guillaume/cave)
+- [brunomspereira/mac-games-metal](https://github.com/brunomspereira/mac-games-metal)
+- [bschelst/protondb-decky](https://github.com/bschelst/protondb-decky) (2 links)
+- [BSF2016/TrackMania-MacOS](https://github.com/BSF2016/TrackMania-MacOS)
+- [BuiltByArgo/Portnaut](https://github.com/BuiltByArgo/Portnaut)
+- [c22dev/muguet](https://github.com/c22dev/muguet)
+- [Calebe-Dev/gtaiv-apple-silicon](https://github.com/Calebe-Dev/gtaiv-apple-silicon)
+- [cameronyule/bookmark-organiser](https://github.com/cameronyule/bookmark-organiser)
+- [camsteinberg/mavrik-engine](https://github.com/camsteinberg/mavrik-engine)
+- [carlelieser/vkd3d-crossover](https://github.com/carlelieser/vkd3d-crossover)
+- [carlossantos-br/warframeformac](https://github.com/carlossantos-br/warframeformac)
+- [carlossantos-br/xboxoneformac](https://github.com/carlossantos-br/xboxoneformac)
+- [cashcon57/corkscrew](https://github.com/cashcon57/corkscrew)
+- [cbartens/bkit](https://github.com/cbartens/bkit)
+- [chansekhung/unwine](https://github.com/chansekhung/unwine)
+- [CharlotteCross1998/awesome-game-decompilations](https://github.com/CharlotteCross1998/awesome-game-decompilations)
+- [CHE3MZ/whisky](https://github.com/CHE3MZ/whisky)
+- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) (2 links)
+- [Cheaux/exitlag-bridge](https://github.com/Cheaux/exitlag-bridge)
+- [chen742/Awesome_multi-agent-system](https://github.com/chen742/Awesome_multi-agent-system) (2 links)
+- [Chibbit-99/freetoken](https://github.com/Chibbit-99/freetoken)
+- [ChilledEther/mac-crossover-fixes](https://github.com/ChilledEther/mac-crossover-fixes)
+- [Chlupiq/WinPad](https://github.com/Chlupiq/WinPad)
+- [chmuhammadsohaib/kosmickrisp-mesa](https://github.com/chmuhammadsohaib/kosmickrisp-mesa)
+- [chrislacey89/civic-mirror](https://github.com/chrislacey89/civic-mirror)
+- [chrissotraidis/ctrpad](https://github.com/chrissotraidis/ctrpad)
+- [chrono-meta/forge-harness](https://github.com/chrono-meta/forge-harness)
+- [ClarkCheekyKent/CheekyFoveatedDLSS](https://github.com/ClarkCheekyKent/CheekyFoveatedDLSS)
+- [CleversonBamberg/skyrim-mac](https://github.com/CleversonBamberg/skyrim-mac)
+- [cmer81/cssilicon](https://github.com/cmer81/cssilicon)
+- [coachfreak/reskate-mac](https://github.com/coachfreak/reskate-mac)
+- [Coderx64/wine-macos-crossprocess-iosurface](https://github.com/Coderx64/wine-macos-crossprocess-iosurface)
+- [Codewave-Seki/runeon-dxmt](https://github.com/Codewave-Seki/runeon-dxmt)
+- [codeWonderland/neutron](https://github.com/codeWonderland/neutron)
+- [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph)
+- [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills)
+- [ComradeT3CHN0/gd-metalfx-control](https://github.com/ComradeT3CHN0/gd-metalfx-control)
+- [Contessafry/Vermut](https://github.com/Contessafry/Vermut) (2 links)
+- [CopticFelo/Flasks](https://github.com/CopticFelo/Flasks)
+- [corporateshark/lightweightvk](https://github.com/corporateshark/lightweightvk)
+- [CorruptComputer/ProtonDB-Tags](https://github.com/CorruptComputer/ProtonDB-Tags)
+- [CristoXD73/Mac-mini-Frame](https://github.com/CristoXD73/Mac-mini-Frame)
+- [CrossGL/crosstl](https://github.com/CrossGL/crosstl)
+- [CrossOver-Game-Runner/.github](https://github.com/CrossOver-Game-Runner/.github)
+- [cv-superding/win2mac-studio](https://github.com/cv-superding/win2mac-studio)
+- [cvs-health/uqlm](https://github.com/cvs-health/uqlm)
+- [cyber-prinzesse/Cosmopolitan](https://github.com/cyber-prinzesse/Cosmopolitan) (5 links)
+- [D0n9X1n/copilot-relay](https://github.com/D0n9X1n/copilot-relay)
+- [dan7554/swgr-mac](https://github.com/dan7554/swgr-mac)
+- [danielalanbates/FFXI-on-Mac](https://github.com/danielalanbates/FFXI-on-Mac)
+- [danielboston38/wine-macos](https://github.com/danielboston38/wine-macos)
+- [DanMan/wine-appdb](https://github.com/DanMan/wine-appdb)
+- [dannydiaz04/m5-wine-runner](https://github.com/dannydiaz04/m5-wine-runner)
+- [dappermint/winecx-gptk](https://github.com/dappermint/winecx-gptk) (3 links)
+- [davos639/ds2-lighting-engine-mac](https://github.com/davos639/ds2-lighting-engine-mac)
+- [daydalek/ge-proton-macos-wine-poc](https://github.com/daydalek/ge-proton-macos-wine-poc)
+- [dblark/macos-wine-build](https://github.com/dblark/macos-wine-build)
+- [dcas796/cellar](https://github.com/dcas796/cellar)
+- [dcmjs/MHServerEmu](https://github.com/dcmjs/MHServerEmu)
+- [dddd2024/Nerelan](https://github.com/dddd2024/Nerelan)
+- [Deavour31/alchemac](https://github.com/Deavour31/alchemac)
+- [demen1n/h4-mp3dec-fast](https://github.com/demen1n/h4-mp3dec-fast)
+- [denizomer10/PearSilicon](https://github.com/denizomer10/PearSilicon) (3 links)
+- [depressionlab/sikarugir.nix](https://github.com/depressionlab/sikarugir.nix)
+- [deruta74/MacGacha](https://github.com/deruta74/MacGacha)
+- [desplega-ai/agent-swarm](https://github.com/desplega-ai/agent-swarm)
+- [devcheckra1n/dram](https://github.com/devcheckra1n/dram)
+- [deYangar/OptiScaler_chs](https://github.com/deYangar/OptiScaler_chs)
+- [Dhinesh0906/Winvoy](https://github.com/Dhinesh0906/Winvoy)
+- [DiAvisoo/MoltenVK-Detroit](https://github.com/DiAvisoo/MoltenVK-Detroit) (2 links)
+- [diego-salomon/facade-apple-silicon](https://github.com/diego-salomon/facade-apple-silicon)
+- [diegosouzapw/OmniRoute](https://github.com/diegosouzapw/OmniRoute) (2 links)
+- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
+- [digital-garbage/wineskin-custom-engines](https://github.com/digital-garbage/wineskin-custom-engines)
+- [Dingo-Shenanigans/ReSkate](https://github.com/Dingo-Shenanigans/ReSkate)
+- [Dino0005/Silo](https://github.com/Dino0005/Silo) (2 links)
+- [dinofilipovic/mod-manager](https://github.com/dinofilipovic/mod-manager)
+- [DIRACGrid/DIRAC](https://github.com/DIRACGrid/DIRAC)
+- [DirkEngine/DirkEngine](https://github.com/DirkEngine/DirkEngine)
+- [djnunocunhadev/enshrouded-mac-perfmod](https://github.com/djnunocunhadev/enshrouded-mac-perfmod) (4 links)
+- [djrobson5/bloodborne-for-macos](https://github.com/djrobson5/bloodborne-for-macos)
+- [djrobson5/Hellmouth-buffy-recomp](https://github.com/djrobson5/Hellmouth-buffy-recomp)
+- [DmitriiTrifonov/wolf-kosmickrisp](https://github.com/DmitriiTrifonov/wolf-kosmickrisp) (2 links)
+- [dmuiX/pioneers-of-pagonia-on-macos](https://github.com/dmuiX/pioneers-of-pagonia-on-macos) (2 links)
+- [dockplusai-ops/adega-wine](https://github.com/dockplusai-ops/adega-wine)
+- [doitsujin/dxmt](https://github.com/doitsujin/dxmt)
+- [doitsujin/dxvk](https://github.com/doitsujin/dxvk) (2 links)
+- [domschl/WinSteamOnMac](https://github.com/domschl/WinSteamOnMac)
+- [DoofusPoofus/FEXMacx](https://github.com/DoofusPoofus/FEXMacx)
+- [doofzoff/SIMURG](https://github.com/doofzoff/SIMURG)
+- [dr4lera/platinum-together-macos](https://github.com/dr4lera/platinum-together-macos)
+- [DrA1ex/cnc3-desync-fix](https://github.com/DrA1ex/cnc3-desync-fix)
+- [dragonked2/alphacode](https://github.com/dragonked2/alphacode)
+- [DrewHoo/battle-for-middle-earth-apple-silicon](https://github.com/DrewHoo/battle-for-middle-earth-apple-silicon)
+- [Drustburn/steamplay-mac](https://github.com/Drustburn/steamplay-mac)
+- [dspp779/cyder-wine-engine](https://github.com/dspp779/cyder-wine-engine) (3 links)
+- [dspp779/CyderBits](https://github.com/dspp779/CyderBits) (3 links)
+- [dttdrv/magevk](https://github.com/dttdrv/magevk)
+- [dttdrv/mullion](https://github.com/dttdrv/mullion) (24 links)
+- [DuolaD/MetalStream](https://github.com/DuolaD/MetalStream)
+- [durang/skills](https://github.com/durang/skills)
+- [Ebony-Vinyl/dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model)
+- [Echarnus/Cellar](https://github.com/Echarnus/Cellar) (5 links)
+- [edspencer/bragdoc-ai](https://github.com/edspencer/bragdoc-ai)
+- [efxlve/efxlve_launcher](https://github.com/efxlve/efxlve_launcher)
+- [ekollie/Detroit-Become-Human-on-macOS-Sikarugir-1.0.24-MoltenVK-](https://github.com/ekollie/Detroit-Become-Human-on-macOS-Sikarugir-1.0.24-MoltenVK-)
+- [elseform/dxmt-wine](https://github.com/elseform/dxmt-wine)
+- [Emaminor818/grandchase-mac](https://github.com/Emaminor818/grandchase-mac)
+- [EnderNoch/Steam-Windows-on-Mac](https://github.com/EnderNoch/Steam-Windows-on-Mac)
+- [EndofLineTech/gamekit](https://github.com/EndofLineTech/gamekit)
+- [Erkosh-IT/miras](https://github.com/Erkosh-IT/miras)
+- [eternalUnion/UKPluginConfigurator](https://github.com/eternalUnion/UKPluginConfigurator)
+- [evertjr/MacGamingFix](https://github.com/evertjr/MacGamingFix)
+- [EvoMap/awesome-agent-swarm](https://github.com/EvoMap/awesome-agent-swarm)
+- [exception7601/d9mt](https://github.com/exception7601/d9mt)
+- [exo-explore/exo](https://github.com/exo-explore/exo)
+- [f/prompts.chat](https://github.com/f/prompts.chat)
+- [fab918/mesa](https://github.com/fab918/mesa)
+- [FacensPedro/iDeck](https://github.com/FacensPedro/iDeck) (2 links)
+- [Facepunch/mesa-kosmickrisp](https://github.com/Facepunch/mesa-kosmickrisp)
+- [Facta-Leopard/ForgePlay](https://github.com/Facta-Leopard/ForgePlay)
+- [faldyfin/macplay](https://github.com/faldyfin/macplay)
+- [Fasdeq13/vulkan-cocoa-core](https://github.com/Fasdeq13/vulkan-cocoa-core)
+- [fayep/MacVapoR](https://github.com/fayep/MacVapoR)
+- [FelipePrado0/SpartanPort](https://github.com/FelipePrado0/SpartanPort)
+- [Festus26/macxus-arm64-workaround](https://github.com/Festus26/macxus-arm64-workaround)
+- [FEX-Emu/FEX](https://github.com/FEX-Emu/FEX) (5 links)
+- [Fhil0311/sommelier](https://github.com/Fhil0311/sommelier)
+- [FiedorPw/yousician-asahi](https://github.com/FiedorPw/yousician-asahi)
+- [FijshH/cyberpunk-2077-mac-controller-fix](https://github.com/FijshH/cyberpunk-2077-mac-controller-fix)
+- [FijshH/padbridge](https://github.com/FijshH/padbridge)
+- [fladnaG86/FH2-Port-AppleSilicon](https://github.com/fladnaG86/FH2-Port-AppleSilicon) (8 links)
+- [fladnaG86/MACxus](https://github.com/fladnaG86/MACxus) (2 links)
+- [fmorrisey/Halo-CE-2026-Mac-GPTK](https://github.com/fmorrisey/Halo-CE-2026-Mac-GPTK)
+- [foobisdweik/SC6-VRR](https://github.com/foobisdweik/SC6-VRR)
+- [foobisdweik/SoulCalibur-VI-DXMT-Patches](https://github.com/foobisdweik/SoulCalibur-VI-DXMT-Patches)
+- [FoundationAgents/MetaGPT](https://github.com/FoundationAgents/MetaGPT)
+- [fourlexboehm/neutron](https://github.com/fourlexboehm/neutron)
+- [fractuscontext/nix-macOS_Wine_builds](https://github.com/fractuscontext/nix-macOS_Wine_builds)
+- [frankea/homebrew-whisky](https://github.com/frankea/homebrew-whisky)
+- [frankea/Whisky](https://github.com/frankea/Whisky) (14 links)
+- [frenchbaguetteman/BasaltVR](https://github.com/frenchbaguetteman/BasaltVR)
+- [Frogleim/Stockade](https://github.com/Frogleim/Stockade)
+- [fryezero/mu-the-matrix-mac](https://github.com/fryezero/mu-the-matrix-mac)
+- [fryezero/mu-the-matrix-native](https://github.com/fryezero/mu-the-matrix-native)
+- [FurkanDGN/unity6-wine-pointer-fix](https://github.com/FurkanDGN/unity6-wine-pointer-fix)
+- [FutronPrime/verity-harness](https://github.com/FutronPrime/verity-harness)
+- [fxgl/steamac](https://github.com/fxgl/steamac) (3 links)
+- [g-cqd/GameHub](https://github.com/g-cqd/GameHub) (3 links)
+- [GalllaxyCode/WindowsAppRunner](https://github.com/GalllaxyCode/WindowsAppRunner)
+- [gamesir-labs/gamehub-for-mac](https://github.com/gamesir-labs/gamehub-for-mac)
+- [ganoritamar/queens-domain-mac](https://github.com/ganoritamar/queens-domain-mac)
+- [garrytan/gstack](https://github.com/garrytan/gstack)
+- [gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball) (13 links)
+- [gauthierpiarrette/highball-db](https://github.com/gauthierpiarrette/highball-db) (40 links)
+- [gauthierpiarrette/highball-engine](https://github.com/gauthierpiarrette/highball-engine) (7 links)
+- [gbfdhenr/Arm2x86](https://github.com/gbfdhenr/Arm2x86)
+- [Gcenx/game-porting-toolkit](https://github.com/Gcenx/game-porting-toolkit) (4 links)
+- [Gcenx/macOS_Wine_builds](https://github.com/Gcenx/macOS_Wine_builds) (2 links)
+- [GeanyBezna/winemac-offscreen-children](https://github.com/GeanyBezna/winemac-offscreen-children)
+- [Ghostkwebb/notproton-fpslimit](https://github.com/Ghostkwebb/notproton-fpslimit)
+- [gillesgoetsch/OmacVM](https://github.com/gillesgoetsch/OmacVM)
+- [gilnoh/mesa-wine-gl](https://github.com/gilnoh/mesa-wine-gl)
+- [gilnoh/wine-workbench-macos](https://github.com/gilnoh/wine-workbench-macos)
+- [git8e/whisky-yaagl](https://github.com/git8e/whisky-yaagl)
+- [GloriousEggroll/proton-ge-binary](https://github.com/GloriousEggroll/proton-ge-binary)
+- [gminustwo/primerecomp](https://github.com/gminustwo/primerecomp)
+- [GoFurry/steam-go](https://github.com/GoFurry/steam-go)
+- [goodjoeth/gj-materia](https://github.com/goodjoeth/gj-materia)
+- [Goudu666/Vermouth](https://github.com/Goudu666/Vermouth)
+- [grayson-mitchell/GameLib](https://github.com/grayson-mitchell/GameLib)
+- [gtranche/verger](https://github.com/gtranche/verger)
+- [guilevi/crosstalk](https://github.com/guilevi/crosstalk)
+- [GUNNA-at/sc-offline-mac](https://github.com/GUNNA-at/sc-offline-mac)
+- [gwonsan/dnf-sikarugir-patch](https://github.com/gwonsan/dnf-sikarugir-patch)
+- [gxgl/Kegworks](https://github.com/gxgl/Kegworks)
+- [h04x3d/inventor-on-macos](https://github.com/h04x3d/inventor-on-macos)
+- [h4ckm03d/devops-capstone-project](https://github.com/h4ckm03d/devops-capstone-project)
+- [Hais00/ready](https://github.com/Hais00/ready)
+- [halfsend-13/test-repo-03](https://github.com/halfsend-13/test-repo-03)
+- [halfsend-19/test-repo-04](https://github.com/halfsend-19/test-repo-04)
+- [HansKristian-Work/vkd3d-proton](https://github.com/HansKristian-Work/vkd3d-proton) (4 links)
+- [HaozheH3/awesome-rea-games](https://github.com/HaozheH3/awesome-rea-games)
+- [harpjo60-lgtm/rdr2-mac-framegen](https://github.com/harpjo60-lgtm/rdr2-mac-framegen)
+- [Harvi654/winum](https://github.com/Harvi654/winum)
+- [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom)
+- [heartcombo/devise](https://github.com/heartcombo/devise)
+- [Helldez/BigMoeOnEdge](https://github.com/Helldez/BigMoeOnEdge)
+- [HenriqueAmorim20/mach-releases](https://github.com/HenriqueAmorim20/mach-releases)
+- [HenryAG36/decanter](https://github.com/HenryAG36/decanter)
+- [hermeticbuild/wine-prebuilt](https://github.com/hermeticbuild/wine-prebuilt)
+- [Heroic-Games-Launcher/HeroicGamesLauncher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) (2 links)
+- [hetthicker/tekken8-mac-fix](https://github.com/hetthicker/tekken8-mac-fix)
+- [himbeles/x87sidecar-old](https://github.com/himbeles/x87sidecar-old)
+- [hisyam99/protondb-scraper-etl](https://github.com/hisyam99/protondb-scraper-etl) (2 links)
+- [hitode-project/hitode](https://github.com/hitode-project/hitode)
+- [HorrorPills/tf2mt](https://github.com/HorrorPills/tf2mt)
+- [Howflet/SharkTale-MacOS-Recomp](https://github.com/Howflet/SharkTale-MacOS-Recomp)
+- [hshinosa/Black-macOS](https://github.com/hshinosa/Black-macOS)
+- [httperry/Metalloid](https://github.com/httperry/Metalloid)
+- [Huax-1839/bloodborne-macos](https://github.com/Huax-1839/bloodborne-macos)
+- [hypeedev/protondb-cli](https://github.com/hypeedev/protondb-cli) (2 links)
+- [icetear/cs2-net-snap-fix](https://github.com/icetear/cs2-net-snap-fix)
+- [icey9527/Madeira-15.6](https://github.com/icey9527/Madeira-15.6)
+- [ignasave/gravemac-keeper-2](https://github.com/ignasave/gravemac-keeper-2)
+- [ilianovi3/mac-gaming-fixes](https://github.com/ilianovi3/mac-gaming-fixes)
+- [imCinq/pure-metal](https://github.com/imCinq/pure-metal)
+- [imichaelnorris/Bourbon](https://github.com/imichaelnorris/Bourbon) (2 links)
+- [ineshd/highball-fh6](https://github.com/ineshd/highball-fh6)
+- [insertfloppy/Madeira](https://github.com/insertfloppy/Madeira) (2 links)
+- [ion-aluminium/vrchat-spout-syphon](https://github.com/ion-aluminium/vrchat-spout-syphon)
+- [irori-app/irori](https://github.com/irori-app/irori)
+- [Irz-Z/wine-macos-native](https://github.com/Irz-Z/wine-macos-native)
+- [ishaanzee/rdr2-mac-engine](https://github.com/ishaanzee/rdr2-mac-engine)
+- [iShun05/Isaac-Modpack-ES](https://github.com/iShun05/Isaac-Modpack-ES)
+- [italomandara/CXPatcher](https://github.com/italomandara/CXPatcher)
+- [itsdunintime104/MacRecomp](https://github.com/itsdunintime104/MacRecomp)
+- [itzhakos/gamify](https://github.com/itzhakos/gamify)
+- [iuliiagailova-cmyk/RnCPort](https://github.com/iuliiagailova-cmyk/RnCPort)
+- [j0di3x/beamng-mac-launcher](https://github.com/j0di3x/beamng-mac-launcher)
+- [j0di3x/winplay](https://github.com/j0di3x/winplay)
+- [jackpetersen235-jpg/decanter](https://github.com/jackpetersen235-jpg/decanter)
+- [jamesmoriarty/mech-commander-2-mac](https://github.com/jamesmoriarty/mech-commander-2-mac)
+- [jameson168/mac-win-steam](https://github.com/jameson168/mac-win-steam)
+- [JarJarJames/BEER](https://github.com/JarJarJames/BEER) (3 links)
+- [jarthcomps/the-last-guardian-macos](https://github.com/jarthcomps/the-last-guardian-macos)
+- [jason5545/msfs2024-notproton](https://github.com/jason5545/msfs2024-notproton)
+- [jason5545/squark](https://github.com/jason5545/squark)
+- [Jasonilization/Playdock](https://github.com/Jasonilization/Playdock)
+- [Javiergptrd/warframe-macos-wrapper](https://github.com/Javiergptrd/warframe-macos-wrapper)
+- [jbsacht/lego-star-wars-saga-apple-silicon](https://github.com/jbsacht/lego-star-wars-saga-apple-silicon)
+- [jcarlin/aeo-yo](https://github.com/jcarlin/aeo-yo)
+- [jdrly/d9mt](https://github.com/jdrly/d9mt)
+- [jdrly/dxmt](https://github.com/jdrly/dxmt) (5 links)
+- [jdrly/gw2-on-mac](https://github.com/jdrly/gw2-on-mac) (3 links)
+- [jdrly/mullion](https://github.com/jdrly/mullion) (5 links)
+- [jdrly/swgl-on-mac](https://github.com/jdrly/swgl-on-mac) (2 links)
+- [jdrly/swtor-on-mac](https://github.com/jdrly/swtor-on-mac)
+- [jdrly/wc3-mac-menu-fix](https://github.com/jdrly/wc3-mac-menu-fix)
+- [Je1ghtxyuN/gameshelf-for-mac](https://github.com/Je1ghtxyuN/gameshelf-for-mac)
+- [jeffreyzhen/wine-gamemode](https://github.com/jeffreyzhen/wine-gamemode)
+- [JellyBean47/wyn](https://github.com/JellyBean47/wyn)
+- [jeremiah0/Shelf](https://github.com/jeremiah0/Shelf)
+- [jesscarter/mproton](https://github.com/jesscarter/mproton)
+- [JICA98/Bachata-S4](https://github.com/JICA98/Bachata-S4)
+- [Jimmuji/windows-steam-game-on-mac](https://github.com/Jimmuji/windows-steam-game-on-mac)
+- [jirukouya/auRO-crossover-macOS-setup](https://github.com/jirukouya/auRO-crossover-macOS-setup)
+- [jjakimoto/research-issues](https://github.com/jjakimoto/research-issues)
+- [JKS-sys/keg-07-nov-2026-releases](https://github.com/JKS-sys/keg-07-nov-2026-releases)
+- [jlogan03/kosmickrisp-static](https://github.com/jlogan03/kosmickrisp-static)
+- [jobgaspersic/joey](https://github.com/jobgaspersic/joey)
+- [jorjbarbosa/naruto-rise-recomp](https://github.com/jorjbarbosa/naruto-rise-recomp)
+- [joshan-kana/UTM](https://github.com/joshan-kana/UTM)
+- [Joshspeakman/diablo-2-macos](https://github.com/Joshspeakman/diablo-2-macos)
+- [Joshspeakman/sims-legacy-macos](https://github.com/Joshspeakman/sims-legacy-macos)
+- [Joto3D/overpass](https://github.com/Joto3D/overpass)
+- [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)
+- [JuneStepp/dxmt](https://github.com/JuneStepp/dxmt)
+- [justsaiiint/game-of-thrones-macos](https://github.com/justsaiiint/game-of-thrones-macos)
+- [jx-grxf/BeamMac](https://github.com/jx-grxf/BeamMac)
+- [jya0/metalsharp](https://github.com/jya0/metalsharp)
+- [KABBOUCHI/starred](https://github.com/KABBOUCHI/starred)
+- [kageroumado/dormison](https://github.com/kageroumado/dormison)
+- [kageroumado/sevoflurane](https://github.com/kageroumado/sevoflurane)
+- [kamenlevi/Cellar](https://github.com/kamenlevi/Cellar)
+- [kanapitsas/portal2-recomp](https://github.com/kanapitsas/portal2-recomp)
+- [karanb192/awesome-claude-code-mods](https://github.com/karanb192/awesome-claude-code-mods)
+- [KarmSakha/mac-game-porter](https://github.com/KarmSakha/mac-game-porter) (2 links)
+- [karrvel/g29-mac](https://github.com/karrvel/g29-mac)
+- [Kegworks-App/Kegworks](https://github.com/Kegworks-App/Kegworks)
+- [Kenji-NX/KosmicKrisp](https://github.com/Kenji-NX/KosmicKrisp)
+- [kennss/SiliconScope](https://github.com/kennss/SiliconScope)
+- [keys-i/minecraft-mac](https://github.com/keys-i/minecraft-mac)
+- [KhronosGroup/MoltenVK](https://github.com/KhronosGroup/MoltenVK) (39 links)
+- [kidtangerine/elden-ring-ultrawide-crossover-neo-g9](https://github.com/kidtangerine/elden-ring-ultrawide-crossover-neo-g9)
+- [kiku-jw/peak-crossover-mouse-fix](https://github.com/kiku-jw/peak-crossover-mouse-fix)
+- [kino-coder/mac2mac](https://github.com/kino-coder/mac2mac)
+- [kisasexypantera94/varmint](https://github.com/kisasexypantera94/varmint)
+- [Kizzuwatnaa/DLSS5-Autopilot](https://github.com/Kizzuwatnaa/DLSS5-Autopilot)
+- [kkkingqz/ficsit-ai-helper](https://github.com/kkkingqz/ficsit-ai-helper)
+- [klotzbrocken/MacShade](https://github.com/klotzbrocken/MacShade)
+- [koels-net/mcsoda](https://github.com/koels-net/mcsoda)
+- [KRLabsOrg/LettuceDetect](https://github.com/KRLabsOrg/LettuceDetect)
+- [kurexi/wine-wrap](https://github.com/kurexi/wine-wrap)
+- [kyrios/x87sidecar](https://github.com/kyrios/x87sidecar)
+- [L3G/GPTK-DwarfFortress-SteamEdition](https://github.com/L3G/GPTK-DwarfFortress-SteamEdition)
+- [laffeyp/windows2mac](https://github.com/laffeyp/windows2mac)
+- [Lan4jn/proton-macos](https://github.com/Lan4jn/proton-macos)
+- [lazyfoxjumps/MacOS-Crossover-Discord-Presence](https://github.com/lazyfoxjumps/MacOS-Crossover-Discord-Presence)
+- [LearningCircuit/local-deep-research](https://github.com/LearningCircuit/local-deep-research)
+- [learningnihongo934-byte/Strata](https://github.com/learningnihongo934-byte/Strata)
+- [legluondunet/CrimsonSkiesFix](https://github.com/legluondunet/CrimsonSkiesFix) (3 links)
+- [legluondunet/ScorchedPlanetFix](https://github.com/legluondunet/ScorchedPlanetFix)
+- [LENAWare-Works/cmr2lab](https://github.com/LENAWare-Works/cmr2lab)
+- [leolobato/playden-ps5](https://github.com/leolobato/playden-ps5)
+- [Leviidev/AetherPS4](https://github.com/Leviidev/AetherPS4)
+- [LFSCamargo/orbit](https://github.com/LFSCamargo/orbit)
+- [li-yifei/lom-dx2metal](https://github.com/li-yifei/lom-dx2metal)
+- [Lifeisawful/rosettax87](https://github.com/Lifeisawful/rosettax87)
+- [Lifeisawful/rosettax87_jit](https://github.com/Lifeisawful/rosettax87_jit) (2 links)
+- [liminavm/mesa](https://github.com/liminavm/mesa)
+- [liminavm/virglrs](https://github.com/liminavm/virglrs)
+- [Liondarkz/issn_pc](https://github.com/Liondarkz/issn_pc)
+- [LitHaxor/crossfree](https://github.com/LitHaxor/crossfree) (3 links)
+- [LordHayne/Nightforge](https://github.com/LordHayne/Nightforge) (4 links)
+- [LuidgiAlt/crossover-rosetta-patches](https://github.com/LuidgiAlt/crossover-rosetta-patches)
+- [LuidgiAlt/plutonium-mac-aio](https://github.com/LuidgiAlt/plutonium-mac-aio) (2 links)
+- [LukeOkk/SteamARM](https://github.com/LukeOkk/SteamARM)
+- [LuMiSxh/Arknights-MacOS-Client](https://github.com/LuMiSxh/Arknights-MacOS-Client)
+- [LuMiSxh/Arknights-MacOS-Runtime](https://github.com/LuMiSxh/Arknights-MacOS-Runtime) (2 links)
+- [lutris/lutris](https://github.com/lutris/lutris)
+- [ly05010419/MacNativeGames](https://github.com/ly05010419/MacNativeGames)
+- [lypiut/macOs-crossover-game-patch](https://github.com/lypiut/macOs-crossover-game-patch)
+- [m2wf69pulx/cow-btree-engine](https://github.com/m2wf69pulx/cow-btree-engine)
+- [M4rc68/kosmickrisp-x86_64](https://github.com/M4rc68/kosmickrisp-x86_64)
+- [Mac-Neutron/DXMTRS](https://github.com/Mac-Neutron/DXMTRS)
+- [Mac-Neutron/MacNeutron](https://github.com/Mac-Neutron/MacNeutron) (2 links)
+- [macgameport/1launcher](https://github.com/macgameport/1launcher) (2 links)
+- [macgameport/cities-skylines-2-macos](https://github.com/macgameport/cities-skylines-2-macos) (2 links)
+- [macgamers/playable-games](https://github.com/macgamers/playable-games)
+- [machub-app/machub](https://github.com/machub-app/machub)
+- [macprotips/GPTK-Patcher-Tool](https://github.com/macprotips/GPTK-Patcher-Tool)
+- [macprotips/ori-shader-warmer](https://github.com/macprotips/ori-shader-warmer) (2 links)
+- [macprotips/SpiderMan2Fix](https://github.com/macprotips/SpiderMan2Fix)
+- [macprotips/ZT2-Mac](https://github.com/macprotips/ZT2-Mac)
+- [magic-cucumber/crossover-steam-recordfix](https://github.com/magic-cucumber/crossover-steam-recordfix)
+- [Maiki09k/kelter](https://github.com/Maiki09k/kelter)
+- [malagic99/fable](https://github.com/malagic99/fable) (3 links)
+- [MAlMazrou/warzag](https://github.com/MAlMazrou/warzag)
+- [Marqasa/overwatch-crossover-patch](https://github.com/Marqasa/overwatch-crossover-patch)
+- [matanco64/wine-glcore-interpose](https://github.com/matanco64/wine-glcore-interpose)
+- [matasarei/wow-launcher](https://github.com/matasarei/wow-launcher)
+- [MathiasKowoll/MacGameFix](https://github.com/MathiasKowoll/MacGameFix) (16 links)
+- [MathiasKowoll/MacGamePadFix](https://github.com/MathiasKowoll/MacGamePadFix)
+- [MathiasKowoll/MacGameVideoFix](https://github.com/MathiasKowoll/MacGameVideoFix)
+- [mattsp1290/applejack](https://github.com/mattsp1290/applejack)
+- [mattwells77/Wing_Commander_III_Enhancement_Patch](https://github.com/mattwells77/Wing_Commander_III_Enhancement_Patch)
+- [maulanaikya99/game-windows-mac](https://github.com/maulanaikya99/game-windows-mac)
+- [MaxDeadBear/KameoRePowered](https://github.com/MaxDeadBear/KameoRePowered)
+- [maxhenkentech/anno117-mac-crossover](https://github.com/maxhenkentech/anno117-mac-crossover)
+- [MaximKotliar/lightscale](https://github.com/MaximKotliar/lightscale) (4 links)
+- [maxr0ssi/bfme-mac](https://github.com/maxr0ssi/bfme-mac)
+- [maxweilbuchner/harbor](https://github.com/maxweilbuchner/harbor) (2 links)
+- [MayaFlux/MayaFlux](https://github.com/MayaFlux/MayaFlux)
+- [McKack/overpass](https://github.com/McKack/overpass)
+- [McKack/overpass-runtime](https://github.com/McKack/overpass-runtime)
+- [megan-sweeting/foundation-mac-crossover](https://github.com/megan-sweeting/foundation-mac-crossover)
+- [Meinianda-L/vapor](https://github.com/Meinianda-L/vapor)
+- [meringue5/eso-moltenvk-patcher](https://github.com/meringue5/eso-moltenvk-patcher)
+- [meschc/atomic-heart-crossover-white-screen-fix](https://github.com/meschc/atomic-heart-crossover-white-screen-fix)
+- [meshoklv/madeira-kit](https://github.com/meshoklv/madeira-kit)
+- [metalsharp/DXVK-MacOS](https://github.com/metalsharp/DXVK-MacOS) (2 links)
+- [metalsharp/MetalSharp](https://github.com/metalsharp/MetalSharp) (5 links)
+- [metalsharp/MetalSharp-Wine](https://github.com/metalsharp/MetalSharp-Wine) (6 links)
+- [metalsharp/MetalVR](https://github.com/metalsharp/MetalVR)
+- [metalsharp/VKD3D-Proton-MacOS](https://github.com/metalsharp/VKD3D-Proton-MacOS) (3 links)
+- [metalsharp/WineMetalGL](https://github.com/metalsharp/WineMetalGL) (2 links)
+- [Mhd-tz/anvilmac-runtime](https://github.com/Mhd-tz/anvilmac-runtime)
+- [michaellocher/krun-gaming](https://github.com/michaellocher/krun-gaming)
+- [MichaelLod/D4Mac](https://github.com/MichaelLod/D4Mac)
+- [mikaelhug/Silo](https://github.com/mikaelhug/Silo) (2 links)
+- [mjevange/eldewrito-macos-apple-silicon](https://github.com/mjevange/eldewrito-macos-apple-silicon)
+- [mksglu/context-mode](https://github.com/mksglu/context-mode)
+- [mlsenko/ACC-G920-GameHub](https://github.com/mlsenko/ACC-G920-GameHub)
+- [mmd-art/exerunner](https://github.com/mmd-art/exerunner)
+- [mohamed-rekiba/nexus](https://github.com/mohamed-rekiba/nexus)
+- [MohamedElGhandour/MetalSharp-fork](https://github.com/MohamedElGhandour/MetalSharp-fork)
+- [momo5502/sogen](https://github.com/momo5502/sogen) (2 links)
+- [momochan32/ctr-on-mac](https://github.com/momochan32/ctr-on-mac)
+- [Mon-ius/steam-macos-setup-skill](https://github.com/Mon-ius/steam-macos-setup-skill)
+- [monsler-software/machoman](https://github.com/monsler-software/machoman)
+- [mont127/MacNdCheese](https://github.com/mont127/MacNdCheese) (3 links)
+- [mont127/Neutron](https://github.com/mont127/Neutron)
+- [MoonTheRipper/RipperMoonKit](https://github.com/MoonTheRipper/RipperMoonKit)
+- [moreaki/dxmtbench](https://github.com/moreaki/dxmtbench)
+- [MorganKryze/fallout4-macos-modding](https://github.com/MorganKryze/fallout4-macos-modding)
+- [morluto/rea](https://github.com/morluto/rea)
+- [mozin751/dxmt-neural-net](https://github.com/mozin751/dxmt-neural-net)
+- [MrcDprm/issue-triage-action](https://github.com/MrcDprm/issue-triage-action)
+- [MrTuNNe/Barrel](https://github.com/MrTuNNe/Barrel)
+- [muradjabir/ZinkKrisp](https://github.com/muradjabir/ZinkKrisp)
+- [MuratDugan/UniveEngine](https://github.com/MuratDugan/UniveEngine)
+- [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)
+- [mweinbach/apple-silicon-port-factory](https://github.com/mweinbach/apple-silicon-port-factory)
+- [mybaixinyu/mtld3d-ci](https://github.com/mybaixinyu/mtld3d-ci)
+- [mydak8814sutoak/casualties_unknown_native_macos_v1.0.2](https://github.com/mydak8814sutoak/casualties_unknown_native_macos_v1.0.2)
+- [MythicApp/Engine](https://github.com/MythicApp/Engine)
+- [MythicApp/Mythic](https://github.com/MythicApp/Mythic)
+- [MythicApp/wine](https://github.com/MythicApp/wine)
+- [mziznlowloth/crossover](https://github.com/mziznlowloth/crossover)
+- [n0madic/KopruluSector](https://github.com/n0madic/KopruluSector)
+- [nachtlamb/daeva](https://github.com/nachtlamb/daeva)
+- [namo-2938/lsfg-metal](https://github.com/namo-2938/lsfg-metal)
+- [NandishwarSingh/ferry](https://github.com/NandishwarSingh/ferry)
+- [natbro/kaon](https://github.com/natbro/kaon)
+- [nathanvendrell-cpu/playmelt](https://github.com/nathanvendrell-cpu/playmelt)
+- [navidnadery/ser_aftl](https://github.com/navidnadery/ser_aftl)
+- [nc-hung/winebuild](https://github.com/nc-hung/winebuild)
+- [nejib1/Free-LLM](https://github.com/nejib1/Free-LLM)
+- [neo773/d9mt-v2](https://github.com/neo773/d9mt-v2)
+- [Neoplayer/allods-macos](https://github.com/Neoplayer/allods-macos)
+- [NerRobDog/dxmt](https://github.com/NerRobDog/dxmt)
+- [NerRobDog/dxmt-aoe4-pack](https://github.com/NerRobDog/dxmt-aoe4-pack)
+- [NerRobDog/dxmt-ow2-pack](https://github.com/NerRobDog/dxmt-ow2-pack)
+- [NerRobDog/magicka-fna](https://github.com/NerRobDog/magicka-fna)
+- [NerRobDog/satoru](https://github.com/NerRobDog/satoru)
+- [NerRobDog/wine-aoe4](https://github.com/NerRobDog/wine-aoe4)
+- [NETF1ix/reach-renaissance-releases](https://github.com/NETF1ix/reach-renaissance-releases)
+- [Nexus-Mods/Vortex](https://github.com/Nexus-Mods/Vortex)
+- [nheisterkamp/Hadron](https://github.com/nheisterkamp/Hadron)
+- [NikNakk/macos-wine-xr](https://github.com/NikNakk/macos-wine-xr)
+- [NikNakk/mesa](https://github.com/NikNakk/mesa)
+- [NikNakk/threshold-wine-xr](https://github.com/NikNakk/threshold-wine-xr)
+- [niltonperimneto/mesa](https://github.com/niltonperimneto/mesa)
+- [ninondev/dryport](https://github.com/ninondev/dryport)
+- [nivogli/MoltenVK](https://github.com/nivogli/MoltenVK) (2 links)
+- [nivogli/vk-ngx-metalfx](https://github.com/nivogli/vk-ngx-metalfx)
+- [NixOS/nixpkgs](https://github.com/NixOS/nixpkgs)
+- [nizwar/avo](https://github.com/nizwar/avo)
+- [NNikolaG/bridgewine](https://github.com/NNikolaG/bridgewine)
+- [nohero765/truckersmp-macos](https://github.com/nohero765/truckersmp-macos)
+- [noosxe/gogo](https://github.com/noosxe/gogo)
+- [NorseGaud/SiliconCellar](https://github.com/NorseGaud/SiliconCellar)
+- [notpop/steam-on-m1-wine](https://github.com/notpop/steam-on-m1-wine) (2 links)
+- [NotProtonNot/NotProton](https://github.com/NotProtonNot/NotProton) (24 links)
+- [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
+- [ntars/Wacmin](https://github.com/ntars/Wacmin)
+- [nullfx/distiller-recipes](https://github.com/nullfx/distiller-recipes)
+- [Nutlope/hallmark](https://github.com/Nutlope/hallmark)
+- [NVlabs/SoL-Pi](https://github.com/NVlabs/SoL-Pi)
+- [nWave-ai/nWave](https://github.com/nWave-ai/nWave)
+- [nwmt/revit-macos](https://github.com/nwmt/revit-macos)
+- [nwmwkskw905-collab/port-winlator-ios](https://github.com/nwmwkskw905-collab/port-winlator-ios)
+- [nyra-grz/Virtual](https://github.com/nyra-grz/Virtual)
+- [officialpocketgames/pocketgames-engine](https://github.com/officialpocketgames/pocketgames-engine)
+- [ojczeo/nathan-drake-collection-macos](https://github.com/ojczeo/nathan-drake-collection-macos)
+- [oliverjessner/OpenEmperor](https://github.com/oliverjessner/OpenEmperor)
+- [ollama/ollama](https://github.com/ollama/ollama)
+- [OMGDuke/protondb-decky](https://github.com/OMGDuke/protondb-decky) (3 links)
+- [OmniTroid/dxmt](https://github.com/OmniTroid/dxmt) (2 links)
+- [OmniTroid/wine](https://github.com/OmniTroid/wine)
+- [open-free-llm-api/awesome-freellm-apis](https://github.com/open-free-llm-api/awesome-freellm-apis)
+- [Open-Wine-Components/umu-protonfixes](https://github.com/Open-Wine-Components/umu-protonfixes)
+- [orchardxr/opencomposite-macos](https://github.com/orchardxr/opencomposite-macos)
+- [orchardxr/varbor](https://github.com/orchardxr/varbor)
+- [orchardxr/varbor-engines](https://github.com/orchardxr/varbor-engines)
+- [orchardxr/wivrn-macos](https://github.com/orchardxr/wivrn-macos)
+- [oscarlaradev/ArcWicky](https://github.com/oscarlaradev/ArcWicky)
+- [osy/virtio-win-mesa](https://github.com/osy/virtio-win-mesa)
+- [ozturkmert1212/rl-eac-macos](https://github.com/ozturkmert1212/rl-eac-macos)
+- [Pab450/trackmania-mac](https://github.com/Pab450/trackmania-mac)
+- [pablonavarrob/pakon-tlx-macos](https://github.com/pablonavarrob/pakon-tlx-macos)
+- [paiml/aprender](https://github.com/paiml/aprender)
+- [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach)
+- [Paritok-official/paritok-4b-v1](https://github.com/Paritok-official/paritok-4b-v1)
+- [partprogramming09/m1-gpu-translation-notes](https://github.com/partprogramming09/m1-gpu-translation-notes)
+- [pashamango/minutta-rp-pr-cycle-lab](https://github.com/pashamango/minutta-rp-pr-cycle-lab)
+- [passs0/HexAid](https://github.com/passs0/HexAid)
+- [PatrickDamouni/same-source-three-drivers](https://github.com/PatrickDamouni/same-source-three-drivers)
+- [PatrickDamouni/slang-difftest](https://github.com/PatrickDamouni/slang-difftest)
+- [PatrykJagielski/crossway](https://github.com/PatrykJagielski/crossway)
+- [pawanpaudel93/agentpc](https://github.com/pawanpaudel93/agentpc)
+- [pedrosimoess/wine-macos27-steam-build](https://github.com/pedrosimoess/wine-macos27-steam-build)
+- [philipturner/ue5-nanite-macos](https://github.com/philipturner/ue5-nanite-macos)
+- [PigeonMuyz/Arclume](https://github.com/PigeonMuyz/Arclume)
+- [Pinaypal/GENERALS-IOS](https://github.com/Pinaypal/GENERALS-IOS)
+- [piwas-21/cs2-apple-silicon](https://github.com/piwas-21/cs2-apple-silicon)
+- [PixelPort-gg/pixelport-dist](https://github.com/PixelPort-gg/pixelport-dist)
+- [pjerra/dads-mmo-lab](https://github.com/pjerra/dads-mmo-lab)
+- [playarchway/archway-runtime](https://github.com/playarchway/archway-runtime)
+- [playarchway/archway-wine](https://github.com/playarchway/archway-wine)
+- [PlayHubHQDK/playhub](https://github.com/PlayHubHQDK/playhub)
+- [playportdev/playport](https://github.com/playportdev/playport)
+- [plutoniummod/issue-tracker](https://github.com/plutoniummod/issue-tracker)
+- [postmelee/pear](https://github.com/postmelee/pear)
+- [PowerBeef/d2r-metal](https://github.com/PowerBeef/d2r-metal)
+- [pqrs-org/Karabiner-DriverKit-VirtualHIDDevice](https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice)
+- [pragyaangaur/Minecraft-Bedrock-macOS](https://github.com/pragyaangaur/Minecraft-Bedrock-macOS)
+- [pragyaangaur/VIctory-macOS](https://github.com/pragyaangaur/VIctory-macOS)
+- [prasys/RunnerRecompiled](https://github.com/prasys/RunnerRecompiled)
+- [praydog/REFramework](https://github.com/praydog/REFramework) (3 links)
+- [ProbabilityEngineer/dxmt](https://github.com/ProbabilityEngineer/dxmt)
+- [ProbabilityEngineer/ED-Unofficial-Patch-Mac](https://github.com/ProbabilityEngineer/ED-Unofficial-Patch-Mac)
+- [procrastinine/maclauncher](https://github.com/procrastinine/maclauncher) (2 links)
+- [procrastinine/maclauncher-builds](https://github.com/procrastinine/maclauncher-builds)
+- [procrastinine/maclauncher-kosmickrisp](https://github.com/procrastinine/maclauncher-kosmickrisp)
+- [programmer1o1/borealis-fex-fix](https://github.com/programmer1o1/borealis-fex-fix)
+- [programmeruser517/unity6-wine-macos](https://github.com/programmeruser517/unity6-wine-macos)
+- [pytorch/pytorch](https://github.com/pytorch/pytorch)
+- [Qabrix/deadlock-mac](https://github.com/Qabrix/deadlock-mac)
+- [QRMods/naruto-rise-macos](https://github.com/QRMods/naruto-rise-macos)
+- [Quancore21/Meliora](https://github.com/Quancore21/Meliora)
+- [QWED-AI/qwed-verification](https://github.com/QWED-AI/qwed-verification)
+- [Rai-Aarav/detroit-mac-fixes](https://github.com/Rai-Aarav/detroit-mac-fixes)
+- [Rakanrkk/RA3EP1Mac](https://github.com/Rakanrkk/RA3EP1Mac)
+- [ranjithrajv/awesome-cpu-first-ai](https://github.com/ranjithrajv/awesome-cpu-first-ai)
+- [rawdata369/MoBetta](https://github.com/rawdata369/MoBetta)
+- [RayAnd/Positron](https://github.com/RayAnd/Positron)
+- [raymondchins/Bridgeplay](https://github.com/raymondchins/Bridgeplay) (8 links)
+- [reallyworld508-lab/CS2Launcher](https://github.com/reallyworld508-lab/CS2Launcher)
+- [Reedo22/nectarine](https://github.com/Reedo22/nectarine) (2 links)
+- [reF0o0/mac-galgame-notes](https://github.com/reF0o0/mac-galgame-notes)
+- [relesermton/WebMetal](https://github.com/relesermton/WebMetal)
+- [renancamm/ksa-macos-molten-patcher](https://github.com/renancamm/ksa-macos-molten-patcher)
+- [renancamm/ksa-macos-port](https://github.com/renancamm/ksa-macos-port)
+- [representational-clupeidfish698/mullion](https://github.com/representational-clupeidfish698/mullion)
+- [retronative/recarbon](https://github.com/retronative/recarbon)
+- [retroul/will-it-launch](https://github.com/retroul/will-it-launch)
+- [rhas1/DXMetal](https://github.com/rhas1/DXMetal)
+- [rhas1/Vapor](https://github.com/rhas1/Vapor) (2 links)
+- [rhyvo/Ferry](https://github.com/rhyvo/Ferry)
+- [ricardothesillyllama/Decanter](https://github.com/ricardothesillyllama/Decanter)
+- [riooh/Chardonnay](https://github.com/riooh/Chardonnay)
+- [ritwikshanker/Hogwarts-Legacy-MacOS](https://github.com/ritwikshanker/Hogwarts-Legacy-MacOS)
+- [rkutyna/titanfall2-mac](https://github.com/rkutyna/titanfall2-mac)
+- [RobbOliver/crossbottle](https://github.com/RobbOliver/crossbottle)
+- [robinebers/openusage](https://github.com/robinebers/openusage)
+- [rocketride-org/rocketride-server](https://github.com/rocketride-org/rocketride-server) (2 links)
+- [RPCS3/rpcs3](https://github.com/RPCS3/rpcs3)
+- [rrajasek95/apple-silicon-game-setups](https://github.com/rrajasek95/apple-silicon-game-setups)
+- [rubymatrix/xi-on-anything](https://github.com/rubymatrix/xi-on-anything)
+- [rubymatrix/xiv-123b-on-mac](https://github.com/rubymatrix/xiv-123b-on-mac)
+- [rudolphh/stepover](https://github.com/rudolphh/stepover)
+- [ruomox/MetalFXNative](https://github.com/ruomox/MetalFXNative)
+- [RuriMeiko/macos-gpu-vm-lab](https://github.com/RuriMeiko/macos-gpu-vm-lab)
+- [Rush-Auto-Works/aim-racestudio3-mac](https://github.com/Rush-Auto-Works/aim-racestudio3-mac)
+- [ryanle1203/m2wgame](https://github.com/ryanle1203/m2wgame)
+- [rycex1/nvmac](https://github.com/rycex1/nvmac) (2 links)
+- [S3bRR/Scotch](https://github.com/S3bRR/Scotch) (2 links)
+- [Sahilg93/arm64-recompiler](https://github.com/Sahilg93/arm64-recompiler)
+- [saimeda32/looprail](https://github.com/saimeda32/looprail)
+- [SaintChris/la-noire-apple-silicon](https://github.com/SaintChris/la-noire-apple-silicon)
+- [salexpro/bfme2-mac](https://github.com/salexpro/bfme2-mac)
+- [samdoidge/uo-outlands-mac](https://github.com/samdoidge/uo-outlands-mac)
+- [samdotson61/L4D2-launcher](https://github.com/samdotson61/L4D2-launcher)
+- [SamiCakiral/Aion2MacBridge](https://github.com/SamiCakiral/Aion2MacBridge)
+- [samoylenkodmitry/cranvr-game-support](https://github.com/samoylenkodmitry/cranvr-game-support)
+- [sanshi19910324/March7thAssistant-Yaagl-macOS](https://github.com/sanshi19910324/March7thAssistant-Yaagl-macOS)
+- [SaraSalemAI/freellmpool](https://github.com/SaraSalemAI/freellmpool)
+- [saxlamen/Lumen](https://github.com/saxlamen/Lumen)
+- [scarletnx/ScarletNX](https://github.com/scarletnx/ScarletNX)
+- [Scion-Project/hackios-xnu-kernel](https://github.com/Scion-Project/hackios-xnu-kernel)
+- [scrapy/scrapy](https://github.com/scrapy/scrapy)
+- [seandavi/scriptorium](https://github.com/seandavi/scriptorium)
+- [seastwood/Nokcandu](https://github.com/seastwood/Nokcandu)
+- [seastwood/Nokcandu-Profiles](https://github.com/seastwood/Nokcandu-Profiles)
+- [secretpray/Black](https://github.com/secretpray/Black)
+- [secretpray/burnout-revenge](https://github.com/secretpray/burnout-revenge)
+- [sembsa/cs2-macos-d3dmetal](https://github.com/sembsa/cs2-macos-d3dmetal)
+- [SergioB/d2r-macos-wine-fix](https://github.com/SergioB/d2r-macos-wine-fix) (2 links)
+- [Sevyls/st-armada1-porting-kit-fix](https://github.com/Sevyls/st-armada1-porting-kit-fix)
+- [shader-slang/slang](https://github.com/shader-slang/slang)
+- [shadexternals/mesa-kosmickrisp](https://github.com/shadexternals/mesa-kosmickrisp)
+- [Shagg88/COGBox](https://github.com/Shagg88/COGBox)
+- [Shagulka/mac32](https://github.com/Shagulka/mac32)
+- [shiaho777/MacBottle](https://github.com/shiaho777/MacBottle) (2 links)
+- [shirty445/NotProton](https://github.com/shirty445/NotProton)
+- [ShizCalev/cnc-ddraw](https://github.com/ShizCalev/cnc-ddraw)
+- [ShrugalVinod/Crucible](https://github.com/ShrugalVinod/Crucible)
+- [shyim/openxcloud](https://github.com/shyim/openxcloud)
+- [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)
+- [Sikarugir-App/Engines](https://github.com/Sikarugir-App/Engines) (3 links)
+- [Sikarugir-App/Sikarugir](https://github.com/Sikarugir-App/Sikarugir) (3 links)
+- [sirdankdabs/bo2-plutonium-macos](https://github.com/sirdankdabs/bo2-plutonium-macos)
+- [sirdankdabs/siliconium](https://github.com/sirdankdabs/siliconium) (2 links)
+- [sivikee/macnative](https://github.com/sivikee/macnative)
+- [SkyworkAI/DeepResearchAgent](https://github.com/SkyworkAI/DeepResearchAgent)
+- [slavich33/native-game-ports](https://github.com/slavich33/native-game-ports)
+- [SlopSurfer4444/VibeWine](https://github.com/SlopSurfer4444/VibeWine)
+- [sno-ai/sno-station](https://github.com/sno-ai/sno-station)
+- [snwfdhmp/awesome-ralph](https://github.com/snwfdhmp/awesome-ralph)
+- [solsticegamestudios/GModPatchTool](https://github.com/solsticegamestudios/GModPatchTool)
+- [sonic2kk/steamtinkerlaunch](https://github.com/sonic2kk/steamtinkerlaunch)
+- [sowoky/osxeql](https://github.com/sowoky/osxeql)
+- [SpeedBreakerProject/speedbreaker-carbon](https://github.com/SpeedBreakerProject/speedbreaker-carbon)
+- [sstephen-arch/ferry](https://github.com/sstephen-arch/ferry)
+- [stablyai/orca](https://github.com/stablyai/orca)
+- [Stallion77RepoOfficial/GooseHUB](https://github.com/Stallion77RepoOfficial/GooseHUB)
+- [Starry-Sky-Federation/ssf-play](https://github.com/Starry-Sky-Federation/ssf-play)
+- [startergo/homebrew-qemu-virgl-kosmickrisp](https://github.com/startergo/homebrew-qemu-virgl-kosmickrisp)
+- [steelbrain/metal2vulkan](https://github.com/steelbrain/metal2vulkan)
+- [StevenMXZ/Winlator-Ludashi](https://github.com/StevenMXZ/Winlator-Ludashi)
+- [StikDebug/StikDebug](https://github.com/StikDebug/StikDebug)
+- [StikDebug/StikJIT](https://github.com/StikDebug/StikJIT)
+- [stoicswe/Endfield_FineWine](https://github.com/stoicswe/Endfield_FineWine) (4 links)
+- [StonkGuy/eac-arm64-emulation-poc](https://github.com/StonkGuy/eac-arm64-emulation-poc) (2 links)
+- [StonkGuy/FEX](https://github.com/StonkGuy/FEX) (2 links)
+- [StonkGuy/steamac](https://github.com/StonkGuy/steamac)
+- [stuffbucket/winvm](https://github.com/stuffbucket/winvm)
+- [stuffbucket/winvm.git](https://github.com/stuffbucket/winvm.git)
+- [SubmitGame/awesome-decomp-games](https://github.com/SubmitGame/awesome-decomp-games)
+- [sudtanj/zilong-router](https://github.com/sudtanj/zilong-router)
+- [swonyu/mac-gaming](https://github.com/swonyu/mac-gaming)
+- [synion/mac-wine-games](https://github.com/synion/mac-wine-games)
+- [t0b1kent/macrunner-app](https://github.com/t0b1kent/macrunner-app) (2 links)
+- [TablePlus/VMPal-issue-tracker](https://github.com/TablePlus/VMPal-issue-tracker)
+- [takeaship/nixpkgs](https://github.com/takeaship/nixpkgs)
+- [talhabalaj/pufflet](https://github.com/talhabalaj/pufflet)
+- [TalhaMudo/NFSU2Recomp](https://github.com/TalhaMudo/NFSU2Recomp)
+- [tarikbc/macgames](https://github.com/tarikbc/macgames)
+- [tdemers218/ror2-mac-mod-manager](https://github.com/tdemers218/ror2-mac-mod-manager)
+- [texcut/Good-Gameble-Games](https://github.com/texcut/Good-Gameble-Games)
+- [tezbo/playscribe](https://github.com/tezbo/playscribe)
+- [The-Sequence/aero-on-apple-silicon](https://github.com/The-Sequence/aero-on-apple-silicon)
+- [thebcd69/bcd-games](https://github.com/thebcd69/bcd-games)
+- [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) (2 links)
+- [TheeHorse/SAGE-Unlocked](https://github.com/TheeHorse/SAGE-Unlocked)
+- [therealjkvalentine/i76-everywhere](https://github.com/therealjkvalentine/i76-everywhere) (3 links)
+- [TheSTouch/x86-64-Arm64-Port](https://github.com/TheSTouch/x86-64-Arm64-Port) (3 links)
+- [thevermin/VRmin](https://github.com/thevermin/VRmin)
+- [tholtman1-del/flipside-mac-fix](https://github.com/tholtman1-del/flipside-mac-fix)
+- [tholtman1-del/witcher3-mac-hdr-fix](https://github.com/tholtman1-del/witcher3-mac-hdr-fix)
+- [tigercommander131/cellar](https://github.com/tigercommander131/cellar)
+- [TimDarcet/MetalSharp](https://github.com/TimDarcet/MetalSharp)
+- [timkurvers/macos-game-patches](https://github.com/timkurvers/macos-game-patches)
+- [TimmyTurner51/fh6-wine-fex](https://github.com/TimmyTurner51/fh6-wine-fex)
+- [TLin-Y/SteamAnyAspectRatioMods](https://github.com/TLin-Y/SteamAnyAspectRatioMods)
+- [Tom94/vk-spoof-gpu](https://github.com/Tom94/vk-spoof-gpu)
+- [tonianev/uncork](https://github.com/tonianev/uncork)
+- [Traverse-Research/saxaboom](https://github.com/Traverse-Research/saxaboom)
+- [triscuitcircuit/Newt](https://github.com/triscuitcircuit/Newt)
+- [trollzem/Lumen](https://github.com/trollzem/Lumen)
+- [trsnaqe/protondb-community-api](https://github.com/trsnaqe/protondb-community-api) (2 links)
+- [Trsnaqe/protondb-community-api](https://github.com/Trsnaqe/protondb-community-api)
+- [truwa/doom2016-launcher](https://github.com/truwa/doom2016-launcher)
+- [TryGhost/Ghost](https://github.com/TryGhost/Ghost)
+- [tsukasa-art/swingby-dxvk](https://github.com/tsukasa-art/swingby-dxvk)
+- [tsukasa-art/swingby-wine](https://github.com/tsukasa-art/swingby-wine)
+- [TxCsOffc/mesa-kosmickrisp](https://github.com/TxCsOffc/mesa-kosmickrisp)
+- [utmapp/d3dmetal-native](https://github.com/utmapp/d3dmetal-native)
+- [utmapp/mesa](https://github.com/utmapp/mesa) (4 links)
+- [utmapp/qemu](https://github.com/utmapp/qemu)
+- [utmapp/UTM](https://github.com/utmapp/UTM) (6 links)
+- [utmapp/viogpu-wddm](https://github.com/utmapp/viogpu-wddm) (2 links)
+- [uucz/moyu](https://github.com/uucz/moyu)
+- [UzenUPoZiTiV4ik/fsr4-native-macos](https://github.com/UzenUPoZiTiV4ik/fsr4-native-macos) (8 links)
+- [vahokif/i26](https://github.com/vahokif/i26)
+- [vakesz/TrackMania-MacOS](https://github.com/vakesz/TrackMania-MacOS) (2 links)
+- [ValveSoftware/D3DMetal](https://github.com/ValveSoftware/D3DMetal) (2 links)
+- [ValveSoftware/DXMT.git](https://github.com/ValveSoftware/DXMT.git)
+- [ValveSoftware/Proton](https://github.com/ValveSoftware/Proton) (9 links)
+- [VanDung-dev/highball_fg2x](https://github.com/VanDung-dev/highball_fg2x)
+- [vasist15-source/nfs-carbon-mac](https://github.com/vasist15-source/nfs-carbon-mac)
+- [vec715/enfusion-dxgi-fix](https://github.com/vec715/enfusion-dxgi-fix)
+- [VedCloud/Meteor-Lake-Xe-LPG-Metal-Graphics](https://github.com/VedCloud/Meteor-Lake-Xe-LPG-Metal-Graphics)
+- [VellBlue/varco](https://github.com/VellBlue/varco)
+- [Vexp-ai/horizon](https://github.com/Vexp-ai/horizon)
+- [videre-project/MTGO-OSX](https://github.com/videre-project/MTGO-OSX)
+- [Vita3K/Vita3K](https://github.com/Vita3K/Vita3K)
+- [vladddanyliuk/ori-mac-launcher](https://github.com/vladddanyliuk/ori-mac-launcher)
+- [vnahornyi/GameHub-MacOS-Game-Fixes](https://github.com/vnahornyi/GameHub-MacOS-Game-Fixes)
+- [voidism/Lookback-Lens](https://github.com/voidism/Lookback-Lens)
+- [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills)
+- [Voqii/wine-cx-mac](https://github.com/Voqii/wine-cx-mac)
+- [vrizo/mafia-mac-kit](https://github.com/vrizo/mafia-mac-kit)
+- [vs-sr-dev/keitai-talesoftactics-doc](https://github.com/vs-sr-dev/keitai-talesoftactics-doc)
+- [W1nkelnet/MacProton](https://github.com/W1nkelnet/MacProton)
+- [Wanli-Go/bo3-macos-fix](https://github.com/Wanli-Go/bo3-macos-fix)
+- [wanxingai/LightAgent](https://github.com/wanxingai/LightAgent)
+- [Wanzho/mcd2-crossover](https://github.com/Wanzho/mcd2-crossover)
+- [webmonarch/crossover-dx12-fix](https://github.com/webmonarch/crossover-dx12-fix)
+- [wesleydavd-coder/CrossMac26](https://github.com/wesleydavd-coder/CrossMac26)
+- [wh1ter0se69/GeneralsVanguard](https://github.com/wh1ter0se69/GeneralsVanguard)
+- [what256/Caskrun](https://github.com/what256/Caskrun)
+- [Whisky-App/whisky](https://github.com/Whisky-App/whisky)
+- [Whisky-App/Whisky](https://github.com/Whisky-App/Whisky)
+- [whyAm-i/Forza-Horizon-4-patches-for-mac](https://github.com/whyAm-i/Forza-Horizon-4-patches-for-mac)
+- [wiesson/mac-gaming](https://github.com/wiesson/mac-gaming)
+- [willfaust/dxmt](https://github.com/willfaust/dxmt) (2 links)
+- [willfaust/FEX](https://github.com/willfaust/FEX)
+- [willfaust/Madeira](https://github.com/willfaust/Madeira)
+- [WineAndAqua/rosettax87](https://github.com/WineAndAqua/rosettax87)
+- [wkbevill-svg/fellowship-on-mac](https://github.com/wkbevill-svg/fellowship-on-mac)
+- [wn6nmtk6r7-wq/Apple-Silicon-DX12-Atomic64](https://github.com/wn6nmtk6r7-wq/Apple-Silicon-DX12-Atomic64)
+- [wolfpld/tracy](https://github.com/wolfpld/tracy)
+- [Wooloomooloo2/bloodborne_mac_port](https://github.com/Wooloomooloo2/bloodborne_mac_port)
+- [WorkingPrinciple/calimocho](https://github.com/WorkingPrinciple/calimocho)
+- [wormeyman/core-keeper-crossover-save-fix](https://github.com/wormeyman/core-keeper-crossover-save-fix)
+- [wowlocal/waypoint-launcher](https://github.com/wowlocal/waypoint-launcher)
+- [x1xhlol/system-prompts-and-models-of-ai-tools](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools)
+- [xDPixel/AR-Companion-Releases](https://github.com/xDPixel/AR-Companion-Releases)
+- [Xipzer/mac-windows-gaming](https://github.com/Xipzer/mac-windows-gaming)
+- [xorbitsai/inference](https://github.com/xorbitsai/inference)
+- [xSeraphic/Sili](https://github.com/xSeraphic/Sili)
+- [xvferxedd/fh5-d3dmetal-fix](https://github.com/xvferxedd/fh5-d3dmetal-fix)
+- [yaagl/yet-another-anime-game-launcher](https://github.com/yaagl/yet-another-anime-game-launcher) (6 links)
+- [YannG75/MetalBridge](https://github.com/YannG75/MetalBridge)
+- [YesStonksMan/cuvee](https://github.com/YesStonksMan/cuvee)
+- [yigit353/prototype2-crossover-macos](https://github.com/yigit353/prototype2-crossover-macos)
+- [yoske7062/wynix](https://github.com/yoske7062/wynix)
+- [ysrdevs/nightcity-console-mac](https://github.com/ysrdevs/nightcity-console-mac)
+- [Yuki-fox/aion2-wine-compat](https://github.com/Yuki-fox/aion2-wine-compat)
+- [yuvve/yeda](https://github.com/yuvve/yeda)
+- [zabozhane/winemac](https://github.com/zabozhane/winemac)
+- [Zagrios/Obelisk](https://github.com/Zagrios/Obelisk) (4 links)
+- [Zagrios/voile](https://github.com/Zagrios/voile)
+- [Zagrios/Voile](https://github.com/Zagrios/Voile)
+- [Zagrios/voile-lkd](https://github.com/Zagrios/voile-lkd)
+- [ZahinTapadar/intravenous2-crossover-fix](https://github.com/ZahinTapadar/intravenous2-crossover-fix)
+- [zainnmiann/gta4-macos](https://github.com/zainnmiann/gta4-macos)
+- [Zard-Studios/r2modmac](https://github.com/Zard-Studios/r2modmac)
+- [zef334/kosmickrisp-dxvk](https://github.com/zef334/kosmickrisp-dxvk)
+- [zienert/freequay](https://github.com/zienert/freequay)
+- [Zig1375/EscApp-Runtime](https://github.com/Zig1375/EscApp-Runtime) (2 links)
+- [Zig1375/Plaviox](https://github.com/Zig1375/Plaviox)
+- [zilliztech/VectorDBBench](https://github.com/zilliztech/VectorDBBench)
+- [zortos293/Lichii](https://github.com/zortos293/Lichii)
+- [Zoverions/AXIOM-MESH](https://github.com/Zoverions/AXIOM-MESH)
+- [zschwendi/titanfall2-apple](https://github.com/zschwendi/titanfall2-apple)
+- [zzoko/arc-raiders-macos-compatibility](https://github.com/zzoko/arc-raiders-macos-compatibility) (2 links)
+- [zzoko/mac-gaming-compatibility](https://github.com/zzoko/mac-gaming-compatibility) (2 links)
+- [zzoko/the-finals-macos-compatibility](https://github.com/zzoko/the-finals-macos-compatibility) (2 links)
+
+## Other sources (680 pages on 303 sites)
+
+- **0xzr.github.io**
+  - https://0xzr.github.io/freellmpool/
+  - https://0xzr.github.io/freellmpool/capacity-management.html
+  - https://0xzr.github.io/freellmpool/free-llm-api-providers-list.html
+- **80.lv**
+  - https://80.lv/articles/delta-force-installs-kernel-level-spyware-anti-cheat-on-your-pc
+- **9to5mac.com**
+  - https://9to5mac.com/2026/07/16/windows-games-run-better-than-ever-on-macs-officially-or-unofficially/
+- **\S+?**
+  - https://\S+?
+- **agentic-ai-wiki.vercel.app**
+  - https://agentic-ai-wiki.vercel.app/deep-dives/context-compaction
+- **agentic.ai**
+  - https://agentic.ai/what-is-agentic-ai
+- **ai-gateway.kilo.ai**
+  - https://ai-gateway.kilo.ai/api/v1
+- **aiengineerguide.com**
+  - https://aiengineerguide.com/til/firecrawl-free-search-api/
+- **alternativeto.net**
+  - https://alternativeto.net/news/2026/1/heroic-games-launcher-2-19-brings-zoom-games-integration-dxmt-support-on-macos-and-more
+  - https://alternativeto.net/news/2026/2/crossover-26-released-with-wine-11-ntsync-on-linux-and-support-for-many-new-games-on-mac
+- **amiibodoctor.com**
+  - https://amiibodoctor.com/2026/10/15/all-decompilation-pc-ports-of-retro-games-listed/
+- **andrew.ooo**
+  - https://andrew.ooo/posts/ollama-mlx-apple-silicon-review/
+- **api.anthropic.com**
+  - https://api.anthropic.com/api/oauth/usage
+- **api.firecrawl.dev**
+  - https://api.firecrawl.dev/v2/search
+- **api.marginalia.nu**
+  - https://api.marginalia.nu/public/search/{urllib.parse.quote(q
+- **api.you.com**
+  - https://api.you.com/mcp?profile=free
+- **apify.com**
+  - https://apify.com/accountable_eel/steam-app-lookup/examples/steam-app-lookup-check-platform-support-before-recommending.md
+  - https://apify.com/maximedupre/protondb.md
+- **apple.gadgethacks.com**
+  - https://apple.gadgethacks.com/how-to/how-to-play-windows-games-on-m5-max-mac-studio-guide/
+  - https://apple.gadgethacks.com/news/apple-game-porting-toolkit-4-how-windows-games-on-mac-got-a-66-speed-boost/
+  - https://apple.gadgethacks.com/news/crossover-26-brings-helldivers-2-to-mac-gaming/
+- **applegamingwiki.com**
+  - https://applegamingwiki.com/wiki/A_Dance_of_Fire_and_Ice
+  - https://applegamingwiki.com/wiki/BeamNG.drive
+  - https://applegamingwiki.com/wiki/CrossOver
+  - https://applegamingwiki.com/wiki/Crypt_of_the_NecroDancer
+  - https://applegamingwiki.com/wiki/Elite_Dangerous:_Odyssey
+  - https://applegamingwiki.com/wiki/Palworld
+  - https://applegamingwiki.com/wiki/Red_Dead_Redemption_2
+  - https://applegamingwiki.com/wiki/Satisfactory
+  - https://applegamingwiki.com/wiki/Team_Fortress_2
+  - https://www.applegamingwiki.com/wiki/CrossOver
+  - https://www.applegamingwiki.com/wiki/Deadlock
+  - https://www.applegamingwiki.com/wiki/Dragon%27s_Dogma:_Dark_Arisen
+  - https://www.applegamingwiki.com/wiki/Geometry_Dash
+  - https://www.applegamingwiki.com/wiki/God_of_War_Ragnarök
+  - https://www.applegamingwiki.com/wiki/The_Outer_Worlds
+  - https://www.applegamingwiki.com/wiki/Trails_in_the_Sky_1st_Chapter
+- **appleinsider.com**
+  - https://appleinsider.com/articles/26/02/10/crossover-26-update-adds-compatibility-for-blockbuster-expedition-33-and-helldivers-2
+  - https://appleinsider.com/articles/26/06/08/game-porting-toolkit-4-ushers-in-support-for-agentic-coding
+  - https://appleinsider.com/articles/26/06/11/crossover-a-windows-to-mac-gaming-tool-goes-apple-silicon-only
+  - https://appleinsider.com/articles/26/07/31/first-apple-silicon-native-crossover-build-in-testing-as-rosettas-end-nears
+- **appletoolbox.com**
+  - https://appletoolbox.com/how-to-run-windows-games-on-mac-wine-crossover-and-parallels-compared/
+- **arxiv.org**
+  - http://arxiv.org/abs/2611.15569v1
+  - http://arxiv.org/abs/2611.15671v1
+  - http://arxiv.org/abs/2611.16426v1
+  - http://arxiv.org/abs/2611.16928v1
+  - http://arxiv.org/abs/2611.17526v1
+  - https://arxiv.org/abs/2402.09688
+  - https://arxiv.org/abs/2410.10762
+  - https://arxiv.org/abs/2602.16873
+  - https://arxiv.org/abs/2606.09498
+  - https://arxiv.org/abs/2606.10209
+  - https://arxiv.org/abs/2609.33974
+  - https://arxiv.org/abs/2609.34017
+  - https://arxiv.org/abs/2609.34136
+  - https://arxiv.org/abs/2609.35279
+  - https://arxiv.org/pdf/2109.06132
+  - https://arxiv.org/pdf/2603.07670
+  - https://arxiv.org/pdf/2603.16171v1.pdf
+  - https://arxiv.org/pdf/2604.15484
+  - https://arxiv.org/pdf/2607.08032
+- **augmentcode.com**
+  - https://augmentcode.com/guides/git-worktrees-parallel-ai-agent-execution
+  - https://augmentcode.com/learn/garry-tan-gstack-claude-code
+- **awesome.ecosyste.ms**
+  - https://awesome.ecosyste.ms/projects/github.com%2Frocketride-org%2Frocketride-server
+- **bbs.archlinux.org**
+  - https://bbs.archlinux.org/viewtopic.php?id=265484
+- **besthub.dev**
+  - https://www.besthub.dev/articles/highball-open-source-mac-gaming-tool-queries-compatibility-db-before-80gb-downloads-84022482ca2d
+- **betanews.com**
+  - https://betanews.com/2025/03/11/crossover-25-makes-gaming-on-macos-and-linux-even-better-could-it-help-gamers-ditch-windows-11/
+- **bilibili.com**
+  - https://www.bilibili.com/read/cv51593276
+- **bing.com**
+  - https://www.bing.com/search?q={qq_web}
+- **blakecrosley.com**
+  - https://blakecrosley.com/blog/game-porting-toolkit-4-agentic
+  - https://blakecrosley.com/es/blog/ai-agent-memory-architecture
+- **blendlogic.com**
+  - https://blendlogic.com/posts/crossover-arm64-fex-mac-gaming.html
+- **blockrun.ai**
+  - https://blockrun.ai/api/v1
+  - https://blockrun.ai/signal/free-llm-api-no-key-models-you-can-curl
+- **blog.apps.deals**
+  - https://blog.apps.deals/whisky-alternatives-mac
+- **blog.clawsouls.ai**
+  - https://blog.clawsouls.ai/posts/fts-vs-hybrid-memory-benchmark/
+- **blog.jetbrains.com**
+  - https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested/
+- **blog.kowatek.com**
+  - https://blog.kowatek.com/?p=90560
+- **borncity.com**
+  - https://borncity.com/news/crossover-27-codeweavers-streicht-intel-support-komplett/
+  - https://borncity.com/news/game-porting-toolkit-4-gta-v-laeuft-66-schneller-auf-dem-mac/
+  - https://borncity.com/news/mapc-1-1-3-beta-steam-epic-games-und-gog-in-einer-mac-app/
+  - https://www.borncity.com/news/mesa-26-2-vulkan-1-4-auf-apple-hardware-jetzt-offiziell-unterstuetzt/
+- **brokenbuilds.gg**
+  - https://brokenbuilds.gg/enshrouded/patch-notes/enshrouded-patch-notes
+- **bugs.winehq.org**
+  - https://bugs.winehq.org/rest/bug?component=winemac.drv&last_change_time=2026-09-01&include_fields=id
+  - https://bugs.winehq.org/show_bug.cgi?id=56478
+  - https://bugs.winehq.org/show_bug.cgi?id=58567
+- **buymeacoffee.com**
+  - https://buymeacoffee.com/RageMC
+- **cairographics.org**
+  - https://www.cairographics.org/releases/
+- **callmissed.com**
+  - https://www.callmissed.com/blog/hallucination-detection-techniques
+- **car-mechanic-simulator-2021.fandom.com**
+  - https://car-mechanic-simulator-2021.fandom.com/wiki/Car_Mechanic_Simulator_2021_Wiki
+  - https://car-mechanic-simulator-2021.fandom.com/wiki/Vehicles
+- **carette.xyz**
+  - https://www.carette.xyz/posts/deep_dive_into_crossover/
+- **cdn.jsdelivr.net**
+  - https://cdn.jsdelivr.net/gh/diegosouzapw/OmniRoute@main/docs/guides/SETUP_GUIDE.md
+- **cf.doesitarm.com**
+  - https://cf.doesitarm.com/app/crossover
+- **chatpaper.com**
+  - https://chatpaper.com/paper/269769
+- **checkfps.io**
+  - https://checkfps.io/en/fps-calculator/dragons-dogma-2/rtx-3060
+  - https://checkfps.io/en/fps-calculator/dragons-dogma-2/rtx-3080
+  - https://checkfps.io/en/fps-calculator/dragons-dogma-2/rx-6700-xt
+  - https://checkfps.io/en/fps-calculator/dragons-dogma-2/rx-6700m
+  - https://checkfps.io/en/fps-calculator/dragons-dogma-2/rx-6800-xt
+  - https://checkfps.io/en/fps-calculator/dragons-dogma-2/rx-7600
+- **chengjianglong.com**
+  - https://www.chengjianglong.com/ml/R-Prompt_Context_Harness_Graph_Engineering_SOTA_Updated.html
+- **claude.com**
+  - https://claude.com/claude-code
+- **claudeissues.com**
+  - https://claudeissues.com/issue/25629-bug-claude-code-cli-hangs-indefinitely-after-sending-result-event-in-stream-json
+  - https://claudeissues.com/issue/28827-oauth-token-refresh-fails-in-non-interactive-headless-mode
+  - https://claudeissues.com/issue/30930-bug-api-oauth-usage-endpoint-returns-persistent-429-for-claude-max-users-retry-a
+  - https://claudeissues.com/issue/31021-oauth-usage-api-api-oauth-usage-returns-persistent-429-rate-limit
+  - https://claudeissues.com/issue/31055-bug-usage-and-status-return-429-rate-limit-after-single-request
+  - https://claudeissues.com/issue/31319-statusline-usage-data-unavailable-with-multiple-concurrent-sessions-oauth-rate-l
+  - https://claudeissues.com/issue/31637-bug-api-oauth-usage-endpoint-aggressively-rate-limits-making-usage-monitoring-un
+  - https://claudeissues.com/issue/39700-bug-output-format-stream-json-intermittently-hangs-process-stops-producing-outpu
+  - https://claudeissues.com/issue/45133-rate-limits-seven-day-five-hour-missing-from-statusline-json-input
+  - https://claudeissues.com/issue/50777-claude-p-with-output-format-text-hangs-after-completing-mcp-servers-not-cleaned
+  - https://claudeissues.com/issue/65761-stale-oauth-refresh-token-causes-persistent-401-invalid-authentication-credentia
+- **clouddeck.app**
+  - https://clouddeck.app/blog/forza-horizon-6-mac/
+  - https://clouddeck.app/blog/starrupture-mac/
+  - https://clouddeck.app/blog/supermarket-together-mac/
+- **code.claude.com**
+  - https://code.claude.com/docs/en/statusline
+- **codemia.io**
+  - https://codemia.io/knowledge-hub/path/what_is_killed9_and_how_to_fix_in_macos_terminal
+- **codeweavers.com**
+  - https://codeweavers.com/blog/mjohnson/2024/9/25/but-wait-theres-more-preview-wine-917-d3dmetal-20-now-available
+  - https://codeweavers.com/blog/mjohnson/2025/3/11/experience-next-level-gaming-on-mac-with-crossover-25
+  - https://codeweavers.com/compatibility/crossover/dragons-dogma-2
+  - https://codeweavers.com/compatibility/crossover/forum/once-human?msg=312211
+  - https://codeweavers.com/compatibility/crossover/forum/the-elder-scrolls-online?msg=150790
+  - https://codeweavers.com/compatibility/crossover/the-quinfall
+  - https://codeweavers.com/compatibility/crossover/tips/metro-2033-redux/fix-missing-walls-glitchy-textures-2405
+  - https://www.codeweavers.com
+  - https://www.codeweavers.com/blog/jschmid/2026/02/24/crossover-preview-is-our-thank-you
+  - https://www.codeweavers.com/blog/mjohnson/2024/9/25/but-wait-theres-more-preview-wine-917-d3dmetal-20-now-available
+  - https://www.codeweavers.com/blog/mjohnson/2026/02/10/crossover-26-cures-artificial-incompatibility-with-windows-games-on-mac
+  - https://www.codeweavers.com/blog/mjohnson/2026/06/11/whats-in-and-whats-out-for-crossover-27
+  - https://www.codeweavers.com/blog/mjohnson/2026/06/whats-in-and-whats-out-for-crossover-27
+  - https://www.codeweavers.com/blog/mjohnson/2026/07/31/crossover-preview-the-right-to-bear-arm64-on-mac
+  - https://www.codeweavers.com/blog/mjohnson/2026/2
+  - https://www.codeweavers.com/blog/mjohnson/2026/2/10/crossover-26-cures-artificial-incompatibility-with-windows-games-on-mac
+  - https://www.codeweavers.com/blog/mjohnson/2026/5/18/finally-diablo-iv-and-overwatch-are-playable-with-crossover-261-macos-265
+  - https://www.codeweavers.com/blog/mjohnson/2026/6/11/whats-in-and-whats-out-for-crossover-27
+  - https://www.codeweavers.com/blog/mjohnson/2026/7/31/crossover-preview-the-right-to-bear-arm64-on-mac
+  - https://www.codeweavers.com/blog/mjohnson/2026/8/31/why-do-most-games-with-anti-cheat-not-work-with-crossover-mac
+  - https://www.codeweavers.com/compatibility/anti-cheat
+  - https://www.codeweavers.com/compatibility/crossover/aion-2
+  - https://www.codeweavers.com/compatibility/crossover/beamng
+  - https://www.codeweavers.com/compatibility/crossover/enshrouded
+  - https://www.codeweavers.com/compatibility/crossover/forum/007-first-light
+  - https://www.codeweavers.com/compatibility/crossover/forum/007-first-light?msg=353253
+  - https://www.codeweavers.com/compatibility/crossover/forum/007-first-light?msg=354049
+  - https://www.codeweavers.com/compatibility/crossover/forum/Supermarket_Together?msg=362321
+  - https://www.codeweavers.com/compatibility/crossover/forum/arma-reforger
+  - https://www.codeweavers.com/compatibility/crossover/forum/arma-reforger?msg=341265
+  - https://www.codeweavers.com/compatibility/crossover/forum/arma-reforger?msg=341384
+  - https://www.codeweavers.com/compatibility/crossover/forum/batman-arkham-asylum?msg=361622
+  - https://www.codeweavers.com/compatibility/crossover/forum/borderlands-4?msg=362020
+  - https://www.codeweavers.com/compatibility/crossover/forum/elite-dangerous
+  - https://www.codeweavers.com/compatibility/crossover/forum/grand-theft-auto-v?msg=309459
+  - https://www.codeweavers.com/compatibility/crossover/forum/jurassic-world-evolution-3?msg=354781
+  - https://www.codeweavers.com/compatibility/crossover/forum/metal-gear-solid-v-the-phantom-pain?msg=362007
+  - https://www.codeweavers.com/compatibility/crossover/forum/monster-hunter-wilds
+  - https://www.codeweavers.com/compatibility/crossover/forum/nier-automata?msg=353874
+  - https://www.codeweavers.com/compatibility/crossover/forum/rocket-league?msg=351547
+  - https://www.codeweavers.com/compatibility/crossover/forum/satisfactory?msg=351506
+  - https://www.codeweavers.com/compatibility/crossover/forum/snowrunner?msg=341266
+  - https://www.codeweavers.com/compatibility/crossover/forum/starrupture?msg=342791
+  - https://www.codeweavers.com/compatibility/crossover/forum/starrupture?msg=343583
+  - https://www.codeweavers.com/compatibility/crossover/forum/world-of-warships?msg=358452
+  - https://www.codeweavers.com/compatibility/crossover/forza-horizon-6
+  - https://www.codeweavers.com/compatibility/crossover/megabonk
+  - https://www.codeweavers.com/compatibility/crossover/mod-organizer-2-v244
+  - https://www.codeweavers.com/compatibility/crossover/rust
+  - https://www.codeweavers.com/compatibility/crossover/slay-the-spire-2
+  - https://www.codeweavers.com/compatibility/crossover/terraria
+  - https://www.codeweavers.com/compatibility/crossover/the-quinfall
+  - https://www.codeweavers.com/compatibility/crossover/tips/cities-skylines-ii/how-to-resolve-blank-screen-on-macos
+  - https://www.codeweavers.com/compatibility/crossover/tips/r2modman/add-winhttp-library-override-to-wine-settings
+  - https://www.codeweavers.com/compatibility/crossover/tips/runescape-dragonwilds/on-macos-use-d3dmetal
+  - https://www.codeweavers.com/compatibility/crossover/tips/the-quinfall/game-will-not-run
+  - https://www.codeweavers.com/compatibility/crossover/tips/thief-simulator/mouse-issues-on-macos
+  - https://www.codeweavers.com/compatibility/crossover/vortex-0168
+  - https://www.codeweavers.com/compatibility/crossover/vrchat
+  - https://www.codeweavers.com/compatibility/crossover/world-of-warships-china-edition
+- **codeweavers.helpjuice.com**
+  - https://codeweavers.helpjuice.com/en_US/anti-cheat
+- **codex.danielvaughan.com**
+  - https://codex.danielvaughan.com/2026/03/30/gstack-garry-tan-production-skills-toolkit/
+- **colincornaby.me**
+  - https://colincornaby.me/2023/06/mac-games-at-wwdc-2023
+- **community.intel.com**
+  - https://community.intel.com/t5/Intel-ARC-Graphics/Elite-Dangerous-crash-on-B580-with-6559-drivers/m-p/1668226
+- **community.pcgamingwiki.com**
+  - https://community.pcgamingwiki.com/files/file/3214-god-of-war-ragnarök-f16c-patch
+  - https://community.pcgamingwiki.com/files/file/4186-forza-horizon-5-d3dmetal-fix-for-crossover-mac/
+- **computerbase.de**
+  - https://www.computerbase.de/2024-03/dragons-dogma-2-benchmark-test/
+  - https://www.computerbase.de/2024-03/dragons-dogma-2-benchmark-test/2/
+  - https://www.computerbase.de/artikel/gaming/dragons-dogma-2-benchmark-test.87472/seite-2
+- **dataiku.com**
+  - https://www.dataiku.com/blog/best-llm-apis-for-developers
+- **dev.co**
+  - https://dev.co/ai/frameworks/caveman
+  - https://dev.co/ai/mcp/omniroute
+  - https://dev.co/ai/mcp/rocketride-server
+- **dev.to**
+  - https://dev.to/claudeguide/claude-api-error-handling-rate-limits-retries-patterns-4nbc
+  - https://dev.to/feed/barufa
+  - https://dev.to/ghost_gi_m/how-i-got-carx-street-running-on-a-mac-mini-m4-and-built-a-launcher-to-make-it-repeatable-i3f
+  - https://dev.to/morinaga/four-undocumented-steam-store-api-behaviors-every-game-directory-builder-should-know-3f63
+  - https://dev.to/mudassirworks/why-rate-limits-kill-your-ai-agents-in-production-and-the-patterns-that-actually-work-20n6
+  - https://dev.to/tomleelive/fts-vs-hybrid-memory-search-a-real-world-benchmark-54ka
+- **developer.apple.com**
+  - https://developer.apple.com/documentation/metalfx/mtlfxframeinterpolatorbase/uitexture.md
+  - https://developer.apple.com/documentation/metalfx/mtlfxframeinterpolatordescriptor.md
+  - https://developer.apple.com/download/all/?q=Game%20Porting%20Toolkit
+  - https://developer.apple.com/forums/tags/game-porting-toolkit
+  - https://developer.apple.com/forums/tags/graphics-and-games
+  - https://developer.apple.com/forums/thread/695591
+  - https://developer.apple.com/forums/thread/724896
+  - https://developer.apple.com/forums/thread/733033
+  - https://developer.apple.com/forums/thread/785451
+  - https://developer.apple.com/forums/thread/813845
+  - https://developer.apple.com/forums/thread/819513
+  - https://developer.apple.com/forums/thread/821733
+  - https://developer.apple.com/forums/thread/830692
+  - https://developer.apple.com/forums/thread/831017
+  - https://developer.apple.com/forums/thread/841302
+  - https://developer.apple.com/forums/thread/842758
+  - https://developer.apple.com/forums/thread/848400
+  - https://developer.apple.com/forums/thread/849969
+  - https://developer.apple.com/forums/thread/852816
+  - https://developer.apple.com/games/game-porting-toolkit/
+  - https://developer.apple.com/metal/capabilities/
+  - https://developer.apple.com/videos/play/wwdc2025/211
+- **developer.blender.org**
+  - https://developer.blender.org/docs/features/gpu/vulkan/kosmic_krisp/
+- **developer.valvesoftware.com**
+  - https://developer.valvesoftware.com/wiki/Command_line_options_(Steam
+  - https://developer.valvesoftware.com/wiki/Talk:Steam_browser_protocol
+- **developersdigest.tech**
+  - https://www.developersdigest.tech/blog/ai-api-rate-limit-retry-guide-2026
+- **digitalcitizen.com**
+  - https://www.digitalcitizen.com/article/how-fix-controller-issues-proton-experimental-linux-steam-deck
+- **discourse.nixos.org**
+  - https://discourse.nixos.org/t/x86-64-darwin-removal-and-wine/77532
+- **discussions.unity.com**
+  - https://discussions.unity.com/t/apple-rosetta-deprecation-and-your-mac-intel-based-games-what-to-do-and-when/1724774
+- **docs.anysite.io**
+  - https://docs.anysite.io/api-reference/steam/steamapps.md
+- **docs.bepinex.dev**
+  - https://docs.bepinex.dev/articles/advanced/proton_wine.html
+- **docs.cohere.com**
+  - https://docs.cohere.com/docs/rate-limits
+- **docs.getutm.app**
+  - https://docs.getutm.app/installation/ios/
+- **docs.github.com**
+  - https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories
+- **docs.letta.com**
+  - https://docs.letta.com/guides/agents/architectures/memgpt
+- **docs.mesa3d.org**
+  - https://docs.mesa3d.org/drivers/kosmickrisp.html
+- **docs.openclaw.ai**
+  - https://docs.openclaw.ai/concepts/memory-builtin.md
+- **docs.rs**
+  - https://docs.rs/cmdhub-shared/latest/cmdhub_shared/aci/constant.RRF_QUERY.html
+  - https://docs.rs/crate/aip-cli/latest/source/src/claude/usage.rs
+  - https://docs.rs/crate/bevy_metalfx/latest/source/src/lib.rs
+  - https://docs.rs/crate/cidre/0.16.0/source/src/mtl/fx/frame_interpolator.rs
+  - https://docs.rs/crate/cship/1.7.1/source/src/usage_limits.rs
+  - https://docs.rs/crate/semantic-memory/0.3.0
+  - https://docs.rs/crate/steam-webapi-rust-sdk/latest/source/src/store_steampowered_com/appdetails.rs
+- **docs.sidestore.io**
+  - https://docs.sidestore.io/docs/advanced/jit
+- **docs.steambrew.app**
+  - https://docs.steambrew.app/plugins/ts/client/src/enumerations/EAppAutoUpdateBehavior
+- **docs.vulkan.org**
+  - https://docs.vulkan.org/samples/latest/samples/performance/async_compute/README.html
+- **dragonsdogma.com**
+  - https://www.dragonsdogma.com/2/en-us/topics/update/
+- **drive.google.com**
+  - https://drive.google.com/file/d/1tE8T7TRjxYlZpw2qKaKWv9NneR6m7dP8/view
+- **dropreference.com**
+  - https://dropreference.com/en/benchmarks/dragons-dogma-2
+- **eip.gg**
+  - https://eip.gg/icarus/news/performance-optimizations-bug-fix-tips/
+- **en.gamegpu.com**
+  - https://en.gamegpu.com/test-gpu/rpgrolevye/dragon-s-dogma-2-test-gpu-cpu
+- **en.softonic.com**
+  - https://en.softonic.com/articles/arc-raiders-now-requires-denuvo-anti-cheat-for-all-players
+- **en.wikipedia.org**
+  - https://en.wikipedia.org/wiki/Car_Mechanic_Simulator_2021
+  - https://en.wikipedia.org/wiki/Kingdom_(South_Korean_TV_series
+- **enshrouded.com**
+  - https://enshrouded.com/en-US/news/category/hot-fixes
+  - https://enshrouded.com/en-US/news/category/patch-notes
+- **eu.wargaming.net**
+  - https://eu.wargaming.net/support/en/products/wows/article/15628
+- **feedback.vrchat.com**
+  - https://feedback.vrchat.com/bug-reports/p/macos-and-eac
+- **fex-emu.com**
+  - https://fex-emu.com/
+  - https://fex-emu.com/FEX-2406/
+  - https://fex-emu.com/FEX-2508/
+- **firecrawl.dev**
+  - https://www.firecrawl.dev/blog/best-free-web-search-apis
+- **forum.warthunder.com**
+  - https://forum.warthunder.com/t/rosetta-2-discontinue-soon-so-is-macos-player-of-war-thunder/316247
+- **forum.winehq.org**
+  - https://forum.winehq.org/viewtopic.php?p=132343
+  - https://forum.winehq.org/viewtopic.php?p=140089
+- **forums.elderscrollsonline.com**
+  - https://forums.elderscrollsonline.com/en/discussion/comment/8437026
+- **forums.factorio.com**
+  - https://forums.factorio.com/viewtopic.php?p=133379
+  - https://forums.factorio.com/viewtopic.php?p=376651
+- **forums.frontier.co.uk**
+  - https://forums.frontier.co.uk/threads/edo-on-a-mac-mini-m4.629790
+- **forums.homecomingservers.com**
+  - https://forums.homecomingservers.com/topic/43241-mac-news-wine-game-porting-toolkit
+- **forums.macrumors.com**
+  - https://forums.macrumors.com/threads/doom-2016-or-doom-eternal-on-m1-macs-via-crossover.2276856
+  - https://forums.macrumors.com/threads/kosmickrisp-a-new-vulkan-to-metal-compatibility-solution.2463210
+  - https://forums.macrumors.com/threads/macos-28-and-rosetta-2-rosetta-functionality-will-be-available-only-for-certain-older-unmaintained-games.2485450/
+  - https://forums.macrumors.com/threads/no-rosetta-2-from-macos-28-how-it-will-affect-docker-utm-whisky-wine-etc.2458776/
+  - https://forums.macrumors.com/threads/playhub-free-open-source-dashboard-for-steam-crossover-gaming-on-your-mac.2486345/
+- **forums.matrixgames.com**
+  - https://forums.matrixgames.com/viewtopic.php?t=414089
+- **forums.nexusmods.com**
+  - https://forums.nexusmods.com/topic/13462001-deployment-methods-documentation-possibly-incorrect/
+  - https://forums.nexusmods.com/topic/13533212-fixed-vortex-loads-not-displaying-macos-how-to-fix-and-a-simple-patch-process/
+- **forums.playdeadlock.com**
+  - https://forums.playdeadlock.com/threads/mac-os-compatibility.7973
+- **frankea.github.io**
+  - https://frankea.github.io/Whisky/
+- **freellmapi.co**
+  - https://freellmapi.co/free-llm-api-no-signup
+- **game8.co**
+  - https://game8.co/games/Dragons-Dogma-2/archives/448553
+- **gamedev.net**
+  - https://gamedev.net/news/1379-the-state-of-vulkan-on-apple-jan-2026/
+- **gamerfuzion.com**
+  - https://www.gamerfuzion.com/enshrouded-hotfix-1-0-0-3-patch-notes-crash-fixes-early-access-rewards-save-migration
+- **gamersnexus.net**
+  - https://gamersnexus.net/game-bench/1738-elite-dangerous-gpu-benchmark-4k-fps
+  - https://gamersnexus.net/game-benchmarks-graphics-guides/dragons-dogma-2-mess-gpu-cpu-benchmarks-bottlenecks-crashes
+- **gamertagzero.com**
+  - https://gamertagzero.com/running-dragons-dogma-2-on-linux-with-proton-tips/
+- **gamingonlinux.com**
+  - https://gamingonlinux.com/2024/12/delta-force-developer-mentions-they-will-look-at-supporting-steam-deck-linux
+  - https://gamingonlinux.com/2026/09/wardogs-developers-clarify-linux-support-via-proton-may-come-later
+  - https://www.gamingonlinux.com/2022/03/bungie-has-more-to-say-on-destiny-2-for-steam-deck-and-its-still-a-no/
+  - https://www.gamingonlinux.com/2023/02/d8vk-is-an-in-progress-implementation-of-direct3d-8-for-dxvk/
+  - https://www.gamingonlinux.com/2024/09/god-of-war-ragnarok-steam-deck-verified-needs-a-launch-option-for-desktop-linux/page=1/
+  - https://www.gamingonlinux.com/2026/01/ge-proton-10-29-released-with-updates-to-fex-wine-dxvk-and-a-few-game-fixes/
+  - https://www.gamingonlinux.com/2026/06/arc-raiders-is-broken-for-some-linux-steamos-players-but-a-fix-is-on-the-way
+  - https://www.gamingonlinux.com/2026/06/valve-update-proton-hotfix-for-arc-raiders-compatibility-on-linux-steamos
+  - https://www.gamingonlinux.com/2026/08/dead-by-daylight-will-be-testing-out-denuvo-anti-cheat-and-other-systems-soon
+  - https://www.gamingonlinux.com/2026/10/metro-2033-redux-and-metro-last-light-redux-next-gen-update-are-out-now/
+- **gethighball.com**
+  - https://gethighball.com/data/steam/526870.json
+  - https://gethighball.com/data/steam/<appid
+  - https://gethighball.com/games/satisfactory/
+- **getmulti.ai**
+  - https://getmulti.ai/
+- **gfinityesports.com**
+  - https://www.gfinityesports.com/article/dark-and-darker-best-performance-settings
+- **ggrecon.com**
+  - https://www.ggrecon.com/guides/valorant-mac
+- **gh.r-mj.com**
+  - https://gh.r-mj.com/LinuxDonald/XIV-on-Mac
+  - https://gh.r-mj.com/iamsyc/VoidDisplay
+  - https://gh.r-mj.com/xocialize/VirtualDisplayKit
+- **gigazine.net**
+  - https://gigazine.net/gsc_news/en/20260612-crossover-27-removes-legacy-support-mac-intel
+  - https://www.gigazine.net/news/20260612-crossover-27-removes-legacy-support-mac-intel/
+- **gist.github.com**
+  - https://gist.github.com/0xdevalias/a1b0a91207db8a6b966efa2091a7e5a6
+  - https://gist.github.com/Frityet/448a945690bd7c8cff5fef49daae858e
+  - https://gist.github.com/alanshutko/522231fa428c778273b7b3af221121ea
+  - https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+- **gitee.com**
+  - https://gitee.com/markhoo/system-prompts-and-models-of-ai-tools
+- **github-users.yhajoa.workers.dev**
+  - https://github-users.yhajoa.workers.dev/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Using-Heroic-on-a-Mac-computer
+- **github.com**
+  - https://github.com/Sikarugir-App
+  - https://github.com/WehniX-Launcher
+  - https://github.com/carlelies
+  - https://github.com/dmuiX
+  - https://github.com/vrizo/
+  - https://github.com/{name}
+  - https://github.com/{r}
+  - https://www.github.com/praydog/REFramework/issues/1045
+  - https://www.github.com/praydog/REFramework/issues/1056
+- **github\.com**
+  - https://github\.com/([^/
+- **gitlab.com**
+  - https://gitlab.com/armax9/OpenOVR
+  - https://gitlab.com/crossover-mac1/gitlab-profile
+- **gitlab.freedesktop.org**
+  - https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46529
+  - https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16974
+- **gitlab.winehq.org**
+  - https://gitlab.winehq.org/wine/wine/-/jobs/artifacts/master/raw/winetest64.exe?job=build-daily-winetest
+  - https://gitlab.winehq.org/wine/wine/-/raw/master/dlls/winemac.drv/macdrv_main.c
+  - https://gitlab.winehq.org/wine/wine/-/wikis/Building-Wine
+  - https://gitlab.winehq.org/wine/wine/-/wikis/MacOS-Building
+- **gog.com**
+  - https://www.gog.com/en/game/interstate76
+- **grapple.app**
+  - https://grapple.app/game/car-mechanic-simulator-2021
+- **habr.com**
+  - https://habr.com/ru/articles/995138
+- **heldgames.com**
+  - https://heldgames.com/guides/madeira-windows-games-iphone
+- **heroicgameslauncher.com**
+  - https://www.heroicgameslauncher.com/faq
+- **hn.algolia.com**
+  - https://hn.algolia.com/api/v1/search?query={qq}&hitsPerPage=3
+- **how2shout.com**
+  - https://www.how2shout.com/how-to/how-to-install-apple-game-porting-toolkit-gptk-on-macos.html
+- **hwcooling.net**
+  - https://www.hwcooling.net/wp-content/uploads/2021/03/cyberpunk-2077-patch-1-2-g69.html
+- **idownloadblog.com**
+  - https://www.idownloadblog.com/?p=901135
+- **idrewsomeshapes.ca**
+  - https://idrewsomeshapes.ca/posts/2025/12/building-wine-from-source-on-an-m2-mac
+- **ignitex-app.com**
+  - https://ignitex-app.com/blog/how-much-ram-mac-gaming
+- **igorslab.de**
+  - https://www.igorslab.de/en/apple-m4-max-surprises-with-strong-gaming-performance-in-alan-wake-2-even-without-native-support/
+- **illgaming.net**
+  - https://illgaming.net/how-i-got-counter-strike-2-running-at-60-fps-on-a-macbook-air-m1-using-crossover/
+- **imore.com**
+  - https://www.imore.com/gaming/even-with-game-porting-toolkit-crossover-235-isnt-mac-gamings-magic-solution-yet
+- **instagit.com**
+  - https://instagit.com/diegosouzapw/OmniRoute/what-is-the-licensing-for-the-omniroute-project/
+  - https://instagit.com/tirth8205/code-review-graph/relationship-fts5-full-text-search-vector-embeddings.md
+- **iphones.ru**
+  - https://iphones.ru
+  - https://www.iphones.ru/iNotes/protestiroval-novuyu-programmu-crossover-25-
+  - https://www.iphones.ru/iNotes/protestiroval-novuyu-programmu-crossover-25-dlya-zapuska-igr-na-mac-kak-rabotaet-red-dead-redemption-2-na-m1-i-m4
+  - https://www.iphones.ru/iNotes/proveril-kak-rabotayut-windows-igry-na-macos-27-fps-silno-vyros-no-kakoy-cenoy
+- **iphonesoft.fr**
+  - https://iphonesoft.fr/2026/06/15/gptk-4-macos-27-golden-gate-top-jouer-jeux-windows-mac-crossover
+- **iphonewired.com**
+  - https://www.iphonewired.com/common-problems/1175939/
+- **itch.io**
+  - https://itch.io/post/15344879
+- **ithinkdiff.com**
+  - https://www.ithinkdiff.com/game-porting-toolkit-4-gta-v-66-percent-performance-gain
+  - https://www.ithinkdiff.com/gaming-on-m1-max-macbook-pro-gta-v-cs-go-and-other-games-tested/
+  - https://www.ithinkdiff.com/notproton-steam-play-macos
+  - https://www.ithinkdiff.com/notproton-steam-play-macos/
+- **ithome.com**
+  - https://www.ithome.com/0/965/726.htm
+- **j3n0v4.github.io**
+  - https://j3n0v4.github.io/apple-silicon-llm-guide/
+  - https://j3n0v4.github.io/apple-silicon-llm-guide/benchmarks/tool-calling/
+  - https://j3n0v4.github.io/apple-silicon-llm-guide/guides/memory-management/
+  - https://j3n0v4.github.io/apple-silicon-llm-guide/workarounds/swap-impact/
+- **keengamer.com**
+  - https://www.keengamer.com/articles/guides/enshrouded-1-0-patch-notes-all-new-features-and-changes
+- **ko-fi.com**
+  - https://ko-fi.com/ragemc
+- **kocys.com**
+  - https://kocys.com/article/notproton-bridgeplay-windows-games-on-macos
+- **korben.info**
+  - https://korben.info/en/game-porting-toolkit-4-windows-games-smooth-mac.html
+- **legost.in**
+  - https://legost.in/en/open-source/system-prompts-and-models-of-ai-tools
+- **liminalfinds.com**
+  - https://liminalfinds.com/articles/freellmpool-one-local-faucet
+- **linuxcompatible.org**
+  - https://www.linuxcompatible.org/story/fex2610-released-avxvnni-support-and-diskcache-fixes
+- **linuxfr.org**
+  - https://linuxfr.org/news/hadron-le-futur-de-macos-court-circuite-tout-macos
+- **linuxiac.com**
+  - https://linuxiac.com/dxvk-3-1-1-brings-fixes-for-skyrim-se-rayman-3-and-more
+- **list.winehq.org**
+  - https://list.winehq.org/archives/list/wine-bugs@list.winehq.org/thread/AO5QSW6BOK3L7YNMN4QCOFQWRKJMOXIE/
+  - https://list.winehq.org/archives/list/wine-bugs@list.winehq.org/thread/WOSPHV53JGU6RPOGHBQFWOTDZOBHRPN2
+  - https://list.winehq.org/archives/list/wine-gitlab@list.winehq.org/message/HMBHW64KDGXRGMGROPTZ4PB65VQISWXE
+  - https://list.winehq.org/archives/list/wine-gitlab@list.winehq.org/thread/6NNYESMJ3UO2A5LZGXJ6ECEYO7TYFYZE
+  - https://list.winehq.org/archives/list/wine-gitlab@list.winehq.org/thread/KWRCSSA7RZ6ILPRO5L4DRJN463YIHKAU
+  - https://list.winehq.org/hyperkitty/list/wine-bugs@list.winehq.org/2024/9/?page=205
+  - https://list.winehq.org/hyperkitty/list/wine-bugs@list.winehq.org/thread/ABJ2NFFGBRRMBD3CAETTKFS2TWIB37VT/
+  - https://list.winehq.org/hyperkitty/list/wine-bugs@list.winehq.org/thread/GYJNV3B4CPHPN7SK547LPEZIQAVXCHG5/
+  - https://list.winehq.org/hyperkitty/list/wine-bugs@list.winehq.org/thread/ILFKRRLGG7M5SG4G2PW6IOOU7Y6DP6WS/
+  - https://list.winehq.org/hyperkitty/list/wine-bugs@list.winehq.org/thread/IVZ5MWU2Q6EQRTDMMTUPD3RBGQMNGS5M/
+  - https://list.winehq.org/mailman3/hyperkitty/list/wine-bugs@winehq.org/message/QLZTL56UM6ITQBTZZTKTNYHJDG7D4LB4
+  - https://list.winehq.org/mailman3/hyperkitty/list/wine-bugs@winehq.org/message/VC3HGD3RUPGSTMBWCMJMEER7EQVIBAYO
+  - https://list.winehq.org/mailman3/hyperkitty/list/wine-bugs@winehq.org/thread/U73C5VF4SPX76CXNSN7OHY6D4YDRXNKU
+  - https://list.winehq.org/mailman3/hyperkitty/list/wine-bugs@winehq.org/thread/WOSPHV53JGU6RPOGHBQFWOTDZOBHRPN2
+- **lists.apple.com**
+  - https://lists.apple.com/archives/darwin-dev/2005/Jun/msg00078.html
+  - https://lists.apple.com/archives/darwin-dev/2010/Jul/msg00013.html
+- **lunarg.com**
+  - https://www.lunarg.com/lunarg-achieves-vulkan-1-3-conformance-with-kosmickrisp-on-apple-silicon/
+  - https://www.lunarg.com/wp-content/uploads/2025/10/XDC-2025-KosmicKrisp-Overview.pdf
+  - https://www.lunarg.com/wp-content/uploads/2026/02/Richard-Wright-LunarG.pdf
+- **lutris.net**
+  - https://lutris.net/games/install/34705/view
+- **mac-emu.net**
+  - https://mac-emu.net/fr/emulateurs/ibm-pc/crossover
+- **macgamerhq.com**
+  - https://www.macgamerhq.com/?p=570444
+- **macgamingdb.app**
+  - https://macgamingdb.app
+  - https://macgamingdb.app/blog/how-to-play-windows-games-on-mac
+  - https://macgamingdb.app/games/1203620
+  - https://macgamingdb.app/games/356190
+  - https://macgamingdb.app/games/arc-raiders
+  - https://macgamingdb.app/games/battlefield-6
+  - https://macgamingdb.app/games/dead-by-daylight
+  - https://macgamingdb.app/games/dragon-s-dogma-2
+  - https://macgamingdb.app/games/grand-theft-auto-v-enhanced
+  - https://macgamingdb.app/games/overwatch-2
+  - https://macgamingdb.app/games/red-dead-redemption-2
+  - https://macgamingdb.app/games/supermarket-together
+  - https://macgamingdb.app/games/{warframe
+- **macmagazine.com.br**
+  - https://macmagazine.com.br/post/2026/07/31/crossover-27-ganha-versao-de-teste-com-suporte-a-chips-apple-silicon
+  - https://macmagazine.com.br/post/2026/07/31/crossover-27-ganha-versao-de-teste-com-suporte-a-chips-apple-silicon/
+- **macmost.com**
+  - https://macmost.com/setting-window-sizes-precisely-with-a-script.html
+- **macnativegames.com**
+  - https://macnativegames.com/games/
+- **macpaw.com**
+  - https://macpaw.com/explore/mac-gaming-guide
+  - https://macpaw.com/how-to/play-palworld-mac
+  - https://macpaw.com/mac-gaming-guide
+- **macresearch.org**
+  - https://macresearch.org/play-supermarket-together-mac/
+- **macrumors.com**
+  - https://macrumors.com/2026/10/20/skyrim-comes-to-apple-silicon-macs/
+- **macscripter.net**
+  - https://www.macscripter.net/t/finder-set-bounds-of-window-parameter-error/40847
+- **macstories.net**
+  - https://www.macstories.net/linked/snazzy-labs-puts-the-macs-upcoming-game-porting-toolkit-4-through-its-paces/
+- **mactech.com**
+  - https://www.mactech.com/2026/07/16/apples-game-porting-toolkit-4-beta-makes-the-mac-a-more-viable-gaming-platform
+- **macworld.com**
+  - https://macworld.com/article/2276922/crossover-for-mac-review.html
+  - https://www.macworld.com/article/3096249/slay-the-spire-2-review.html
+  - https://www.macworld.com/article/3189951/apples-latest-game-porting-toolkit-beta-changed-how-i-think-about-mac-gaming.html
+- **matthodges.com**
+  - https://matthodges.com/posts/2026-04-10-ai-politics-fault-tolerance/index.html
+- **mcpmarket.com**
+  - https://mcpmarket.com/tools/skills/moyu-anti-over-engineering-guardrail
+- **medium.com**
+  - https://medium.com/@tentenco/everything-claude-code-inside-the-82k-star-agent-harness-thats-dividing-the-developer-community-4fe54feccbc1
+- **metalsharpmac.com**
+  - https://metalsharpmac.com/
+- **mitsloan.mit.edu**
+  - https://mitsloan.mit.edu/ideas-made-to-matter/agentic-ai-explained
+- **mojeek.com**
+  - https://www.mojeek.com/services/search/web-search-api/
+- **mont127.github.io**
+  - https://mont127.github.io/MacNdCheese/
+- **moontheripper.github.io**
+  - https://moontheripper.github.io/RipperMoonKit/docs/gowr.md
+- **mybyways.com**
+  - https://mybyways.com/blog/updating-crossover-to-gameporting-toolkit-3-0
+- **nalar.dev**
+  - https://nalar.dev/reduce-llm-hallucinations-with-grounding-and-verification/
+- **nanoreview.net**
+  - https://nanoreview.net/en/gpu-compare/geforce-rtx-3060-mobile-vs-apple-m1-max-gpu-32-core
+- **nerdschalk.com**
+  - https://nerdschalk.com/?p=460410
+  - https://nerdschalk.com/play-mewgenics-on-mac-with-crossover-26-setup-mewgenics-with-compatibility-video-and-audio-fixes/
+- **newreleases.io**
+  - https://newreleases.io/project/github/gauthierpiarrette/highball/release/v0.10.28
+  - https://newreleases.io/project/github/mksglu/context-mode/release/v1.0.96
+- **news.google.com**
+  - https://news.google.com/rss/articles/CBMi1wFBVV95cUxPMlNJdnBmOE02Q2M2RlJxbVdKZFhEbHlzTTlMZmZSVF9MUnE3X09XdzZvTkFFN0tieWdxdzNRRURuSGJqTGpVck1kOHNaeURPbm50V3VXeTRVaVlHY0JKWjBxRUtOUHhSejU0MjVpSDFidV9KSkg4YnZSOEhBYXV6UTFablM2c3pBWmlRY3ZNX0ZrQ3NfNFk3Q3QyTVlsR2wybkptQ1RYc0dabW5QMXFMcVJ5a0dDMVM1N2hNUkJlMXR1eF82NkhLN0loUUlsVnBsSkRFR2F3dw
+  - https://news.google.com/rss/articles/CBMiowFBVV95cUxNeENwbzMwWkFqaVBZSzRTVU9ReUdCeXdONkdxYjdrazVhV3RucUI3RjZ6SzBkQ2JqSW14S3d1bmtIbXZBVzVxVFJiYlpZd0NFUS1QLUJ4ZUE5NkRNekttaXc4ZlRBLUoycXc4UXZZQUFOT3pMSlFCbXJ5T0E3ODM5eWhKZXJTdVJ5a1ZjRG1RaDVRXzdlVVhzSlhpMXVRSDQxTmtr
+- **news.ycombinator.com**
+  - https://news.ycombinator.com/item?id=49516232
+  - https://news.ycombinator.com/item?id={it.get(
+- **nexusmods.com**
+  - https://www.nexusmods.com/dragonsdogma2/mods/8/?tab=docs
+  - https://www.nexusmods.com/kingdomcomedeliverance2/articles/20
+- **noqta.tn**
+  - https://noqta.tn/en/blog/loop-engineering-ai-agents-developer-guide-2026
+- **notebookcheck.com**
+  - https://www.notebookcheck.com/Apple-M1-Max-32-Core-GPU-Grafikkarte-Benchmarks-und-Spezifikationen.581795.0.html
+  - https://www.notebookcheck.com/Dragon-s-Dogma-2-im-Test-Laptop-und-Desktop-Benchmarks.817563.0.html
+- **notebookcheck.net**
+  - https://www.notebookcheck.net/Black-Myth-Wukong-Hogwarts-Legacy-and-the-Witcher-3-run-at-60-FPS-on-macOS-Tahoe-26-with-Metal-4.1040850.0.html
+  - https://www.notebookcheck.net/Cyberpunk-2077-tested-on-M1-Air-M1-Max-M3-Max-and-M4-MacBook-Pro-Here-s-how-well-it-runs-on-each.1061925.0.html
+  - https://www.notebookcheck.net/Cyberpunk-AC-Shadows-on-Apple-M4-Max-Gaming-performance-comparable-to-the-RTX-5060-Laptop.1166765.0.html
+  - https://www.notebookcheck.net/Dragon-s-Dogma-2-review-Laptop-and-desktop-benchmarks.818860.0.html
+  - https://www.notebookcheck.net/Geek-discretion-advised-Apple-M1-Max-trails-behind-RTX-3080-Laptop-by-nearly-30-in-GFXBench-but-is-about-8-faster-than-RTX-3060-Laptop-mileage-varies-depending-on-considered-benchmarks.574178.0.html
+  - https://www.notebookcheck.net/Resident-Evil-Requiem-runs-at-70-FPS-on-Apple-silicon-despite-no-macOS-port.1241116.0.html
+  - https://www.notebookcheck.net/YouTuber-tests-macOS-26-Tahoe-gaming-update-as-Cyberpunk-2077-hits-60-FPS-on-MacBook-Pro-M1-Max-with-MetalFX.1034516.0.html
+- **noze.it**
+  - https://www.noze.it/en/insights/letta-memgpt/
+- **nullfx.github.io**
+  - https://nullfx.github.io/distiller-recipes/index.json
+- **oai.aihorde.net**
+  - https://oai.aihorde.net/v1
+- **oai.endpoints.kepler.ai.cloud.ovh.net**
+  - https://oai.endpoints.kepler.ai.cloud.ovh.net/v1
+  - https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models
+- **oanor.com**
+  - https://oanor.com/api/protondb-api
+- **ollama.com**
+  - https://ollama.com/blog/mlx-performance
+- **onlineservices.epicgames.com**
+  - https://onlineservices.epicgames.com/en-US/news/epic-online-services-launches-anti-cheat-support-for-linux-mac-and-steam-deck
+- **onorca.dev**
+  - https://www.onorca.dev/docs/telemetry
+- **openrouter.ai**
+  - https://openrouter.ai/blog/tutorials/free-llm-apis-compared/
+  - https://openrouter.ai/blog/tutorials/llm-api-rate-limits/
+  - https://openrouter.ai/docs/api/reference/limits
+- **opensource.apple.com**
+  - https://opensource.apple.com/source/xnu/xnu-1228/bsd/kern/posix_sem.c.auto.html
+- **opensourceforu.com**
+  - https://www.opensourceforu.com/2026/08/xodus-brings-native-pc-game-pass-support-to-linux-and-macos/
+- **opentools.ai**
+  - https://opentools.ai/resources/awesome-free-llm-apis
+- **pantheon-org.github.io**
+  - https://pantheon-org.github.io/agentic-context/analysis/juliusbrussee-caveman/
+  - https://pantheon-org.github.io/agentic-context/benchmarks/juliusbrussee-caveman/
+- **parallel.ai**
+  - https://parallel.ai/articles/best-free-web-search-api.md
+  - https://parallel.ai/learn/grounding-llm
+- **parallels.com**
+  - https://www.parallels.com
+- **partner.steamgames.com**
+  - https://partner.steamgames.com/doc/steamhardware/proton
+- **pasqualepillitteri.it**
+  - https://pasqualepillitteri.it/en/news/5720/ponytail-ai-skill-less-code
+- **paulthetall.com**
+  - https://www.paulthetall.com/porting-kit-4-beta-process-and-more-news-and-updates/
+- **pcgamebenchmarks.com**
+  - https://pcgamebenchmarks.com/game/dragons-dogma-ii-106103
+- **pcgamecheck.com**
+  - https://pcgamecheck.com/can-i-run/dragon-s-dogma-2/amd-radeon-rx-6700-xt
+- **pcgamer.com**
+  - https://www.pcgamer.com/games/nexus-mods-kills-its-multiplatform-mod-manager-in-favour-of-its-windows-only-vortex-app-we-were-competing-with-ourselves-instead-of-solving-the-actual-problems/
+  - https://www.pcgamer.com/uk/warzone-ricochet-kernel-anti-cheat/
+- **pcgameshardware.de**
+  - https://www.pcgameshardware.de/Dragons-Dogma-2-Spiel-73773/Specials/Review-Test-Benchmarks-Tuning-Tipps-1443565/
+  - https://www.pcgameshardware.de/Dragons-Dogma-2-Spiel-73773/Specials/Review-Test-Benchmarks-Tuning-Tipps-1443565/2/
+- **pcgamingwiki.com**
+  - https://www.pcgamingwiki.com/wiki/Dragon%27s_Dogma_2
+  - https://www.pcgamingwiki.com/wiki/Kingdom_Come:_Deliverance_II
+  - https://www.pcgamingwiki.com/wiki/Satisfactory
+- **pcmag.com**
+  - https://www.pcmag.com/reviews/steam-for-pc
+- **phoronix.com**
+  - https://phoronix.com/news/CrossOver-26
+  - https://phoronix.com/news/KosmicKrisp-Vulkan-1.4
+  - https://phoronix.com/news/VKD3D-1.14-Released
+  - https://phoronix.com/news/VKD3D-2.1-Released
+  - https://phoronix.com/news/Wine-11.20-Released
+  - https://phoronix.com/news/kosmickrisp-parity
+  - https://www.phoronix.com/news/Easy-Anti-Cheat-Linux
+  - https://www.phoronix.com/news/KosmicKrisp-Parity
+  - https://www.phoronix.com/news/KosmicKrisp-Vulkan-1.4-2026
+  - https://www.phoronix.com/news/Wine-11.19-Released
+- **pingcap.com**
+  - https://www.pingcap.com/?p=31661
+- **pixelport.app**
+  - https://pixelport.app
+- **pixelport.io**
+  - https://pixelport.io/game/car-mechanic-simulator-2021
+- **pkg.go.dev**
+  - https://pkg.go.dev/github.com/go-macos/virtualdisplay
+- **platform.claude.com**
+  - https://platform.claude.com/docs/en/api/rate-limits.md
+- **portkey.ai**
+  - https://portkey.ai/blog/retries-fallbacks-and-circuit-breakers-in-llm-apps/
+- **portnaut.com**
+  - https://portnaut.com/guides/dxmt-vs-d3dmetal-vs-dxvk/
+- **prajwalamte.github.io**
+  - https://prajwalamte.github.io/Production-AI-Patterns/patterns/reliability/circuit-breaker
+- **printserver.ink**
+  - https://printserver.ink/blog/box64-vs-fex/
+- **producthunt.com**
+  - https://www.producthunt.com/p/aikos-arcade/winmac-arcade-native
+- **protondb.com**
+  - https://protondb.com/api/v1/reports/summaries/526870.json
+  - https://protondb.com/app/526870
+  - https://protondb.com/news/report-exports-odbl
+  - https://www.protondb.com
+  - https://www.protondb.com/api/v1/reports/summaries/1190000.json
+  - https://www.protondb.com/api/v1/reports/summaries/1245620.json
+  - https://www.protondb.com/api/v1/reports/summaries/1771300.json
+  - https://www.protondb.com/api/v1/reports/summaries/2016590.json
+  - https://www.protondb.com/api/v1/reports/summaries/2054970.json
+  - https://www.protondb.com/api/v1/reports/summaries/2322010.json
+  - https://www.protondb.com/api/v1/reports/summaries/526870.json
+  - https://www.protondb.com/api/v1/reports/summaries/<appid
+  - https://www.protondb.com/api/v1/reports/summaries/{appId}.json
+  - https://www.protondb.com/api/v1/reports/summaries/{appid}.json
+  - https://www.protondb.com/app/1190000
+  - https://www.protondb.com/app/1203620
+  - https://www.protondb.com/app/1771300
+  - https://www.protondb.com/app/2016590
+  - https://www.protondb.com/app/2322010
+  - https://www.protondb.com/report/1190000
+  - https://www.protondb.com/users/217390895
+- **protondb.max-p.me**
+  - https://protondb.max-p.me/games/<appId
+- **protondb.schelstraete.org**
+  - https://protondb.schelstraete.org/
+  - https://protondb.schelstraete.org/api/v1/analysis/{appId}?user_gpu_vendor=amd&user_proton_version=10
+- **pub.towardsai.net**
+  - https://pub.towardsai.net/andrej-karpathy-killed-rag-or-did-he-the-llm-wiki-pattern-7824d876e790
+- **pypi.org**
+  - https://pypi.org/project/lithium-cli/
+  - https://pypi.org/project/py-memori/
+- **qdrant.tech**
+  - https://qdrant.tech/documentation/frameworks/rocketride/index.md
+- **raw.githubusercontent.com**
+  - https://raw.githubusercontent.com/AreWeAntiCheatYet/AreWeAntiCheatYet/HEAD/games.json
+  - https://raw.githubusercontent.com/AsherJN/recall/main/docs/HOW-IT-WORKS.md
+  - https://raw.githubusercontent.com/FEX-Emu/FEX/main/FEXCore/Readme.md
+  - https://raw.githubusercontent.com/FEX-Emu/FEX/main/docs/DeferredSignals.md
+  - https://raw.githubusercontent.com/GUNNA-at/sc-offline-mac/main/LICENSE
+  - https://raw.githubusercontent.com/GUNNA-at/sc-offline-mac/main/winegrid/grid.c
+  - https://raw.githubusercontent.com/GUNNA-at/sc-offline-mac/main/winegrid/install.sh
+  - https://raw.githubusercontent.com/GloriousEggroll/wine-ge-custom/master/README.md
+  - https://raw.githubusercontent.com/KhronosGroup/MoltenVK/main/README.md
+  - https://raw.githubusercontent.com/Mac-Neutron/MacNeutron/HEAD/dxmt/pins
+  - https://raw.githubusercontent.com/Mac-Neutron/MacNeutron/HEAD/wine-arm64/README.md
+  - https://raw.githubusercontent.com/Mac-Neutron/MacNeutron/HEAD/wine-arm64/deps.pins
+  - https://raw.githubusercontent.com/Mac-Neutron/MacNeutron/HEAD/wine-arm64/pins
+  - https://raw.githubusercontent.com/MathiasKowoll/MacGameFix/main/process-features.json
+  - https://raw.githubusercontent.com/Winetricks/winetricks/20260125/src/winetricks
+  - https://raw.githubusercontent.com/affaan-m/ECC/main/README.md
+  - https://raw.githubusercontent.com/athei/mach9/main/README.md
+  - https://raw.githubusercontent.com/enginefuture/mac-gaming-uncle/main/README.md
+  - https://raw.githubusercontent.com/frankea/Whisky/main/WhiskyKit/Sources/WhiskyKit/GameDatabase/Resources/GameDB.json
+  - https://raw.githubusercontent.com/macgameport/1launcher/main/cities-skylines-2/README.md
+  - https://raw.githubusercontent.com/notpop/steam-on-m1-wine/main/docs/building-for-games.md
+  - https://raw.githubusercontent.com/nullfx/distiller-recipes/main/recipes/guild-wars-2/dxvk.yaml
+  - https://raw.githubusercontent.com/raymondchins/Bridgeplay/main/README.md
+  - https://raw.githubusercontent.com/rocketride-org/rocketride-server/HEAD/README.md
+  - https://raw.githubusercontent.com/stablyai/orca/main/README.md
+  - https://raw.githubusercontent.com/{m.group(1
+- **recompendium.com**
+  - https://recompendium.com/en
+- **recompsoftware.com**
+  - https://recompsoftware.com/games/
+- **reddit.com**
+  - https://reddit.com/r/LocalLLaMA/comments/1xrw6uv/rustingstrata_vs_llamacpp_deepseekv41flash_q2_249
+  - https://reddit.com/r/LocalLLaMA/comments/1xxawbh/why_download_abliterated_flash_next_models_when
+  - https://reddit.com/r/LocalLLaMA/comments/1xxq01s/project_gemmac_gemma_123_multimodal_inference_in
+- **repopilot.app**
+  - https://repopilot.app/r/affaan-m/everything-claude-code
+- **satisfactory.wiki.gg**
+  - https://satisfactory.wiki.gg/wiki/Launch_arguments
+- **siliconscope.calidalab.ai**
+  - https://siliconscope.calidalab.ai/
+- **sj.qq.com**
+  - https://sj.qq.com/blog/1788338485000
+- **smartworld.it**
+  - https://www.smartworld.it/news/pixelport-giocare-mac-giochi-
+- **sourcepulse.org**
+  - https://www.sourcepulse.org/projects/2410662
+- **spacejock.com.au**
+  - https://www.spacejock.com.au/EliteFPS.html
+- **sportskeeda.com**
+  - https://www.sportskeeda.com/call-of-duty-game/can-play-warzone-macos
+- **sspai.com**
+  - https://sspai.com/post/102625
+- **steamcharts.com**
+  - https://steamcharts.com/top
+  - https://steamcharts.com/top/p.2
+- **steamcommunity.com**
+  - https://steamcommunity.com/app/1022310/discussions/0/2941369009266554491
+  - https://steamcommunity.com/app/1022310/discussions/0/3800526046836038742
+  - https://steamcommunity.com/app/1149460/discussions/0/3878221733397309170
+  - https://steamcommunity.com/app/2054970/discussions/0/4289187252719307834
+  - https://steamcommunity.com/app/2131640/discussions/0/4629231591254725028
+  - https://steamcommunity.com/app/236390/discussions/0/1727575977573751691
+  - https://steamcommunity.com/app/2709570/discussions/0/6929437446235892101
+  - https://steamcommunity.com/app/3527290/discussions/2/807971325890269211
+  - https://steamcommunity.com/app/3564740/discussions/0/684111558794942152/
+  - https://steamcommunity.com/app/440/discussions/0/4337599680244495245
+  - https://steamcommunity.com/app/504370/discussions/3/1318835718939502773/
+  - https://steamcommunity.com/app/921800/discussions/0/3040481757532449796/
+  - https://steamcommunity.com/discussions/forum/10/3758850762506490007
+  - https://steamcommunity.com/discussions/forum/2/3874842132562525248
+  - https://steamcommunity.com/groups/bartervg/discussions/1/133261907145234658
+- **steamdb.com**
+  - https://steamdb.com/en/articles/steam-family-sharing-complete-guide
+- **steamdb.info**
+  - https://steamdb.info/patchnotes/11392425
+  - https://steamdb.info/patchnotes/26082781
+- **stephango.com**
+  - https://stephango.com/vault
+- **store.steampowered.com**
+  - https://store.steampowered.com/
+  - https://store.steampowered.com/api/appdetails/?appids={appId}
+  - https://store.steampowered.com/api/appdetails?appids={appid}
+  - https://store.steampowered.com/api/appdetails?appids={appid}&filters=basic
+  - https://store.steampowered.com/api/appdetails?appids={i}&filters=basic
+  - https://store.steampowered.com/api/storesearch/?cc=us&l=english&term=
+  - https://store.steampowered.com/api/storesearch/?term=mewgenics
+  - https://store.steampowered.com/app/1022310/
+  - https://store.steampowered.com/app/1190000/Car_Mechanic_Simulator_2021/
+  - https://store.steampowered.com/bundlelist/1190000/Car_Mechanic_Simulator_2021
+  - https://store.steampowered.com/search/?specials=1
+  - https://store.steampowered.com/search/results/?query&count=50&json=1&infinite=1
+  - https://store.steampowered.com/search/results/?query&count=50&json=1&infinite=1&os=win
+- **support.activision.com**
+  - https://support.activision.com/content/atvi/support/web/en/articles/ricochet-overview.html
+- **support.brightrockgames.com**
+  - https://support.brightrockgames.com/communities/1/topics/5780-macos-monterry-works-one-day-wont-load-the-next
+- **support.codefusion.technology**
+  - https://support.codefusion.technology/anti-tamper/?e=88500006&l=english&s=at
+- **support.codeweavers.com**
+  - https://support.codeweavers.com/en_US/advanced-settings-in-crossover-mac-26
+  - https://support.codeweavers.com/en_US/linux-editing-bottle-registry-keys
+  - https://support.codeweavers.com/en_US/miscellanous/advanced-settings-in-crossover-mac-26
+  - https://support.codeweavers.com/en_US/troubleshooting/troubleshooting-unlisted-applications-cxmac
+  - https://support.codeweavers.com/heroic-games-launcher-in-crossover
+- **swiftyn.com**
+  - https://www.swiftyn.com/evolution/macos/2026/macos-27-metal-deferred-rendering-best-practices
+- **switchbladegaming.com**
+  - https://www.switchbladegaming.com/game-settings/kingdom-come-deliverance-2-low-end-pc/
+- **switchingtomac.com**
+  - https://www.switchingtomac.com/steam-not-opening-on-mac-13-ways-to-fix/
+- **tech-insider.org**
+  - https://tech-insider.org/crossover-vs-parallels-vs-geforce-now-mac-gaming-2026/
+- **techfuelhq.com**
+  - https://techfuelhq.com/gaming/steam-slow-download-speed-2026/
+- **techspot.com**
+  - https://www.techspot.com/community/topics/modders-are-trying-to-bring-game-pass-and-xbox-games-to-mac-and-linux.298426/
+  - https://www.techspot.com/downloads/5288-crossover.html
+- **tessl.io**
+  - https://tessl.io/registry/skills/github/popey/claude-code-skills/moyu
+- **testbot.winehq.org**
+  - https://testbot.winehq.org/index.html
+- **theframecoach.com**
+  - https://theframecoach.com/can-run/amd-rx-6800/dragons-dogma-2
+- **themenonlab.blog**
+  - https://themenonlab.blog/blog/everything-claude-code-harness-system
+- **thepromptshelf.dev**
+  - https://thepromptshelf.dev/blog/claude-code-headless-mode-json-output-troubleshooting-2026
+- **tier1settings.com**
+  - https://tier1settings.com/enshrouded-crashing-fix
+- **tildes.net**
+  - https://tildes.net/~games/1uo7/huge_leap_for_windows_mac_gaming_gptk_4_twenty_games_tested
+- **timkellogg.me**
+  - https://timkellogg.me/blog/2025/06/15/compression
+- **tomsguide.com**
+  - https://www.tomsguide.com/opinion/destiny-2-wont-work-on-steam-deck-and-im-pissed
+- **toolregistry-hub.readthedocs.io**
+  - https://toolregistry-hub.readthedocs.io/en/latest/tools/websearch/searxng/
+- **truefoundry.com**
+  - https://www.truefoundry.com/skills-registry/skill/uucz-moyu-moyu-en
+- **uncorkmac.com**
+  - https://uncorkmac.com/en/cs2.html
+- **understandingdata.com**
+  - https://understandingdata.com/posts/autonomous-loops-need-benchmarks/
+- **updates.mach9.app**
+  - https://updates.mach9.app/Mach9.dmg
+- **us.forums.blizzard.com**
+  - https://us.forums.blizzard.com/en/d4/t/diablo-iv-invisibleno-game-window-after-season-12-update-macos-via-crossover/242939
+- **uucz.github.io**
+  - https://uucz.github.io/moyu/install/
+- **v2ex.com**
+  - https://www.v2ex.com/t/1192299
+- **vectorize.io**
+  - https://vectorize.io/articles/mem0-vs-letta
+- **vincentschmalbach.com**
+  - https://www.vincentschmalbach.com/how-to-run-multiple-coding-agents-in-parallel-with-one-git-worktree-per-agent/
+- **vrizo.net**
+  - https://vrizo.net/blog/mafia-on-apple-silicon/
+- **wargaming.net**
+  - https://wargaming.net/support/en/products/wows/article/15628/
+- **warp2search.net**
+  - https://www.warp2search.net/story/wine-staging-1120-ships-with-arm64ec-debugging-and-app-fixes
+- **wasdland.com**
+  - https://www.wasdland.com/game/warhammer-underworlds-shadespire-edition-classic-1022310/
+- **wccftech.com**
+  - https://wccftech.com/m1-max-slower-than-laptop-rtx-3080-in-gaming-benchmarks/
+  - https://wccftech.com/re-engine-path-tracing-ser-restir-gi-dlss-rr/amp/
+- **wiki.fex-emu.com**
+  - https://wiki.fex-emu.com/index.php/Development:Setting_up_FEX
+- **wiki.winehq.org**
+  - https://wiki.winehq.org/AppDB_Maintainers
+  - https://wiki.winehq.org/AppDB_Test_Results_Guidelines
+  - https://wiki.winehq.org/Direct3D#GPU_Spoofing
+  - https://wiki.winehq.org/Wine_User%27s_Guide#DLL_Overrides
+- **wikily.gg**
+  - https://wikily.gg/enshrouded/patches
+- **willitrunai.com**
+  - https://willitrunai.com/blog/mlx-vs-ollama-apple-silicon-benchmarks
+- **windowsnews.ai**
+  - https://windowsnews.ai/article/wine-1014-brings-vkd3d-117-with-shared-memory-support-experimental-metal-backend-for-macos.379309
+- **winehq.org**
+  - https://www.winehq.org
+  - https://www.winehq.org/pipermail/wine-cvs/2014-May/101937.html
+- **wissenferme.com**
+  - https://www.wissenferme.com/en/notes/zero-company-crossover/
+- **wyn-dev.com**
+  - https://wyn-dev.com/api/v1/steam/{appid}.json
+  - https://wyn-dev.com/llms.txt
+- **x.com**
+  - https://x.com/LunarResearcher/status/2096570562625655088
+- **x.org**
+  - https://x.org
+- **xenospectrum.com**
+  - https://xenospectrum.com/en/fx-steam-launcher-steamos-mac-silicon-graphics-pipeline/
+- **youtu.be**
+  - https://youtu.be/3ZlPEsiaGiQ
+  - https://youtu.be/xcSXmYcd-Fg
+- **youtube.com**
+  - https://youtube.com/@MacGameTest
+- **zaikei.co.jp**
+  - https://zaikei.co.jp/article/20260721/862123.html
+- **zby.github.io**
+  - https://zby.github.io/commonplace/sources/karpathy-llm-wiki.ingest/
+- **zeli.app**
+  - https://zeli.app/de/story/50401867

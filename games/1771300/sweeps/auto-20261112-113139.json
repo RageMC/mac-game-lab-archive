@@ -1,0 +1,48 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-2",
+   "env": {
+    "WINEMSYNC": "0",
+    "WINEESYNC": "0",
+    "D3DM_VENDOR_ID": "0x106b",
+    "D3DM_DEVICE_DESCRIPTION": "Apple"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "WINEMSYNC": "0",
+    "WINEESYNC": "0"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "D3DM_VENDOR_ID": "0x106b",
+    "D3DM_DEVICE_DESCRIPTION": "Apple"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "wineesync-0-winemsync-0",
+   "env": {
+    "WINEMSYNC": "0",
+    "WINEESYNC": "0"
+   }
+  },
+  {
+   "name": "d3dm-device-description-apple-d3dm-vendo",
+   "env": {
+    "D3DM_VENDOR_ID": "0x106b",
+    "D3DM_DEVICE_DESCRIPTION": "Apple"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

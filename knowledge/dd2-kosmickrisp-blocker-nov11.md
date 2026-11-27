@@ -1,0 +1,2 @@
+# DD2 via vkd3d-proton + KosmicKrisp: blocked by missing 64-bit buffer atomics (2026-11-11)
+vkd3d-proton device.c:9521 gates OPTIONS11 AtomicInt64OnDescriptorHeapResourceSupported on shaderBufferInt64Atomics; KK (Mesa 26.3-devel kk_physical_device.c:80) has KHR_shader_atomic_int64=false (Apple7 Metal has no int64 atomics). DD2 needs that cap. Only fix: lock-based emulation in KK (as Mullion does). Sources: https://github.com/HansKristian-Work/vkd3d-proton/blob/master/libs/vkd3d/device.c ; local ~/kk-vima/mesa.

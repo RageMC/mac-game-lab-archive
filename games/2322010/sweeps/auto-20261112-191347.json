@@ -1,0 +1,41 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-2",
+   "env": {
+    "ROSETTA_ADVERTISE_AVX": "1"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "ROSETTA_ADVERTISE_AVX": "1"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "ROSETTA_ADVERTISE_AVX": "0"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "rosetta-advertise-avx-1",
+   "env": {
+    "ROSETTA_ADVERTISE_AVX": "1"
+   }
+  },
+  {
+   "name": "rosetta-advertise-avx-0",
+   "env": {
+    "ROSETTA_ADVERTISE_AVX": "0"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)"
+}

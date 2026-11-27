@@ -1,0 +1,19 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {"name": "base", "env": {}},
+  {"name": "stack-all", "env": {"WINEMSYNC": "1", "D3D12_FORCE_FEATURE_LEVEL": "12_2"}},
+  {"name": "half-a", "env": {"WINEMSYNC": "1"}},
+  {"name": "half-b", "env": {"D3D12_FORCE_FEATURE_LEVEL": "12_2"}}
+ ],
+ "items": [
+  {"name": "winemsync-1", "env": {"WINEMSYNC": "1"}},
+  {"name": "d3d12-featurelevel-12_2-1", "env": {"D3D12_FORCE_FEATURE_LEVEL": "12_2"}}
+ ],
+ "source": "stack from APPROACHES.md untried env items (WINEMSYNC, D3D12_FORCE_FEATURE_LEVEL), 2026-11-09"
+}

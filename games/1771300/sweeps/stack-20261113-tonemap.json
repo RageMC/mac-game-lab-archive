@@ -1,0 +1,8 @@
+{
+ "variants": [
+  {"name": "base", "env": {}},
+  {"name": "stack-all-3", "env": {"NAS_TONEMAP_C": "0"}}
+ ],
+ "items": [{"name": "nas-tonemap-c-0", "env": {"NAS_TONEMAP_C": "0"}}],
+ "source": "test-findings-stack 2026-11-13 item 1 (CXPatcher); only env item that applies to our runner"
+}

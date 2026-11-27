@@ -1,0 +1,243 @@
+# One-line index of knowledge/ (local model; unverified)
+- (lab-coexistence-mode.md) Covers BetterDisplay and a JXA guard tool; enables game testing during user work by hiding windows and blocking input, though audio and Steam dialogs remain visible.
+- (harness-engineering-and-agent-desktop-nov01.md) Covers LunarResearcher, agent-desktop, and Advisor tool; findings emphasize iterative harness engineering, headless accessibility limits, and Opus cost-benefit analysis.
+- (icarus-1149460.md) ICARUS: DX11 is optimized; DX12 causes freezes. Fixes include larger page files and lower texture pools.
+- (steam-launch-option-dialog.md) Covers Icarus and Space Engineers 2; finds detecting the chooser via logs and clicking via shot daemon works, unlike presetting launch options.
+- (wine-mac.md) PearSilicon covers Wine on Mac with per-game DXVK, keymapper, and HUD controls, revealing critical per-game setting gaps versus the CX26 baseline.
+- (rdr2-mac-framegen.md) The RDR2 Mac Framegen tool emulates DLSS Frame Generation via Streamline hooks, but suffers from HUD ghosting and poor motion quality due to fabricated camera data.
+- (frame-generation-mac.md) RDR2 DLSS-G to MetalFX mod enables frame generation on Apple Silicon, though it remains an unverified, single-author project with known HUD ghosting issues.
+- (runner-memory-methods-2026.md) Covers Letta and hybrid retrieval; finds existing tools suffice, requiring no changes.
+- (space-engineers-2-1133870.md) Space Engineers 2 fails on NotProton due to a "No supported GPU found" error despite Wine starting.
+- (d3dmetal-shader-cache.md) D3DMetal shader caching in DX12 UE5 games and Unity titles shows no persistent file generation, leaving compilation performance unoptimized across launches.
+- (tower-of-fantasy-2064650.md) Tower of Fantasy: Launcher exits immediately; verify appmanifest before blaming runner, then test EULA acceptance and FPS.
+- (runner-health-pitfalls.md) Covers runner health checks and selftests. Key finding: fixes include tracking start times, re-auditing records, preventing selftest log writes, and saving state immediately.
+- (steam-lab-signals.md) game-lab.py analyzes Steam logs to track downloads, handling account sharing, anti-cheat filters, and crashes via automatic restarts and manual state fixes.
+- (scout-wrappers-nov01.md) Covers DXVK-MacOS, Prototype 2, GTA IV, fsr4-native, and TF2; key finding is GTA IV requires an atiadlxx.dll override to prevent instant crashes.
+- (kosmickrisp-feature-gaps-oct29.md) Covers DOOM 2016, Planet Zoo 2, and s&box; finds games crash due to strict Mesa validation, requiring a wrapper to clamp features and descriptor ranges.
+- (new-wrappers-oct31-2026.md) Covers GPTK, Game Mode, CS2, Wineskin, Gamekit, MetalBridge; fixes UE5 crashes, enables Game Mode, and improves performance.
+- (crossover26-baseline.md) CrossOver 26 covers D3D10/11/12 via DXMT and D3DMetal, fixing Diablo IV and Epic/GOG Galaxy issues.
+- (runner-memory.md) Covers OpenClaw, Letta, and custom hybrid memory; finds BM25+vector RRF beats single methods, while auditing fixes `la` usage guards.
+- (macos-automation-prompts.md) Covers macOS TCC prompts and screen size tools; key finding: restricts AppleScript targets to System Events and Steam to prevent blocking user prompts.
+- (unmaintained-wrappers-and-launchers-oct2026.md) Covers Whisky, Hais00/ready, and ExitLag bridge; notes Whisky's instability, Hais00's unreliability, and ExitLag's non-graphics focus.
+- (cs2-repro.md) Covers CS2 installation via Steam and CS2Launcher; finding: installation failed due to missing GUI interaction and absent game files.
+- (moltenvk.md) MoltenVK: Fixes Metal crashes, tessellation, and residency bugs for Enshrouded; performance gains pending in-game testing.
+- (rosetta-bound-finals-and-pacing-oct31.md) Covers The Finals, KCD2, Vermut, and MoltenVK; finds Rosetta translation bottlenecks and shader compilation failures limit performance.
+- (varco-vellblue-settings-compare.md) Varco covers D3DMetal games, adding AVX support, RTX spoofing, and per-game optimizations.
+- (cx26-1-unity-mouse-and-wrappers.md) CrossOver 26.1 fixes Unity mouse input; PEAK patch is superseded.
+- (api-429-backoff.md) Covers Anthropic API 429 handling and usage endpoints; key finding: honor retry-after headers and distinguish 429 from 529 errors.
+- (steam-platform-field.md) Audits Steam API for platform support, fixing logic that misclassified DLC and errors as non-Windows games.
+- (dark-and-darker-lab.md) Dark and Darker: Blocked by Steam EULA; no performance data available.
+- (winemac-mouse-rate-probe.md) Covers WineMac mouse motion; finds NSEvents coalesce to display rate, though device-rate taps exist but are unused.
+- (uncork-cs2-mouse-pacing.md) Covers CS2 and Flashpoint; finds macOS NSEvent throttles mouse input and Windows 7 compatibility fixes UI bugs.
+- (titanfall2-mac-dxmt-faults.md) Covers DXMT faults; confirms A9/A10 fixes, identifies A4/B1 issues, and reveals a Wine DLL loading GOTCHA.
+- (software-tso-cost-titanfall2-mac.md) Measures software vs hardware x86 TSO costs in Titanfall 2, finding software ordering causes ~2.5x CPU slowdown.
+- (macos27-steam-pcblist-transport-error.md) CrossOver Preview on macOS 27 fixes Steam Transport Error 0x3008/0x3016; CS2 requires D3DMetal 2.0.
+- (upscaling-fsr4.md) Covers FSR4 and MetalFX on macOS; key finding is v2.2 fixes pixelization, while v2.4 adds CrossOver 26 support.
+- (kk-vs-moltenvk-enshrouded-gfxr.md) Covers Enshrouded, D9VK, FSR4, and G29 FFB; MoltenVK outperforms KosmicKrisp on Enshrouded, while D9VK works with specific configs.
+- (free-repro-candidates.md) Covers 25 free games/tools; identifies Warframe, PoE2, and CS2 as top playable candidates without kernel anti-cheat.
+- (voile-obelisk-two-engines.md) Voile/Obelisk enables EAC Linux games on Mac via FEXCore translation, marking the first no-VM anti-cheat solution.
+- (ubisoft-connect-libcef-and-rpm-shim.md) Fixes Ubisoft Connect on Wine/macOS by patching libcef.dll and optimizing ReadProcessMemory, boosting Trackmania FPS from 110 to 170.
+- (dxmt-probe-tests.md) Tests OverPass, Fiber probe, Mullion, and DXMT; OverPass fails, Mullion works, Fiber probe passes, and DXMT fps decay is not reproduced.
+- (dxmt-runeon-backports-resizetarget.md) Covers dxmt D3D11 probe; finds reentrant ResizeTarget hang resolved by ensuring fresh DLLs.
+- (runner-usage-api.md) Covers Anthropic API and CLI usage tools; found a bug where fractional utilization was misread as percentage, causing false 100% readings.
+- (arm64ec-macos-wine-bugs-oct2026.md) Covers ARM64EC Wine on macOS; fixes memory ordering and page faults to resolve random crashes in games like TF2.
+- (runeon-cellar-rosetta-slowpaths-oct31.md) DXMT, Cellar, and Rosetta: Fixes slow PCMPISTRI translations and D3DMetal races; DXVK DLLs lack NX_COMPAT.
+- (car-mechanic-sim-2021-runs3-9.md) Covers Car Mechanic Simulator 2021; key finding is a black screen caused by Unity HDRP texture limits or GStreamer video failures.
+- (car-mechanic-sim-2021-runs10-16.md) Car Mechanic Simulator 2021: Black screen persists despite fixing texture limits; game hangs on startup video handle.
+- (re-decomp-recomp-oct30.md) Covers decompilation tools and AI agents; finds no native macOS ports for owned Steam games.
+- (reverse-engineering-howto.md) Covers Ghidra, r2, and MCP; finds headless Ghidra MCP works for automated decompilation of Wine DLLs.
+- (native-ports-recomp.md) Covers native ports and recompilations; finds no usable macOS arm64 ports for owned games.
+- (wine-mf-video-white-screen.md) Fixes white/black cutscenes in UE4/5 games on macOS by patching winegstreamer to unhide NV12 and fix D3D alignment.
+- (dxmt-gs-vertex-crash-vmpal106.md) Covers Revit 2027 DX11 shader compilation; fixes a miscompile where the geometry shader incorrectly read vertex shader data.
+- (dxmt-init-order-macos27-crash.md) DXMT covers D3D11 device init; key finding: macOS 27 crashes due to uninitialized device_ in ClearUAV, fixed by updating DXMT.
+- (rosetta-macos27-game-subset.md) Covers macOS 27 game tools and AVX; finds Rosetta disables for games, AVX works, and Wine compatibility remains unverified.
+- (jdrly-dxmt-gw2-perf-fork.md) DXMT fork for GW2: fixes timestamp queries and Map/Unmap overhead; findings apply to D3D11 games, though A/B testing remains pending.
+- (gptk4-agentic-notes.md) GPTK and macOS 27 tools; native Metal capture works, but Wine/D3DMetal integration remains untested.
+- (vr-on-mac-macvr-cluster.md) NotProton enables PC VR on Mac via OpenComposite/Wine; key finding: launch options are filtered by a strict whitelist, blocking generic WINE* variables.
+- (game-lab-no-launch-causes.md) Covers CK3, BG3, Icarus, Car Mechanic Sim; finds Steam EULA and launch-option dialogs block wine, requiring user acceptance.
+- (satoru-packs-aoe4-rosetta-anticheat.md) AoE IV pack fixes Arxan anti-tamper stalls via x87sidecar; NotProton/FEX avoids this Rosetta-specific issue.
+- (fex-darwin-forks.md) Covers FEXCore on Darwin and Madeira; key finding: the commit fixes JIT protection and memory ordering, not POP/SMC crashes.
+- (nectarine-engine.md) Nectarine achieves 1.6–10x performance gains over DXVK on macOS via D3DMetal, though it requires significant patching for socket, audio, and GPU stability.
+- (dxmt-d3d9-omnitroid.md) OmniTroid/dxmt implements native D3D9 on DXMT; key findings include Metal API specifics and Wine conformance failures, with testing currently blocked.
+- (wow64-rawinput-devicelist-bug.md) Covers wow64win GetRawInputDeviceList; fixes a buffer overflow in 32-bit Wine processes affecting games like uaRO.
+- (fex-wow64-darwin-low4gb-sogen.md) sogen covers WoW64 fixes; NotProton remains untested due to architectural differences.
+- (cave-steam-blackwindow-compare.md) Cave vs. Steam bottle: Cave uses shims and flags to prevent autostart; fix is deleting the HKCU Run entry.
+- (wine-build-lessons-cave-sogen-oct30.md) Cave and sogen cover Wine-on-Mac builds, Steam shims, and FEX fixes; key findings include mingw requirements, black window workarounds, and 32-bit memory mapping solutions.
+- (dxmt-shader-ir-memory-ow2-fork.md) DXMT fork adds shader IR release, reducing memory footprint from 13GB to 4GB and eliminating stutter on 16GB Macs.
+- (dxmt.md) DXMT covers D3D10/11/12 to Metal translation; key finding is a UE5 D3D11 timestamp assert bug requiring a specific code fix.
+- (madeira-ios-dxmt-fixes.md) Madeira fixes DXMT, ARM64EC, and xinput issues, improving stability and performance for iPhone and macOS games.
+- (steam-cef-dx12-misdetect-cyder-glpresent.md) Covers Steam CEF dxil.dll misidentification and CX26.3 GL bugs; fixes Steam false DX12 detection and backports Wine window fixes.
+- (ck3-lab.md) CK3 requires manual EULA acceptance; headless runs fail to detect this, requiring screenshot verification.
+- (crossprocess-iosurface-patch-status.md) Covers CEF launcher black window fixes; finds no reproduction and patch fails, requiring manual porting only if symptoms appear.
+- (oct30-deadlock-crossprocess-iosurface.md) Covers Deadlock, Lara Croft GoL, and Witcher 3; fixes shader failures, black screens, and hangs via prefix resets or IOSurface patches.
+- (wine11-engine-reserve-loader.md) Covers Sikarugir and NotProton on macOS 27; finds missing WINE_RESERVE segments cause child crashes and GPU faults trigger infinite segv loops.
+- (space-engineers-2-eula.md) Space Engineers 2 requires manual EULA acceptance; covers Game2/VRage/.NET and untested FEX/Rosetta, D3DMetal/DXMT.
+- (unity-waitforcompletion-ultrakill.md) Covers Unity Addressables deadlock and winebus HIDraw; fixes macOS hangs and Sony pad detection via deferral and registry toggles.
+- (fex-aot-codemaps-winpad.md) FEX AOT code maps precompile x86 blocks to avoid JIT costs; key finding: this could eliminate stutter in FEX-under-Wine games on Mac.
+- (medieval-dynasty-lab.md) Medieval Dynasty runs at 145 fps with harmless log noise; no fixes needed.
+- (dxmt-forks-d3d12.md) Covers DXMT forks (McKack, willfaust, elseform); key finding is D3D12 tiled resource support and a critical MetalFX DLSS write fence bug.
+- (highball-maintainer-findings-oct29.md) Covers Wine 11, D3DMetal, and Highball; fixes L4D2 freezes, Steam hangs, and Forza/Control glitches via engine updates and sync tweaks.
+- (wine-gstreamer-plugin-path-and-hotpatch.md) Covers GStreamer paths, GCC DLLs, and EAC on FEX; finds no fixes applied as CrossOver uses mixed prologues and no video tests ran.
+- (highball-db-reports-oct29.md) Covers Sikarugir 10.0 engine games; key finding is ~70% 4-5 rating, with M1 d3dmetal failures and M3+ dxmt preference.
+- (cx-launch-contract-decanter.md) CrossOver: per-bottle config toggles for D3D backends, MSync, and AVX; no macOS game fixes found.
+- (witcher3-gggmac-metalfx.md) Covers Witcher 3 DX12/MetalFX; key finding: LPM must be off for benchmarks, and D3DMetal NGX bridge fixes discovery.
+- (oct30-utm-d3dmetal-findings.md) Covers UTM, CX, FEX, and Steam; fixes D3DMetal UAV hangs, EAC faults, and black windows, while proving reserved UAV bugs are UTM-specific.
+- (cellar-steam-launch-fixes.md) Cellar, VRmin, OverPass-wine, and fixframe-debugger. Cellar fixes Steam on macOS; VRmin enables SteamVR; OverPass improves stability; fixframe aids Vulkan debugging.
+- (bg3-lab-eula-blocker.md) BG3 stalls at EULA; no runs completed.
+- (game-lab-auto-remediation.md) Covers game-lab.py and winetricks; auto-remediates wine failures via verbs but blocks EULA dialogs and false positives.
+- (crime-scene-cleaner-1040200.md) Crime Scene Cleaner: Fixed Unity D3D11 failure via `CX_GRAPHICS_BACKEND=dxmt`; lab auto-retries this fix, but requires manual playtesting.
+- (lowalloc-zerobits-test-oct29.md) Tests lowalloc-test and game-lab; finds low-address allocation succeeds despite top-down reservations, and identifies a non-blocking memory probe failure.
+- (measured-results-pipelines.md) ProtonDB mining and Metal HUD/xctrace tools reveal Linux compatibility issues and enable headless frame-rate measurement.
+- (destiny2-1085660.md) Destiny 2 is blocked on Linux/Steam Deck due to Bungie's Windows-only policy and anti-cheat restrictions, not technical bugs.
+- (NEEDS-USER.md) Tests DXVK GS under KK; expects device-create failure due to missing features, aiming for menu access via VK_DRIVER_FILES.
+- (kosmickrisp-vima-gs-test-oct29.md) Covers Mesa vima branch GS emulation; key finding: basic geometry shader tests pass, but DXVK compatibility remains blocked by missing features.
+- (oct29-valve-index-check-1070910.md) Covers Valve Index; notes Qt5 UI compatibility, vcredist false-positives, and screenshot reliability issues.
+- (notproton.md) NotProton: macOS Steam Play tool. Key finding: CEG DRM crashes fixed in v1.2.3; scroll wheel and Deadlock bugs remain open.
+- (oct29-late-mvk-wine-hang.md) Covers MoltenVK, Wine, Steam, and Flight Simulators; finds temp-buffer leaks, thread faults, and missing redistribs.
+- (wine-vm-placement-overlay-oct29.md) Covers Wine macOS VM, mtld3d, and Denuvo; fixes low-address alloc crashes, Steam overlay failures, and Denuvo syscall blockers.
+- (varmint-vm-eso-patcher.md) Covers Varmint VM, ESO MoltenVK patcher, and Fellowship EAC; finds Linux VM gaming converging, enabling native Mac games via runtime Vulkan patching and EAC compatibility.
+- (fable-doctor-signatures-cpuid-shim.md) Covers Fable and AION2 CPUID shim; finds no actionable lab failures, noting AION2 fix is non-generalizable.
+- (oct29-launcher-wave-cpuid-framegen.md) Covers launchers like MacNeutron and CPUID shims; finds AI-assisted frame gen works, anti-tamper causes crashes, and 32-bit CPUID checks hang under Rosetta.
+- (underlords-1046930.md) Dota Underlords: Runs 300s on NotProton but fails headless due to display/input requirements; uninstalled from lab.
+- (wine-macos-rosetta-perf-fixes-fh2.md) Wine-on-macOS: Fixes FlushProcessWriteBuffers deadlock via ticket locks and VirtualAlloc2 optimization; notes D3DMetal MSAA limits and priority mapping.
+- (steam-ui-prefix-winemac-oct29z.md) Covers Steam UI, prefixes, and D3DMetal; fixes blank menus via `--in-process-gpu` and incomplete prefixes via `wineboot -u`.
+- (shadespire-1022310.md) Warhammer Underworlds Shadespire runs via DXMT on M1 Max; lab blocked by screencapture failure, requiring user verification.
+- (m1-apple7-metal-pitfalls.md) Covers M1 Metal pitfalls and Wine hangs; finds 64-bit atomic limits, sampler bugs, and a TEB guard fix for 100% CPU hangs.
+- (m1-apple7-dxmt-d3dmetal-check.md) Covers DXMT/D3DMetal on M1 Max; finds 64-bit atomic and sampler limit pitfalls are real but unobserved in games.
+- (nightforge-profiles.md) Covers DXMT/DXVK; finds DXMT superior for Palworld/7DTD/OxyRail, while UE games and 8x MSAA cause crashes.
+- (escapp-wine-patches.md) Tests Wine 11.20 patches (osync, WoW64, DXMT, EGL) on M1 Max; finds osync 9-23x faster than stock sync.
+- (d3dmetal-crossover.md) CrossOver and GPTK enable Windows gaming on Mac; D3DMetal 4.0 beta significantly boosts performance over stable 3.0.
+- (d3dmetal-probes-oct29.md) Probes HDR10, D3D12 vtable writability, and Metro Redux FSR fixes; finds D3DMetal 4 vtables writable, D3DMetal 3 not, and HDR10 status inconclusive.
+- (oct29-late-repo-finds.md) Covers Metro 2033, Rocket League, CS2, and Skyrim; fixes D3DMetal crashes, EAC bans, freezes, and audio decoding.
+- (fex-darwin-double-pop-smc.md) FEX on macOS: POP double-consume bug on SMC-tracked pages.
+- (positron-bridgeplay-presets.md) Positron and Bridgeplay enable DLSS-to-MetalFX frame generation, achieving 90+ fps in games like RE Requiem and Spider-Man 2.
+- (d3dmetal-cmdtab-repro-attempt-oct29.md) D3DMetal tool; Cmd+Tab crash not reproduced because app focus switching failed.
+- (apple-forum-d3dmetal-bugs-2026.md) GPTK/D3DMetal: Fixes crashes from empty display modes and missing caps; Rosetta 2 deadlocks remain unresolved.
+- (macos28-rosetta-arm64-wine.md) Covers Wine, Highball, and Bridgeplay; native arm64 Wine currently requires signed loaders or source builds, with macOS 28 ending Rosetta support.
+- (unity6-d3d11-fence.md) Unity 6 D3D11 renderer; Wine fails ID3D11Fence, but current CrossOver passes it, rendering userworkarounds unnecessary for this build.
+- (steam-bridge-msync-oct29.md) CrossSteamOver enables Steam Input/achievements; Gamify proves msync reduces CPU usage by 36-57% in esync-heavy games.
+- (macos27-wine-gnutls-dyld.md) Covers macOS 27 Wine TLS failures and d9mt texture bugs; key finding is setting DYLD_LIBRARY_PATH to fix gnutls loading.
+- (endfield-hadron-steamwine-oct29.md) Covers Endfield on Hadron and steam-wine; fixes ACE memory leaks and reports 59 FPS performance with stutter issues.
+- (skyrimmt-recipe.md) SkyrimMT and tf2mt use Wine 10 and DXMT; key finding: DXMT CI fixes resolve crashes and shadows before official releases.
+- (oct29-late-macgamefix-fex-pagesize.md) Covers MacGameFix, FEX, MoltenVK, and Steam; fixes D3DMetal vtable crashes, SMC bugs, and font issues.
+- (oct29-hogwarts-malloc-mullion-pso.md) Covers Hogwarts Legacy, Mullion, THE FINALS, and vkd3d; fixes macOS Wine EXE overlaps, fixes Mullion MSAA hangs, and provides a vkd3d present hang workaround.
+- (d3dmetal-sync-overhead-apple-forum.md) Covers D3DMetal sync overhead and Wine fixes; D3D12 titles suffer ~42% sync overhead, while D3D11 via DXMT is preferred.
+- (macos-wine-sync-and-rosetta-traps.md) Covers macOS Wine sync and Rosetta traps; finds wineserver overhead and exception costs cause severe stuttering, solvable via MSync and GPU flags.
+- (dxmt-cx-probes-pr221.md) DXMT probe tests Wine conformance and UE5 polling; key finding is PR #221 fixes D3D11 refcounting but remains unmerged in some builds.
+- (rosetta-macos28-and-scotch-oct2026.md) Covers macOS Rosetta end-of-life and Scotch v1.2.3; finds Rosetta critical for Wine until FEX, while Scotch fixes UI bugs and saturates GitHub.
+- (oct29-late-dxmt-copysub-winemac-bugs.md) Covers DXMT, Winemac, x87sidecar, UTM, mtld3d. Fixes Unity black screens, Steam windows, AoE IV FPS, and Witcher crashes.
+- (cider-research-docs-sep2026.md) Cider covers Steam, KosmicKrisp, and Denuvo; key finding is Steam’s black window stems from unimplemented child-window cross-process Metal swapchains.
+- (oct29-winemac-surface-metalsharp.md) Covers Wine 11.x and MetalSharp; finds Wine 11.17+ causes Steam black windows via detached surfaces, while Wine 10 and MetalSharp 4.0 work.
+- (oct29-misc-finds2.md) Covers MetalSharp, GW2, CrossOver 27, and Sikarugir; findings include MetalSharp ARM64 fixes, GW2 hang, Apple Silicon-only support, and Steam stalls.
+- (metalsharp-wine-4-gptk4b3-oct2026.md) MetalSharp Wine 4.0 fixes D3D12 vsync caps; GPTK4 b3 requires swapping DLLs with dylibs to prevent crashes.
+- (winemac-bugzilla-oct2026.md) Covers winemac.drv regressions in Deep Rock Galactic and EA App; finds Wine 11.17 lacks the deadlock fix.
+- (d9mt-macos26-metallib-version.md) d9mt: Fixes AIR version mismatch causing black screens on macOS 26. Phantom Blade Zero is a DRM blocker; TruckersMP has false ban-evasion disconnects.
+- (d3dmetal-on-upstream-wine.md) Covers D3DMetal upstream Wine gaps; finds fixes irrelevant for DS2, achieving 45-48fps on GTA V Enhanced.
+- (layer-bugs-oct2026e.md) Covers Wine, D3DMetal, and GitHub API; finds Wine lacks Apple GPTK support, D3DMetal crashes/hitches, and API yields unknown trackers.
+- (obelisk-mullion-unity-d3d12.md) Covers Mullion, Obelisk, UTM-Neptune. Key findings: Unity D3D12 needs D3D11On12, FEX blocks Hunt, and Obelisk fixes TF2 VAC.
+- (game-compat-patterns.md) Covers CrossOver, DXMT, D3DMetal, and MacGameFix; finds anti-cheat is a hard blocker, native Mac builds are preferred, and layer choice depends on the specific game engine.
+- (oct29-issue-search-finds.md) DXMT/D3DMetal: Fixes D3DMetal crashes, DLSS/MetalFX integration, and Rosetta performance hitches in games like Helldivers 2 and Forza Horizon.
+- (ffxi-32bit-rosetta-x87-notes.md) Covers Wine, FFXI, and Halo 3; key findings are a Rosetta 2 D3D hang fix, x87sidecar boosting FFXI FPS, and NX protection causing stutter.
+- (eac-on-mac-via-fex-vm.md) Patched FEX in libkrun enables genuine EAC on Mac; VRChat works, but M1 Max trials are pending due to ban risks and missing EAC titles.
+- (layer-bugs-oct2026c.md) Covers Tekken 8, BO3, and winemac.drv; fixes fiber crashes, D3DMetal bugs, and a main-thread self-deadlock.
+- (d3d12-caps-probe.md) D3D12 caps probe reveals D3DMetal 4.0b3 fixes D3D12 features causing init crashes, unlike version 3.0.
+- (engine-coverage-oct2026.md) Covers 40+ titles across D3DMetal, DXMT, and anti-cheats; finds blocking bugs in D3D12 caps, DXMT queries, and cursor-warp.
+- (winemac-input-steam-ipc-alloy.md) Covers winemac cursor-warp, Steam IPC, and D3DMetal; fixes mouse input drops, menu stalls, and D3D12 bugs for smoother gameplay.
+- (ds2-d3dmetal-feature-checks.md) Death Stranding 2 fails on D3DMetal due to missing DX12 caps; patching fixes it, while Horizon and Spider-Man 2 work natively.
+- (gstreamer-video-crash-fixes.md) Fixes GStreamer video crashes in RE7, DMC5, and Deadlock by replacing the GStreamer framework in CrossOver.
+- (mullion-and-new-wrappers-oct2026d.md) Mullion enables D3D12 on M1/M2 Macs; Cuvee builds Wine with MoltenVK DX12; key finding: D3DMetal RT failures often stem from missing 64-bit atomics.
+- (core-keeper-save-fix.md) Core Keeper: Mono's GetLastError returns "Success" instead of ERROR_FILE_NOT_FOUND, causing save failures; fixed by creating empty .pugbackup files.
+- (arc-raiders-finals-zzoko.md) Covers ARC Raiders and THE FINALS on macOS, proving Denuvo AC titles work via Rosetta JIT fixes despite earlier blocking beliefs.
+- (rosetta-x87-hwbreakpoints.md) Covers x87sidecar, MoBetta, and DXMT; finds x87sidecar viable for macOS 27.2, while Timewalker fails due to UUID mismatch.
+- (rosetta-x87-opengl-batching.md) Covers x87 fixes and OpenGL batching for legacy games; finds Rosetta performance is severely limited by x87 math, requiring specific tools and workarounds.
+- (crossover27-arm64-opengl-misc.md) CrossOver 27/arm64: Fixes Steam lobbies and Unity errors; MSync leak inconclusive.
+- (gamedb-profiles.md) Covers Whisky GameDB, Wyn, WineForge, and Nokcandu-Profiles; finds no safe, smoke-tested recipes for owned games.
+- (wine-stall-audio-net-fixes.md) Fixes Wine-on-Mac stalling, Wi-Fi jitter, audio crackle, and HDR leaks for games like Deadlock, CS2, and Witcher 3.
+- (free-notproton-fork.md) NotProton fork on Sikarugir Wine 11; M4 Max yields 92fps in Arkham Knight, though native ports often outperform wrappers.
+- (d3d9-metal-gamepad.md) d9mt/mtld3d enable D3D9 on Metal for faster performance; MacGameFix resolves DualSense Bluetooth issues.
+- (hadron-findings.md) Hadron covers arm64 macOS gaming via Wine/FEX; key finding: GPU clock throttling due to frame-latency waits causes low utilization.
+- (wrapper-fixes-oct2026b.md) Covers Steam, DS4, Retina, and Unwine; fixes Steam hangs via fonts, DS4 input via registry, and Retina scaling, while noting D3DMetal requirements.
+- (kosmickrisp-vs-moltenvk-perf.md) Covers MoltenVK and KosmicKrisp; disabling Metal argument buffers speeds barriers but breaks bindless games.
+- (anticheat-matrix.md) Covers 1167 games; most EAC/BattlEye titles are broken or denied on Linux/Proton, with no viable macOS workaround.
+- (people-and-projects.md) Covers MoltenVK, DXMT, NotProton, and Wine forks; identifies community maintainers and performance patches for Mac gaming.
+- (wrappers-and-finds-oct2026.md) Covers highball-db, MACxus, Xodus, and various Wine tools; finds mixed Mac gaming success with specific fixes for Metro 2033 and Galactic Racer.
+- (enshrouded.md) Enshrouded runs on Mac via patched MoltenVK, achieving 25-32 FPS with critical fixes for GI crashes and memory issues.
+- (wine-builds-kosmickrisp.md) Compares athei/mach9, KosmicKrisp, and FEX against CrossOver; finds no FEX advantage over Rosetta for Enshrouded, attributing gains to the driver.
+- (steam-appdetails-behaviour.md) Covers Steam AppDetails API; key findings include handling `success:false` for invalid apps and respecting ~200 req/5min rate limits.
+- (assist-system-research-nov03.md) Grounded system uses fanout.py, freellm‑assist.py, and agent‑fast, verifying 60 claims (10 dropped) and cutting response time to 1 s via caching, improving reliability over prior 118 s runs.
+- (system-perfection-research-nov03.md) Sweep of 14 games, 36 repos, and free-model tools found ~1 in 3 GitHub chunks had invented/misattributed items, proving verification is essential before applying system improvements.
+- (free-llm-apis-nov03.md) Covers freellmpool, local-digest/worker, Claude Code MCP, OpenCode, Zen, Kilo Code, Ollama; key finding: APIs work (OVH, OpenRouter, etc.), dead services, Qwen3.5-MoE 35B/27B nvfp4 recommended for 64GB M1 Max.
+- (ios-wine-port.md) Madeira, using FEX‑Emu, Wine ARM64EC, and DXMT, runs Windows games like Thumper, Portal 2, and DS3 on iPad/iPhone, proving a feasible, no‑new‑port solution.
+- (compat-sources.md) Covers game-lab compatibility across 794 appids from six sources, applying backend rules (mostly dxmt) with 1,606 entries and key caveats on default changes and source disagreements.
+- (game-lab-preflight.md) game-lab preflight scans PE files for anti-cheat; it blocks launches on detection and resets shader caches on version changes.
+- (scout-finds-nov03.md) Covers CS2 on Apple Silicon, NotProton FPS limiter, and various GUI wrappers; finds most lack fixes, only Metal FPS limiter and CS2 have concrete, queued solutions.
+- (game-lab-menu-walking.md) The note covers *Underworlds* and *game-lab.py* tools, finding that one-click-per-run is inefficient; new `gclick` improves automation, while Qwen3-VL captions screenshots well but requires high `num_predict`. (30 words)
+- (virtual-display-lab-research-nov04.md) Game Lab (tools/game‑lab.py) with Steam or any “GAMEISH” titles – virtual display doesn’t stop “user active” skips because idle detection ignores displays.
+- (runner-digest-hang-and-slot-sharing.md) Runner covers subprocess handling, digest optimization, and lab slot sharing; key findings include timeout fixes, parallel digests, and game rotation improvements.
+- (lab-slot-sharing.md) The note covers `lab_park_if_capped` and `lab_stagnation_problems`, finding that lab games are held at ≥30 fps only under specific retry conditions and stagnation counts now track waiting time accurately.
+- (steam-recording-d3dmetal-and-squark.md) Steam overlay recording fails in D3DMetal due to COM vtable, pixel format, and GDI32 issues; Squark runs MSFS 2024 at ~30 FPS on ARM64EC with Highball, needing GStreamer 1.28.7.
+- (game-lab-menu-detection.md) Game‑lab uses OCR Vision and Tesseract to detect menus via OCR text, revealing HUD FPS runs during menus, so FPS alone doesn’t indicate gameplay.
+- (runner-health-checks.md) "Covers runner health checks in tasks/done/ and lab_slot_problems; key finding: use runner.log timestamps, not file mtimes, for accurate activity tracking." (30 words)
+- (dota-underlords.md) Dota Underlords: NotProton FEX + DXMT default runs smoothly (~116 fps, p99 17 ms), Windows uses DX11, macOS via Rosetta+MoltenVK, gclick menu buttons ineffective.
+- (crossover27-32bit-audit.md) CrossOver 27 audit: Apple Silicon only, 32‑bit apps run in 64‑bit bottles via WoW64; no 32‑bit bottles exist, Steam games like Terraria use x86 headers, no action needed.
+- (bg3-launcher-bypass.md) "BG3 (Steam) launcher crashes on NotProton FEX due to culture identifier and SEH errors; bypassed by forcing direct DX11 launch via wrapper script, achieving stable gameplay." (30 words)
+- (dragons-dogma-2-2054970.md) Dragon's Dogma 2 on NotProton: DX12-only, FEX+DXMT fails; switching to D3DMetal 4.0b3 via notproton‑fex‑rosetta fixes launch, highlighting D3DMetal’s recent ARM64 support.
+- (d3d12-proxy-over-d3dmetal.md) D3D12 proxy for D3DMetal fixes FH5 (2026‑11‑05) by patching behavior and using ntdll tools; key finding: works on FH5, limited to Highball r28.
+- (witcher3-lab-292030.md) Witcher 3 Remastered on arm64: notproton‑fex‑rosetta‑41073 + D3DMetal with HIDE_WINE_EXPORTS bypasses the DX12 GPU check; lab/292030/APPROACHES.md lists fixes, and AppleGamingWiki reports 60‑70 fps on M4 Pro.
+- (rosetta-lane-cxcompatdb-gnutls.md) NotProton’s Rosetta CrossOver fails to load cxcompatdb.so, blocking D3DMetal for games like Witcher 3; symlinking missing dylibs restores Metal support.
+- (lab-input-keys.md) The game‑lab gkey tool queues keyboard events for Windows games on macOS (e.g., Witcher 3), successfully skipping the intro via scripted Space press; mouse clicks still fail.
+- (free-pool-steam-free-games-nov06.md) Free Steam games, using tools like Steam API and OCR.
+- (runner-health-checks-nov06.md) System runs Windows games (incl. Dragon's Dogma 2) on M1 Max via Wine/CrossOver/MoltenVK/D3DMetal, prioritizing pinned titles and fixing runtime glitches like orphan checks, digest timeouts, and lab ordering, all logged locally.
+- (mullion-main-pipeline-archive-hang-dd2.md) Mullion fix for Dragon's Dogma 2 on M1 Max: disable pipeline archive.
+- (web-search-blocked-nov08.md) Prioritizes making pinned Windows games (e.g., Dragon's Dogma 2) run flawlessly on M1 Max via Wine/CrossOver/D3DMetal/DXMT/MoltenVK/FEX/Rosetta, with strict no‑block policy and detailed source citations.
+- (speedup-sweeps-design-nov07.md) Tools for automated game testing and patching built; key findings include unverified sweep-flow.json and need for save-file reset.
+- (llm-wiki-design-nov07.md) LLM-Wiki design for knowledge/ covers games/tools like DD2, Mullion, D3DMetal; key finding: new wiki pages reduce token usage by 77%.
+- (swarm-self-research.md) Targeting Windows games on M1 Max via Wine, CrossOver, D3DMetal, DXMT, MoltenVK, FEX, Rosetta, prioritizing pinned titles like Dragon’s Dogma 2, never blocking them, and never giving up on fixes.
+- (rejected-tools.md) exo tool aids multiple Apple Silicon devices; irrelevant for single-Mac user—skip unless setup changes.
+- (dd2-b1-b2-atomic64-fastpath-nov08.md) "Dragon's Dogma 2's hot shader issue (054f6c09) is caused by an unused i64 UMax atomic operation; Mullion patch skips the lock, improving menu FPS from 15.7 to 27.1." (src: lab/2054970/mullion-local-atomic64-f
+- (notproton-overlay-design-nov08.md) NotProton/CrossOver overlay system (tools/notproton-overlay.py, mullion handler) persists lab changes across updates; tested restoring deleted runner/tool/dxmt after scratch update.
+- (dd2-visibility-raster-atomic64-locktable-nov08.md) DD2 uses software rasterizer; Mullion's atomic64 lock table optimized from 4096 to 64 locks, reducing dispatch time by 9%.
+- (steam-in-use-elsewhere-nov08.md) Steam “already playing” lock blocks lab launches for Enshrouded and Dragon’s Dogma 2; it persists until Steam is restarted or the other session ends.
+- (dd2-mullion-dispatch-parts-nov09.md) DD2 on M1 Max uses Mullion to emulate 64‑bit atomics, splitting dispatches into tiny parts; env vars adjust part size, improving compute performance.
+- (dd2-mullion-env-knobs-nov09.md) Goal: run Windows-only games on M1 Max via Wine/CrossOver/D3DMetal, prioritizing Dragon’s Dogma 2, with no DRM bypass, citing sources.
+- (mods-on-mac.md) Researches Vortex, MO2, and DLL overrides for Mac; identifies Nexus App as dead end and notes Wine hardlink risks.
+- (context-mode-eval-nov09.md) Windows games on M1 Max via Wine/CrossOver/D3DMetal, etc., prioritizing pinned titles like Dragon’s Dogma 2, ensuring no blocking and citing source URLs for fixes.
+- (runner-parallel-lanes-nov09.md) Runner parallel lanes manage game-launching tasks in G lane, other tasks in S1-S3 lanes, ensuring exclusive access to critical files and mitigating web session conflicts.
+- (process-safety-pkill-argv-nov10.md) Process safety fixes: anchored pkill patterns, runner single-instance lock, stale-usage kill; Mullion still v0.5-alpha.2, no DD2 support.
+- (dd2-installer-winrt-typeload-nov10.md) DD2 InstallerMessage.exe fails due to missing WinRT assemblies; workaround possible but unnecessary since helper is non-blocking.
+- (memory-upkeep-nov10.md) Covers memory upkeep for games/tools; confirms current kb FTS5 + embeddings RRF setup; splits wiki pages, applies lint fixes, avoids concurrency hazards.
+- (dd2-benchmark-baseline-search-nov10.md) DD2 benchmark search finds no exact RX 6800M/RTX 3080 fps data; uses CheckFPS estimates and seeks ComputerBase URL for lab targets.
+- (dxmt-pr255-merged-nov10.md) DXMT PR #255 (SM6/DXIL support) merged but not in latest release; testing requires building from main post-merge commit.
+- (caveman.md) Caveman: a coding agent plugin rejected due to cost and telemetry concerns.
+- (fex-lto-build-test-nov10.md) FEX with LTO: untestable on this Mac due to Linux-only build requirement.
+- (key-post-macos27-nov10.md) post-key.sh now uses kCGSessionEventTap for reliable key delivery; tests ensure probe window visibility, avoiding wrong app targeting (src: local tests).
+- (mullion-main-ac4b287-nov10.md) Mullion main ac4b287 vs lab's 78509d7: 28 commits ahead, new D3D12 features, latest v0.5‑alpha.2, builds queued.
+- (ecc-harness-eval-nov10.md) ECC rejected for Mac game lab; irrelevant to Wine/DXMT/D3DMetal, conflicts with per-role contexts, lacks cost savings proof, single-maintainer risk.
+- (dd2-lessons.md) Dragon's Dogma 2 on M1 Max: best stable DX12 via Mullion route, local AI off, Steam auto‑restart; still not perfect, with FPS below PC benchmarks, no anti‑tamper bypass.
+- (upscalers-on-mac.md) "FSR 4.1.2 native Metal for CrossOver 24-26 (D3DMetal hook), but not for Dragon's Dogma 2 due to Mullion requirement; generic upscaling tool for DLSS-supported DX12 games." (30 words)
+- (watch-recheck-nov11.md) "New NotProton v1.2.4 adds macOS Game Mode; MacGameFix v1.6.1 updates Forza Horizon 5/6; Mullion main fixes Metal 4 queue waits and D3D12 texture handling." (30 words)
+- (siliconscope-eval-nov11.md) "SiliconScope (MIT) monitors M1 Max CPU/GPU/RAM stats via CLI; useful for GPU-bound game analysis but lacks verified GPU energy/watts data." (30 words)
+- (dd2-kosmickrisp-blocker-nov11.md) Dragon's Dogma 2 fails under vkd3d‑proton + KosmicKrisp due to missing 64‑bit buffer atomics; only lock‑based emulation can fix.
+- (steam-wedge-network-outage-nov11.md) Steam and POSIX semaphore leaks on Mac.
+- (memory-upkeep-nov11.md) Prioritize making Windows‑only games, especially pinned titles like Dragon's Dogma 2, run flawlessly on M1 Max via Wine/CrossOver/D3DMetal, avoiding DRM, with source‑credited fixes.
+- (oversee-sweep-starvation-nov10.md) Dragon's Dogma 2 on M1 Max with Wine, CrossOver, and related tools.
+- (watch-recheck-nov10b.md) MoltenVK, MacGameFix, Enshrouded, and Mullion updates have no relevant changes for Dragon's Dogma 2.
+- (watch-recheck-nov10.md) NotProton, DXMT, MoltenVK, and FSR updates for Windows games on M1 Max Mac.
+- (memory-storage-research-nov11.md) Targeting Windows games like Dragon's Dogma 2 to run flawlessly on M1 Max via Wine/CrossOver and GPU‑backends, prioritizing pinned titles, with no DRM bypass.
+- (2026-11-11-benchmark-dd2.md) Dragon's Dogma 2 benchmarks for RX 6800 XT/RTX 3080; key findings include ComputerBase's 1080p/1440p/4K fps but mismatched upscaler details.
+- (soju-eval-nov11.md) Soju rejected for lab; covers Battle.net/Epic/GOG launchers but conflicts with NotProton/CrossOver, risking user's Steam setup.
+- (vortex-wine-mac-leads-nov11.md) Vortex 2.10.1 on Wine/CrossOver (Mac) shows blank window; potential fixes include cscript shortcut rebuild, --in-process-gpu flag, and clean prefix setup.
+- (awesome-ralph-eval-nov11.md) awesome-ralph rejected: covers coding agent loops, techniques already in use; no new tools/games, no measurable gain over existing system.
+- (everything-bottle.md) CrossOver Preview lab changes applied to the Everything bottle, noting applied Vortex URL type, skipped DXMT patches, and confirming Steam/Vortex launch without user intervention.
+- (test-findings-stack-20261112-noop-env.md) Covers Mullion env vars; finds DXVK/VKD3D vars are no-ops, only MULLION_* work, and logging yields no FPS gain.
+- (watch-recheck-nov12.md) Focuses on running Windows-only titles like Dragon’s Dogma 2 on M1 Max via Wine/CrossOver, prioritizing pinned games and ensuring performance parity with comparable PC GPUs.
+- (silo-eval-nov11.md) Silo rejected; harvests D3DMetal D3D10 stub fix and per-exe backend routing to improve Wine/D3DMetal/DXMT stability.
+- (kcd2-eula-window-layer-nov12.md) KCD2 EULA screen missed by guard due to window layering; diagnostics show D3DMetal, FEX, and labguard.js issues, requiring layer exclusion fixes.
+- (oversee-privacy-sweepgate-nov12.md) Lab-Screen privacy update: refuses shots of non-lab windows; God of War Ragnarök fix: requires `SteamDeck=1` launch option for desktop Linux compatibility.
+- (gowr-showeula-nolaunch-nov13.md) God of War Ragnarök: Fixed Steam EULA "no-launch"; uses SteamDeck=1, PlayStation SDK install, GPTK args; CrossOver "Perfect" with F16C patch.
+- (paritok-eval-nov13.md) Paritok-4b-v1 rejected for runner: lossy task solving, requires local 4B model, conflicts with lab rules, and offers limited real savings.
+- (oversee-findings-nov13-0720.md) Enables Windows games on M1 Macs via Wine, CrossOver, D3DMetal, MoltenVK, etc., prioritizing pinned titles like Dragon’s Dogma 2 and never blocking them.
+- (watch-recheck-nov13.md) MacGameFix covers Forza Horizon 6; zzoko/Mullion had transient fetch errors. Not relevant to the lab.
+- (test-findings-stack-20261113-1055.md) Tested GoWR (DX12 -> D3DMetal), found vkd3d-proton/MoltenVK env vars ineffective; logging vars don't impact fps; retest only if routed through vkd3d-proton/MoltenVK.
+- (watch-recheck-nov13c.md) Mullion update: no new game benefits post-DD2 completion; skip further tasks. (src: GitHub compare, commits)
+- (watch-recheck-nov13b.md) MoltenVK PRs inactive, not DD2-relevant; Mullion main updated but no DD2 impact, both skipped.

@@ -1,0 +1,50 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-3",
+   "env": {
+    "DXMT_SHADER_CACHE": "0",
+    "WINEMSYNC": "0",
+    "WINEPREFIX": "~/.wine-game2)"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "DXMT_SHADER_CACHE": "0",
+    "WINEMSYNC": "0"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "WINEPREFIX": "~/.wine-game2)"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "dxmt-shader-cache-0",
+   "env": {
+    "DXMT_SHADER_CACHE": "0"
+   }
+  },
+  {
+   "name": "winemsync-0",
+   "env": {
+    "WINEMSYNC": "0"
+   }
+  },
+  {
+   "name": "wineprefix-wine-game2-",
+   "env": {
+    "WINEPREFIX": "~/.wine-game2)"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

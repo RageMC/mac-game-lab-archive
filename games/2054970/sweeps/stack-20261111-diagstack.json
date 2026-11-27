@@ -1,0 +1,12 @@
+{
+ "window_s": 120, "run_s": 900, "scene_timeout_s": 600, "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {"name": "base", "env": {}},
+  {"name": "stack-all", "env": {"MULLION_DIAG": "profile", "MULLION_DIAG_PATH": "/tmp/dd2diag", "MULLION_TRACE_GPU": "1", "MULLION_TRACE_RESOURCE": "1", "MULLION_TRACE_SHADER": "1", "MULLION_TRACE_PRESENT": "1", "MULLION_TRACE_DIR": "/tmp/dd2trace", "MULLION_LOG_PATH": "/tmp/dd2logs", "MTL_HUD_ENABLED": "1", "MTL_HUD_LOG_ENABLED": "1"}},
+  {"name": "half-A-profile-gpu-resource", "env": {"MULLION_DIAG": "profile", "MULLION_DIAG_PATH": "/tmp/dd2diag", "MULLION_TRACE_GPU": "1", "MULLION_TRACE_RESOURCE": "1"}},
+  {"name": "half-B-shader-present-log-hud", "env": {"MULLION_TRACE_SHADER": "1", "MULLION_TRACE_PRESENT": "1", "MULLION_TRACE_DIR": "/tmp/dd2trace", "MULLION_LOG_PATH": "/tmp/dd2logs", "MTL_HUD_ENABLED": "1", "MTL_HUD_LOG_ENABLED": "1"}}
+ ],
+ "source": "test-findings-4 (2026-11-11). Items 2,3,4,7,9,12 are diagnostics (expected overhead, NOT speedups); stacked to measure overhead and collect profile/trace data. Dropped: 1 METALSHARP_* (other runtime, no effect in Mullion), 5/6 MULLION_DIAGNOSTIC_RETRY/RELAX (not in Mullion source; bedrock-mac loader only), 8 VKD3D_CONFIG (vkd3d-proton, not our lane), 10 DUMP_FRAMES (heavy disk IO), 11 MULLION_CONFIG vendorId (changes vendor, NVEXT)."
+}

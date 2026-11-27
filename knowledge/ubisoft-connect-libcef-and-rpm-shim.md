@@ -1,0 +1,6 @@
+# Ubisoft Connect on Wine/macOS + ReadProcessMemory shim (2026-10-31, from Pab450/trackmania-mac)
+- Ubisoft Connect blank window/abort: GPTK Wine 7.7 lacks WinRT APIs; upstream Wine gets further but Chromium renderers crash. Fix used: CrossOver-based engine (Sikarugir, Wine 9 from CX24 src, WoW64, Rosetta) + CrossOver's in-memory 3-byte libcef.dll patch ("CW HACK 25737", in CX sources dlls/ntdll/loader.c) because Ubisoft builds CEF with command-line switches disabled so --in-process-gpu --disable-gpu is ignored. Repo's patch_libcef.py applies it to the file each launch (Ubisoft self-updates; bytes RVA/BEFORE/AFTER change per CEF build).
+- Env: WINE_SIMULATE_WRITECOPY=1 (Chromium memory protection checks), WINEMSYNC=1 (recommended for DXMT). Launch game directly, not via Ubisoft "Play" (hangs at "Preparing to launch").
+- Perf trick: Wine turns each ReadProcessMemory into a wineserver round trip; a dinput8.dll shim serving same-process reads in-process took Trackmania+Openplanet from ~110 to 150-170 FPS (M3 Pro). Generic idea for any mod/overlay hooking heavy RPM.
+- Apply: any Ubisoft title under CX/NotProton with blank launcher -> check CX26 already has CW HACK (it is CX source); try WINE_SIMULATE_WRITECOPY=1.
+Source: https://github.com/Pab450/trackmania-mac

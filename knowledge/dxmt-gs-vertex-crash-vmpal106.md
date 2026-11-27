@@ -1,0 +1,5 @@
+# VMPal #106 SIGSEGV in convert_dxbc_vertex_for_geometry_shader — fork check 2026-10-30
+- Issue: Revit 2027 DX11, fault addr 0x9de5801b58 (garbage, not null), thread = shader compile worker; "regression since 0.78". Issue has no root cause.
+- Fork read (src/airconv/dxbc_converter_gs.cpp:521): no null deref in the function itself (ia_layout use at :603 guarded by is_indexed_draw; pso_data guarded; pGeometryStage only ->gs_input_primitive). Shaders live in PipelineCache::shaders_ for device lifetime, so no dangling ManagedShader. Garbage address suggests UAF/race or corrupt SM50ShaderInternal (not found); not reproduced (no Revit).
+- Real bug found+fixed in fork: SM50CompileGeometryPipelineVertex (dxbc_converter.cpp ~1500) read use_msad/use_samplepos from the GS instead of the VS, so VS using msad/sample_pos got no linked helper (miscompile, not the segv). Fix: pVertexShader. Test: tests/dxmt-gs-vertex-linkinfo.sh (static grep; unfixed=FAIL, fixed=PASS). Not built/run on hardware.
+- Not posted upstream. d162ea4 (gs pointlist) already in fork history.

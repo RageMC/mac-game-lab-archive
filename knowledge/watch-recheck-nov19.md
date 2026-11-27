@@ -1,0 +1,6 @@
+# WATCH recheck 2026-11-19
+
+- **Mullion**: release v0.5-alpha.4 (2026-11-18 19:27Z, built from main 292cde6, 378 commits since alpha 3). Fixes: archive adds serialized one at a time (#245, GoW Ragnarök/Overwatch 2 freezes), pipelines compiled on own threads and made from archive on draw, shader cache pruned (re-converts shaders on first launch), tessellation via Metal tessellator (#173), Spider-Man 2/Dying Light TB/CONTROL fixes, D3D12 lifetime fixes. Touches archive, but DD2 is done and lab is paused with no FOCUS; no task queued. (src: https://github.com/dttdrv/mullion/releases/tag/v0.5-alpha.4)
+- **MoltenVK**: only #2771 (dttdrv WIP Metal ray query/RT, open, updated 2026-11-19) moved; no merge, no release after v1.4.2. Nothing for our cherry-picks. (src: https://github.com/KhronosGroup/MoltenVK/pull/2771)
+- **MacGameFix**: v1.6.5 unchanged; new commits 2026-11-19 (#112 vibration list, #113 keep each NotProton game's compiled shaders whole). No God of War/catalog change. (src: https://github.com/MathiasKowoll/MacGameFix/commits)
+- **zzoko**: README-only edits (Helldivers 2 removed from planned list, GTA 6 label); no new game package, no M1 confirmation. (src: https://github.com/zzoko/mac-gaming-compatibility/commits)

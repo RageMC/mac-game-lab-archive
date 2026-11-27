@@ -1,0 +1,5 @@
+# Discovery round 2026-11-17 (afternoon): saturation check
+- search/issues updated:>3-5d on dxmt/crossover+d3dmetal/kosmickrisp/winecx+gptk/fex/dxvk returned almost only repos already in SOURCES.md (athei/mach9, highball(-db), Whisky(frankea), Endfield_FineWine, MoltenVK#2054).
+- Only new repos were non-Windows emulators using MoltenVK/KosmicKrisp: bmy/bbport-mac (PS4 port, M4 ~23 fps, GPU-bound by per-draw cost, 650-740 draws/frame, FSR3.1) and zortos293/Lichii (Switch 2, CPU-bound). Useful only as KosmicKrisp per-draw-overhead datapoint (src: https://github.com/bmy/bbport-mac/issues/4).
+- Whisky#258 FlsGetValue2 guess already disproven in knowledge/unity6000-d3d12-delayload-nov16.md (0xc06d007e = delay-load module missing).
+- Web: CX27 (June 2026) is Apple-Silicon-only, 64-bit bottles required (src: appleinsider.com/articles/26/06/11/...). FX Steam Launcher (xenospectrum) claims DXMT 117 fps vs DXVK 41 fps on M1 Max macOS 27 Death's Door; self-published, no KosmicKrisp numbers. No independent KK+DXVK-under-Wine benchmark exists yet (open question).

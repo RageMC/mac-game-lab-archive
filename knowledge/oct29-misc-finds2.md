@@ -1,0 +1,5 @@
+# Misc finds 2026-10-29 (late)
+- MetalSharp arm64 lane (VKD3D-Proton-MacOS PR #8): x86_64 games run DXVK 3.1 as native ARM64EC (ARM64X dlls) instead of DXVK 2.7.1 under FEX; MoltenVK patched so maxGeometry* limits report Vulkan minimums (256 verts/1024 comps/32 inv; geometry shaders are Metal mesh pipelines) and null pMultisampleState no longer crashes vkCreateGraphicsPipelines (D3D11 stream output). Smoke on M4: draw/depth_clip pass, pipeline_stats crash->pass, stream_output still fails (empty buffer). Needs GRAPHICS_BACKEND=vkd3d on MetalSharp Wine 4.0.
+- GW2 + Nexus addon loader (d3d11.dll proxy): Gw2-64.exe hangs after Quit (0% CPU) on CX 26.3, macOS 27.0.1, M2; both D3DMetal and DXMT; without Nexus exits fine. Trace +loaddll,+module: last PROCESS_DETACH call into the Nexus proxy never returns. Maintainer investigating (2026-10). Workaround: wineserver -k.
+- CrossOver 27: Apple Silicon only, macOS Sonoma+, no 32-bit bottles (CodeWeavers blog 2026-06-11); Rosetta end with macOS 28.
+- Sikarugir Steam "Updating Steam" stall on WineD3D wrapper: same class as Cellar Steam-launch fixes.

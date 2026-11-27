@@ -1,0 +1,2 @@
+# Are you ready for Valve Index? (1070910), 2026-10-29
+Qt5 app, no D3D needed to show UI; works on NotProton fex-41073 default backend. lab-classify "vcredist" tag false-positive when WINEDLLOVERRIDES lists vcruntime140. Screenshots via `game-lab.py shot` worked on the 2nd run (failed in earlier runs for other games); shots capture the whole desktop incl. private windows, so delete them after reading.

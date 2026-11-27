@@ -1,0 +1,12 @@
+{
+ "window_s": 120, "run_s": 900, "scene_timeout_s": 600, "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {"name": "base", "env": {}},
+  {"name": "stack-all", "env": {"MULLION_FLIGHT": "exit", "MULLION_LOG_LEVEL": "error", "DXMT_LOG_LEVEL": "error"}},
+  {"name": "half-A-flight", "env": {"MULLION_FLIGHT": "exit"}},
+  {"name": "half-B-loglevel", "env": {"MULLION_LOG_LEVEL": "error", "DXMT_LOG_LEVEL": "error"}}
+ ],
+ "source": "test-findings-3 (2026-11-11), Mullion source ~/src/mullion-main checked: MULLION_FLIGHT=exit (winemetal_thunks.c), MULLION_LOG_LEVEL (log.cpp:151; DXMT_LOG_LEVEL is not read by log.cpp, listed for the alias case). Dropped: 1 DXVK_HUD, 4/7 PROTON_* and 6 (Proton-only, no effect in NotProton/Mullion), 2 GRAPHICS_BACKEND=mullion (already the lane), 5 and 12 (diagnostic overhead / MULLION_LOG_PATH needs existing dir, use for crash only), 8 dxgi.customVendorId=10de (enables NVEXT = DLSS->MetalFX, breaks fair-settings rule), 9 wine-gamemode (not our launcher), 10 preferredMaxFrameRate=60 (caps fps, hides measurement; d3d11 option)."
+}

@@ -1,0 +1,6 @@
+{"variants":[
+{"name":"base","env":{}},
+{"name":"stack-all","env":{"MULLION_LOG_PATH":"/tmp/mullion-logs","WINEDEBUG":"-all","METALSHARP_MSC":"compute","METALSHARP_MSC_DXBC":"0","VKD3D_CONFIG":"descriptor_heap"}},
+{"name":"half-a","env":{"MULLION_LOG_PATH":"/tmp/mullion-logs","WINEDEBUG":"-all"}},
+{"name":"half-b","env":{"METALSHARP_MSC":"compute","METALSHARP_MSC_DXBC":"0","VKD3D_CONFIG":"descriptor_heap"}}],
+"source":"findings stack 2026-11-12 (items 4-8 of test-findings task)"}

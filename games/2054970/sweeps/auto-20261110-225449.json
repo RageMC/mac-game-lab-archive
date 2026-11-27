@@ -1,0 +1,29 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-1",
+   "env": {
+    "MVK_CONFIG_USE_METAL_PRIVATE_API": "1"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "mvk-config-use-metal-private-api-1",
+   "env": {
+    "MVK_CONFIG_USE_METAL_PRIVATE_API": "1"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)"
+}

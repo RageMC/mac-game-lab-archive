@@ -1,0 +1,6 @@
+# WATCH recheck 2026-11-16
+- NotProton: v1.2.6 published 2026-11-12 ("small bug fix release, fixes an issue with game specific compatibility patches"). Not game-moving; overlay drift check picks up version. #264 closed 2026-10-28 (user fixed by clearing prefix), #263 closed 2026-11-08. Earlier ERRs were timeouts. (src: https://github.com/NotProtonNot/NotProton/releases, /issues/264, /issues/263)
+- MoltenVK: new PR #2821 "Add support for VK_EXT_shader_object" (open, utzcoz); no release after v1.4.2. Not merged, skip. (src: https://github.com/KhronosGroup/MoltenVK/pull/2821)
+- MacGameFix: head 2026-11-17 FH6 Rosetta pacer (MGF_FH6_ROSETTA_PACER), ntdll signal doc 0029; still v1.6.3, no owned-game catalog entries. Skip. (src: https://github.com/MathiasKowoll/MacGameFix/commits)
+- macgamingdb ARC Raiders: hash change only, no new evidence of Mac CrossOver report; skip.
+- Mullion: head afa307cd, 116 commits since 314ac82a, all D3D12/airconv/shader-cache perf+correctness; only atomics/dispatch/archive hits are tests (d3d12_archive_folders, ray_dispatchers). No release tag (latest tag v0.5-alpha.3 pre-releases only). DD2 done, no game it moves. Skip. (src: https://github.com/dttdrv/mullion/compare/314ac82a...afa307cd)

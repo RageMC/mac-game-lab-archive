@@ -1,0 +1,5 @@
+# Mullion condition_variable false-hang bug (2026-11-17)
+- Upstream dttdrv/mullion src/util/thread.hpp `mullion::condition_variable`: `wait_for(pred)` waited once, so any spurious wakeup with pred false looked like a timeout; `wait_until` passed `now - time` (negative → Win32 ≈49 days). Effect: queue watch logs bogus `MULLION-GPU-HUNG waitedMs=10000`, and each report writes a `<exe>.flight` dump (0.8–4.4 GB seen in tests). (src: https://github.com/jdrly/mullion/pull/54, fork jdrly/mullion, open, M1 test table: d3d12_submission 2,278 bogus HUNG lines → 0 after fix)
+- Fork caps dumps: first 8, then once per reason. Fix not in dttdrv main as of this note (unverified; PR is on the fork).
+- Lab implication: if a Mullion-lane game shows MULLION-GPU-HUNG lines or multi-GB `.flight` files in the prefix, suspect this bug, not a real GPU hang. Checked 2026-11-17: no .flight >50 MB under lab/ or CrossOver support dirs.
+- Related fork PRs: #50 (merge of upstream 36f5b82; allocator Reset hand-off), #53 (Metal 4 residency reuse, needs M5 run).

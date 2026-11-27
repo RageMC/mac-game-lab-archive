@@ -1,0 +1,31 @@
+{
+ "window_s": 120,
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-menu.json",
+ "rank_stage": "title",
+ "scene_timeout_s": 600,
+ "run_s": 900,
+ "variants": [
+  {
+   "name": "x1",
+   "env": {
+    "MULLION_D3D12_THREADS_AT_ONCE": "1048576"
+   }
+  },
+  {
+   "name": "base1",
+   "env": {}
+  },
+  {
+   "name": "x2",
+   "env": {
+    "MULLION_D3D12_THREADS_AT_ONCE": "1048576"
+   }
+  },
+  {
+   "name": "base2",
+   "env": {}
+  }
+ ],
+ "source": "confirm sweep for MULLION_D3D12_THREADS_AT_ONCE=1048576 (sweep-close.py; first win: 25.0 vs base 18.4 fps)"
+}

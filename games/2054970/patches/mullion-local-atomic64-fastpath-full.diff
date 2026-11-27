@@ -1,0 +1,51 @@
+diff --git a/src/airconv/dxil_converter.cpp b/src/airconv/dxil_converter.cpp
+index e575c98..235bf22 100644
+--- a/src/airconv/dxil_converter.cpp
++++ b/src/airconv/dxil_converter.cpp
+@@ -2403,7 +2403,8 @@ convert_dxil(
+   // its own group holds (the group's lanes do not run apart), lanes of different words do not wait for each other, and
+   // lanes of one word take turns as one lane at a time did
+   auto locked = [&](const Word64 &word, Value *locks, std::function<Value *(Value *)> update,
+-                    std::optional<AtomicRMWInst::BinOp> op = std::nullopt, Value *operand = nullptr) -> Value * {
++                    std::optional<AtomicRMWInst::BinOp> op = std::nullopt, Value *operand = nullptr,
++                    Value *skip = nullptr) -> Value * {
+     if (air.DiscardWrites && word.memory != llvm::air::MemFlags::Threadgroup)
+       return word.read();
+     auto scope = word.memory == llvm::air::MemFlags::Threadgroup ? llvm::air::ThreadScope::Threadgroup
+@@ -2422,6 +2423,10 @@ convert_dxil(
+     Value *lane = ctx.shader_type == D3D10_SB_PIXEL_SHADER
+                       ? ir.CreateNot(simd("simd_is_helper_thread", ir.getInt1Ty(), {}))
+                       : (Value *)ir.getTrue();
++    // a max whose result goes unused and whose word already holds a greater high half cannot win (a max-only word only
++    // grows): that lane takes no lock (mullion-local-atomic64-fastpath)
++    if (skip)
++      lane = ir.CreateAnd(lane, ir.CreateNot(skip));
+     // Fibonacci hashing of the key, the table's mask in its word 0
+     auto hash =
+         ir.CreateTrunc(ir.CreateLShr(ir.CreateMul(word.key, ir.getInt64(0x9e3779b97f4a7c15)), 32), ir.getInt32Ty());
+@@ -4597,9 +4602,22 @@ convert_dxil(
+       return make_error<UnsupportedFeature>("64-bit groupshared atomic without a lock table");
+     Value *ret;
+     if (auto rmw = dyn_cast<AtomicRMWInst>(I)) {
+-      ret = locked(word_at(rmw->getPointerOperand()), locks, [&](Value *old) {
+-        return buildAtomicRMWValue(rmw->getOperation(), ir, old, rmw->getValOperand());
+-      });
++      Value *skip = nullptr;
++      if (rmw->getOperation() == AtomicRMWInst::UMax && rmw->use_empty() &&
++          rmw->getPointerAddressSpace() != (unsigned)air::AddressSpace::threadgroup) {
++        auto i32 = ir.getInt32Ty();
++        auto high = ir.CreateConstGEP1_32(
++            i32, ir.CreateBitCast(rmw->getPointerOperand(), i32->getPointerTo(rmw->getPointerAddressSpace())), 1
++        );
++        auto seen = air.HasAtomicMinMax64() ? air.CreateDeviceCoherentLoad(i32, high)
++                                            : air.CreateAtomicRMW(AtomicRMWInst::Or, high, ir.getInt32(0));
++        skip = ir.CreateICmpUGT(seen, ir.CreateTrunc(ir.CreateLShr(rmw->getValOperand(), 32), i32));
++      }
++      ret = locked(
++          word_at(rmw->getPointerOperand()), locks,
++          [&](Value *old) { return buildAtomicRMWValue(rmw->getOperation(), ir, old, rmw->getValOperand()); },
++          std::nullopt, nullptr, skip
++      );
+     } else {
+       auto cx = cast<AtomicCmpXchgInst>(I);
+       auto old = locked(word_at(cx->getPointerOperand()), locks, [&](Value *old) {

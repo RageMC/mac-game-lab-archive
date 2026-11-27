@@ -1,0 +1,7 @@
+# Silo (mikaelhug/Silo) eval, 2026-11-11
+Verdict: REJECT as a tool for the lab (no install); harvest two ideas.
+- What it is: SwiftUI app, LGPL-2.1+, v0.5.1 (2026-11-02). Runs one shared Wine bottle with Windows Steam; picks D3DMetal (GPTK) or DXMT per game; downloads its own Wine (CrossOver-26.2 source build) from its Releases. (src: https://github.com/mikaelhug/Silo README.md)
+- Why rejected: same stack we already run (Wine + D3DMetal + DXMT) in a GUI. Needs the user's Apple ID to download GPTK .dmg and a Steam sign-in (user-only steps). Self-updates from GitHub Releases (remote code path). Ad-hoc signed. It cannot save Claude tokens: it is a GUI launcher, not an agent tool; scout's reason was wrong. Lab is not driven by GUI apps.
+- Not tested: no install. A game run (KCD2, lane G) was active at eval time, so no Wine/bottle work was done; nothing to measure vs lab/CHANGES.md.
+- Ideas worth testing in our runners (from STATUS.md, issue #9): (1) D3DMetal GPTK 4.0b2 has no Direct3D 10: dxgi.DXGID3D10CreateDevice / d3d10.D3D10CreateDevice are stubs returning E_FAIL, so D3D10-only games or launchers (wine d2d1 HWND target) fail under D3DMetal; route D3D10-only titles to DXMT/DXVK. (2) Per-exe backend routing: Wine AppDefaults\<exe>\DllOverrides loses to WINEDLLOVERRIDES per name form (plain name beats AppDefaults, *name loses to it); lets a launcher exe use DXVK while Game.exe uses D3DMetal. Author verified on device only for a probe, not the real Rockstar launcher.
+- Source: https://github.com/mikaelhug/Silo/blob/main/STATUS.md

@@ -1,0 +1,7 @@
+# Unity Addressables WaitForCompletion deadlock under CX (2026-10-30)
+- UKPluginConfigurator #24: ULTRAKILL + BepInEx + PluginConfigurator 1.10.x hangs 100% on macOS CX 26.3 (M3 Pro). Awake() calls Addressables.InitializeAsync().WaitForCompletion() on main thread -> NtWaitForSingleObject never signalled. Same with D3DMetal/DXMT/DXVK and msync/esync off, so not GPU/sync.
+- Reporter says Windows wins the race by timing; Wine loses deterministically. Suggested mod-side fix: defer init out of Awake. Possibly related to Unity6 fence/thread-scheduling issues (task unity6-fence-shim).
+- Generic lesson: Unity games using sync WaitForCompletion at startup are a candidate class for Wine scheduling bugs; test with WINE_NO_PRIORITY / different thread priority if one appears.
+# winebus DisableHidraw (Fable PR #91)
+- Sony pad over Bluetooth on macOS is in 0x31 extended report mode; winebus prefers hidraw for Sony so XInput-only games see nothing. Setting winebus DisableHidraw=1 (reg under HKLM\System\CurrentControlSet\Services\winebus) keeps SDL path -> XInput device appears. Confirmed in-game on AC3 Remix. Leave off for games with native PS support.
+- 2026-10-29: `tools/bottle-hidraw <bottle> on|off|status` toggles it per bottle (default off). reg write+query verified on scratch bottle cso-test via CX wine `--bottle`. WINEXINPUT VID_054C XI_00 NOT verified: Enum is only populated while a game runs with the pad connected (DualSense AC:36:1B:C4:87:05 is paired).

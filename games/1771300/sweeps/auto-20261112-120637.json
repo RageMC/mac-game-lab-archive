@@ -1,0 +1,23 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-1",
+   "env": {
+    "MVK_CONFIG_PERFORMANCE_TRACKING": "1"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "mvk-config-performance-tracking-1",
+   "env": {
+    "MVK_CONFIG_PERFORMANCE_TRACKING": "1"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

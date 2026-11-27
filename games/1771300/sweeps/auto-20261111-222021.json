@@ -1,0 +1,23 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-1",
+   "env": {
+    "D3DM_NO_WINDOW": "1"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "d3dm-no-window-1",
+   "env": {
+    "D3DM_NO_WINDOW": "1"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)"
+}

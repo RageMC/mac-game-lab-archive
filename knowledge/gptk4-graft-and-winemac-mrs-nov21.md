@@ -1,0 +1,5 @@
+# GPTK 4 beta D3DMetal graft + winemac MRs (2026-11-21)
+- CodeWeavers forum reports (unofficial, CXPatcher-style): GPTK 4.0 beta 1/2 D3DMetal grafted into CrossOver 26.2/26.3 fixes 007 First Light startup crash (missing D3DMetal function, E_NOTIMPL) and Jurassic World Evolution 3 (aborts ~2 s under stock D3DMetal 3.0). CX26 baseline: D3DMetal 3.0, DXMT 0.72, vkd3d 1.18. Src: codeweavers.com/compatibility/crossover/forum/007-first-light, .../jurassic-world-evolution-3. Unverified here.
+- Open: does the lab's NotProton D3DMetal swap lane already test GPTK 4 on games that crash with 3.0? See wiki d3dmetal pages.
+- Apple forum 842758: D3DMetal Cmd+Tab out of fullscreen D3D11 crashes (FindClosestMatchingMode modes[count-1]); workaround noted there.
+- Wine MR9049 (winemac: GL window minimized Metal assertion) approved, merge unconfirmed; MR9579 (macOS main thread as Wine system thread) draft as of Aug 2026; MR10419 reports Steam crash-restart on macOS (Apr 2026). Src: list.winehq.org wine-gitlab threads.

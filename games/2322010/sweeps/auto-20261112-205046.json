@@ -1,0 +1,42 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-2",
+   "env": {
+    "FEX_TSOENABLED": "0",
+    "WINEMSYNC": "0"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "FEX_TSOENABLED": "0"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "WINEMSYNC": "0"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "fex-tsoenabled-0",
+   "env": {
+    "FEX_TSOENABLED": "0"
+   }
+  },
+  {
+   "name": "winemsync-0",
+   "env": {
+    "WINEMSYNC": "0"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)"
+}

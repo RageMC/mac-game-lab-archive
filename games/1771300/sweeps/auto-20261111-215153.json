@@ -1,0 +1,48 @@
+{
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-2",
+   "env": {
+    "WINEMSYNC": "1)",
+    "D3DM_ENABLE_METALFX": "1",
+    "D3DM_VENDOR_ID": "4318",
+    "D3DM_DEVICE_ID": "10370)"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "WINEMSYNC": "1)"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "D3DM_ENABLE_METALFX": "1",
+    "D3DM_VENDOR_ID": "4318",
+    "D3DM_DEVICE_ID": "10370)"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "winemsync-1-",
+   "env": {
+    "WINEMSYNC": "1)"
+   }
+  },
+  {
+   "name": "d3dm-device-id-10370-d3dm-enable-metalfx",
+   "env": {
+    "D3DM_ENABLE_METALFX": "1",
+    "D3DM_VENDOR_ID": "4318",
+    "D3DM_DEVICE_ID": "10370)"
+   }
+  }
+ ],
+ "source": "auto from findings-to-tasks.py (env-var-only findings)"
+}

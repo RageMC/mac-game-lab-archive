@@ -1,0 +1,48 @@
+{
+ "window_s": 120,
+ "run_s": 900,
+ "scene_timeout_s": 600,
+ "rank_stage": "title",
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "variants": [
+  {
+   "name": "base",
+   "env": {}
+  },
+  {
+   "name": "stack-all-2",
+   "env": {
+    "WINEDLLOVERRIDES": "dxgi=d3d12",
+    "WINEMSYNC_QLIMIT": "100"
+   }
+  },
+  {
+   "name": "stack-half-a",
+   "env": {
+    "WINEDLLOVERRIDES": "dxgi=d3d12"
+   }
+  },
+  {
+   "name": "stack-half-b",
+   "env": {
+    "WINEMSYNC_QLIMIT": "100"
+   }
+  }
+ ],
+ "items": [
+  {
+   "name": "winedlloverrides-dxgi-d3d12",
+   "env": {
+    "WINEDLLOVERRIDES": "dxgi=d3d12"
+   }
+  },
+  {
+   "name": "winemsync-qlimit-100",
+   "env": {
+    "WINEMSYNC_QLIMIT": "100"
+   }
+  }
+ ],
+ "source": "auto from GAME-RESEARCH.md (tools/research-to-sweep.py)",
+ "flow": "sweep-flow-menu.json"
+}

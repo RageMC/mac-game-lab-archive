@@ -1,0 +1,16 @@
+{
+ "window_s": 300,
+ "base_launch": "CX_GRAPHICS_BACKEND=dxmt",
+ "flow": "sweep-flow-newgame.json",
+ "rank_stage": "prologue",
+ "scene_timeout_s": 1300,
+ "run_s": 2000,
+ "variants": [
+  {
+   "name": "fg-on-newgame",
+   "env": {}
+  }
+ ],
+ "source": "FSR3 FG measure 2026-11-11: FG On (game Options), creator scene; compare vs a2-newgame 25.5 (SWEEP-20261110-0159) and 27.2",
+ "priority": 1
+}

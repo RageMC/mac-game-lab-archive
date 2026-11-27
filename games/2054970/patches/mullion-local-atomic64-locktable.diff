@@ -1,0 +1,31 @@
+diff --git a/src/d3d12/d3d12_device.cpp b/src/d3d12/d3d12_device.cpp
+index fa525c9..85e47cd 100644
+--- a/src/d3d12/d3d12_device.cpp
++++ b/src/d3d12/d3d12_device.cpp
+@@ -390,7 +390,14 @@ public:
+     // is word 0, and after them the flag of an atomic that gave up waiting
+     // before them, where every shader finds it, the header of the structure of nothing
+     // (SM50_NULL_ACCELERATION_STRUCTURE_HEADER_SIZE)
+-    auto locks = std::bit_ceil(total_lanes_);
++    // mullion-local-atomic64-locktable: lanes of different words that hash to one lock wait for each other; a
++    // visibility buffer of a million texels on as many locks as lanes collides on most writes. 64 locks a lane by
++    // default (1 MB at 4096 lanes); MULLION_ATOMIC64_LOCKS gives the count (rounded up to a power of two)
++    static const uint64_t given_locks = strtoull(env::getEnvVar("MULLION_ATOMIC64_LOCKS").c_str(), nullptr, 10);
++    auto locks = std::bit_ceil(
++        given_locks ? std::clamp<uint64_t>(given_locks, 64, 1ull << 24) : uint64_t(total_lanes_) * 64
++    );
++    WARN("atomic64 lock table: ", locks, " locks");
+     WMTBufferInfo locks_info{
+         sizeof(AccelerationStructureHeader) + sizeof(uint32_t) * (locks + 2), WMTResourceStorageModeShared
+     };
+@@ -505,6 +512,10 @@ public:
+   obj_handle_t
+   PipelineArchive() override {
+     std::call_once(archive_opened_, [this] {
++      // LOCAL (lab, 2026-11-06): off unless MULLION_PIPELINE_ARCHIVE=1. Dragon's Dogma 2 hung with every pipeline
++      // thread waiting in -[_MTLBinaryArchive getBinaryDataForKey:] (dispatch queue owner gone) on M1 Max, macOS 27.2
++      if (env::getEnvVar("MULLION_PIPELINE_ARCHIVE") != "1")
++        return;
+       auto directory = ShaderCacheDirectory();
+       if (directory.empty())
+         return;
